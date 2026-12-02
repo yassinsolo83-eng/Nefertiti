@@ -164,6 +164,7 @@ export default function HomePage({ featuredDestinations, moreDestinations, partn
           <div className={`${s.visionCopy} reveal`}>
             <p className="eyebrow" style={{ marginBottom: 16 }}>{pt.labelWay}</p>
             <p>{t.visionText}</p>
+            <p>{t.visionSeo}</p>
             <Link href="/about" className="text-link">{t.philosophy} <ArrowUpRight size={16} /></Link>
             <div className={`${s.visionStats} reveal`}>
               {stats.map((st, i) => (
