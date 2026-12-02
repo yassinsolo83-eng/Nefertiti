@@ -17,6 +17,9 @@ export function localePath(locale: Locale, href: string): string {
 
 /** '/it/about' -> '/about' (the English path of any page) */
 export function stripLocale(path: string): string {
+  // English pages are served internally under /en (rewritten from /), so drop that prefix too
+  if (path === '/en') return '/'
+  if (path.startsWith('/en/')) return path.slice(3)
   if (path === '/it') return '/'
   return path.startsWith('/it/') ? path.slice(3) : path
 }
