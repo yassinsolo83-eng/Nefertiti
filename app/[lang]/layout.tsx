@@ -125,8 +125,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     email: settings.contactEmail || SITE_EMAIL,
     telephone: settings.whatsappNumber ? `+${settings.whatsappNumber}` : undefined,
     description: getUi(locale).meta.siteDescription,
+    address: { '@type': 'PostalAddress', addressLocality: 'Sheikh Zayed', addressCountry: 'EG' },
     areaServed: { '@type': 'Country', name: 'Egypt' },
     founder: { '@type': 'Person', name: 'Azza' },
+    knowsAbout: ['Retreat production', 'Yoga retreats', 'Corporate wellness retreats', 'Mindfulness retreats', 'Wellness retreats in Egypt'],
+    availableLanguage: ['English', 'Italian'],
     ...(sameAs.length ? { sameAs } : {}),
   }
 
