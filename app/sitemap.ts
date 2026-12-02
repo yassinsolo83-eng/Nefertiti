@@ -64,6 +64,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
 
+  const journalRoutes: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/journal/how-to-plan-a-yoga-retreat-in-egypt`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+  ]
+
   const collaborationRoutes: MetadataRoute.Sitemap = collaborations.map((c) => ({
     url: `${SITE_URL}/collaborations/${c.id}`,
     lastModified: now,
@@ -101,5 +105,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]
     })
 
-  return both([...visibleStatic, ...retreatRoutes, ...destinationRoutes, ...partnerRoutes, ...collaborationRoutes])
+  return both([...visibleStatic, ...retreatRoutes, ...destinationRoutes, ...partnerRoutes, ...journalRoutes, ...collaborationRoutes])
 }
