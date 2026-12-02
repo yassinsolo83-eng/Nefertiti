@@ -47,8 +47,9 @@ export default function SiteNav({
   const navRef = useRef<HTMLElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
 
-  // The bar is always transparent. Logo, icons and links switch between white (over video,
-  // photos and dark areas) and plum (over light areas) depending on what is behind them.
+  // At the top of a page (and over the home intro) the bar is transparent: logo, icons and links
+  // switch between white (over video, photos, dark areas) and plum (over light areas).
+  // Once scrolled it becomes frosted cream glass with a plum logo.
   const navHidden = !!hidden
   const pathname = usePathname()
   const locale = useLocale()
@@ -56,6 +57,11 @@ export default function SiteNav({
   const t = ui.nav
   const [tone, setTone] = useState<'light' | 'dark'>('dark')
   const [onFooter, setOnFooter] = useState(false)
+  // Glass: frosted cream bar once the visitor has scrolled past the top (never over the home intro).
+  const [glass, setGlass] = useState(false)
+  // Tucked: bar slides away while scrolling down and comes back on scroll up.
+  const [tucked, setTucked] = useState(false)
+  const panelOpenRef = useRef(false)
   void showVideoProp
 
   useEffect(() => {
@@ -91,8 +97,6 @@ export default function SiteNav({
       const h = bar ? bar.getBoundingClientRect().height : 72
       const y = Math.max(8, Math.min(h / 2, 60)) + (bar ? bar.getBoundingClientRect().top : 0)
       const w = window.innerWidth
-      const ft = document.querySelector('footer')
-      setOnFooter(!!ft && ft.getBoundingClientRect().top < y)
       const votes = [0.12, 0.5, 0.88].map((f) => darkAt(w * f, y))
       setTone(votes.filter(Boolean).length >= 2 ? 'light' : 'dark')
     }
@@ -108,6 +112,47 @@ export default function SiteNav({
       window.removeEventListener('scroll', onMove)
       window.removeEventListener('resize', onMove)
       window.clearInterval(timer)
+    }
+  }, [pathname])
+
+  // Keep the bar visible while the side menu or search is open
+  useEffect(() => {
+    panelOpenRef.current = sidebarOpen || searchOpen
+    if (panelOpenRef.current) setTucked(false)
+  }, [sidebarOpen, searchOpen])
+
+  // Hide on scroll down, show on scroll up, glass once past the top
+  useEffect(() => {
+    const TOP = 80 // always shown, never glass, within this distance of the top
+    const STEP = 6 // ignore tiny scroll movements to avoid flicker
+    let lastY = window.scrollY
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      const track = document.getElementById('kh-track')
+      const inIntro = document.body.dataset.khVeil === 'on'
+        || (!!track && y < track.offsetTop + track.offsetHeight - 80)
+      const nearTop = y < TOP
+      setGlass(!inIntro && !nearTop)
+      const bar = navRef.current
+      const ft = document.querySelector('footer')
+      // middle of the bar's resting place (offsetTop ignores the slide-away transform)
+      const mid = bar ? bar.offsetTop + Math.min(bar.offsetHeight / 2, 60) : 40
+      setOnFooter(!inIntro && !!ft && ft.getBoundingClientRect().top < mid)
+      if (inIntro || nearTop || panelOpenRef.current) { setTucked(false); lastY = y; return }
+      const d = y - lastY
+      if (d > STEP) { setTucked(true); lastY = y }
+      else if (d < -STEP) { setTucked(false); lastY = y }
+    }
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
     }
   }, [pathname])
 
@@ -174,7 +219,8 @@ export default function SiteNav({
     <>
       <header
         ref={navRef}
-        className={`site-nav nav-clear tone-${tone} ${onFooter ? 'on-footer' : ''} ${navHidden ? 'nav-hidden' : ''}`}
+        className={`site-nav nav-clear tone-${tone} ${glass ? 'nav-glass' : ''} ${tucked ? 'nav-tucked' : ''} ${onFooter ? 'on-footer' : ''} ${navHidden ? 'nav-hidden' : ''}`}
+        onFocusCapture={() => setTucked(false)}
       >
         <div className="nav-bar">
           {/* Left — Hamburger */}

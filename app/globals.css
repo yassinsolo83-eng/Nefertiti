@@ -1082,6 +1082,56 @@ html[data-c-motion="still"] *, html[data-c-motion="still"] *::before, html[data-
 .nav-clear.on-footer .nav-links a { color: #f4f0e8; }
 .nav-clear.on-footer .nav-icon { color: #f4f0e8; border-color: rgba(244,240,232,.5); }
 
+/* ══════════════════════════════════
+   NAV — frosted glass once scrolled; slides away on scroll down, back on scroll up
+══════════════════════════════════ */
+.site-nav {
+  transition: transform .4s cubic-bezier(.22,.61,.36,1), background-color .4s ease, box-shadow .4s ease,
+    backdrop-filter .4s ease, -webkit-backdrop-filter .4s ease, opacity .3s ease;
+  will-change: transform;
+}
+.site-nav.nav-tucked { transform: translateY(calc(-100% - 16px)); }
+body:has(.retreat-bar) .site-nav.nav-tucked { transform: translateY(calc(-100% - 16px - var(--retreat-bar-h))); }
+.site-nav.nav-tucked .nav-bar { pointer-events: none; }
+
+.site-nav.nav-clear.nav-glass {
+  background-color: rgba(243,240,232,.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 1px 0 rgba(141,76,101,.12), 0 8px 24px rgba(60,24,38,.06);
+}
+.nav-clear.nav-glass::before { opacity: 0; }
+.nav-clear.nav-glass .nav-brand,
+.nav-clear.nav-glass .nav-links a { color: var(--plum); }
+.nav-clear.nav-glass .nav-icon { color: var(--foreground); border-color: rgba(141,76,101,.3); }
+.nav-clear.nav-glass .nav-icon:hover { border-color: var(--primary); background: rgba(141,76,101,.06); }
+
+/* Over the dark footer: deep plum glass, cream logo */
+.site-nav.nav-clear.nav-glass.on-footer {
+  background-color: rgba(107,58,78,.72);
+  box-shadow: 0 1px 0 rgba(244,240,232,.1);
+}
+.nav-clear.nav-glass.on-footer .nav-brand,
+.nav-clear.nav-glass.on-footer .nav-links a { color: #f4f0e8; }
+.nav-clear.nav-glass.on-footer .nav-icon { color: #f4f0e8; border-color: rgba(244,240,232,.5); }
+.nav-clear.nav-glass.on-footer .nav-icon:hover { border-color: #f4f0e8; background: rgba(244,240,232,.12); }
+
+/* Comfort tone: glass follows the chosen background */
+html[data-c-tone="soft"] .site-nav.nav-clear.nav-glass:not(.on-footer) { background-color: rgba(235,227,209,.75); }
+html[data-c-tone="dim"] .site-nav.nav-clear.nav-glass:not(.on-footer) { background-color: rgba(221,210,188,.75); }
+
+/* Browsers without blur: near-solid so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-nav.nav-clear.nav-glass { background-color: rgba(243,240,232,.96); }
+  .site-nav.nav-clear.nav-glass.on-footer { background-color: rgba(107,58,78,.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav { transition: opacity .2s ease, background-color .2s ease; }
+  .site-nav.nav-tucked,
+  body:has(.retreat-bar) .site-nav.nav-tucked { transform: none; opacity: 0; }
+}
+
 /* Settings ball and back-to-top button share one horizontal line (same centre height) */
 @media (max-width: 860px) { .cf-dock { bottom: 18px; } }
 body:has(.cookie-notice) .to-top { bottom: 151px; }
