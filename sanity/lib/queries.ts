@@ -28,8 +28,8 @@ import type { Destination, DestDetail, Retreat, PageImages, PageTexts, HomeStat,
 import type { SeoFields, SeoPageKey } from '@/lib/seo'
 import { PRE_CALL_FORM_QUERY, normalizePreCallForm, type PreCallForm } from '@/lib/preCallForm'
 
-// ── Revalidation: Sanity data refreshes every 60 seconds ──
-const REVALIDATE = 3600
+// ── Revalidation: Sanity changes show on the site within 5 minutes ──
+const REVALIDATE = 300
 
 // ── Helper: light Sanity images ──
 // Images are stored in Sanity at the size they were uploaded (often several MB from a phone).
