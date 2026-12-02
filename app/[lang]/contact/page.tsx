@@ -26,15 +26,31 @@ export default async function Page() {
     getMoreDestinations(),
   ])
 
+  // The questions shown on the page, also described for search engines
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  }
+
   return (
-    <ContactPage
-      faqs={faqs}
-      whatsappLink={settings.whatsappLink}
-      socialLinks={settings.socialLinks}
-      appointmentServices={settings.appointmentServices}
-      pageImages={pageImages}
-      destinations={[...featured, ...more]}
-      featuredIds={featured.map((d) => d.id)}
-    />
+    <>
+      {faqs.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }} />
+      )}
+      <ContactPage
+        faqs={faqs}
+        whatsappLink={settings.whatsappLink}
+        socialLinks={settings.socialLinks}
+        appointmentServices={settings.appointmentServices}
+        pageImages={pageImages}
+        destinations={[...featured, ...more]}
+        featuredIds={featured.map((d) => d.id)}
+      />
+    </>
   )
 }
