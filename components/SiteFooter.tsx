@@ -74,6 +74,9 @@ export default function SiteFooter() {
         </span>
         <span>{texts?.footerSignoff}</span>
       </div>
+      <p className="footer-credit">
+        Made by <a href="https://madebykareem.com" target="_blank" rel="noopener noreferrer">Kareem</a>
+      </p>
     </footer>
   )
 }
