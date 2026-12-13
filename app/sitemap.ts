@@ -1,3 +1,4 @@
+import { articleSlugs } from '@/app/[lang]/journal/articles'
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/site'
 import { localePath } from '@/lib/i18n'
@@ -65,7 +66,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
 
   const journalRoutes: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/journal/how-to-plan-a-yoga-retreat-in-egypt`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/journal`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    ...articleSlugs.map((slug) => ({ url: `${SITE_URL}/journal/${slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ]
 
   const collaborationRoutes: MetadataRoute.Sitemap = collaborations.map((c) => ({

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { currentLocale, getPartners, getSiteSettings } from '@/sanity/lib/queries'
+import { breadcrumbJsonLd, jsonLdHtml, SECTION_LABELS } from '@/lib/jsonld'
 import { getUi } from '@/lib/ui'
 import { cropUrl } from '@/sanity/lib/image'
 import PartnerDetailPage from '@/components/PartnerDetailPage'
@@ -29,9 +30,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function Page({ params }: Params) {
   const { id } = await params
-  const partners = await getPartners()
+  const [partners, locale] = await Promise.all([getPartners(), currentLocale()])
   const partner = partners.find((p) => p.id === id)
   if (!partner) return notFound()
 
-  return <PartnerDetailPage partner={partner} />
+  const crumbs = breadcrumbJsonLd(locale, [
+    { name: SECTION_LABELS[locale].partners, path: '/partners' },
+    { name: partner.name, path: `/partners/${id}` },
+  ])
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(crumbs)} />
+      <PartnerDetailPage partner={partner} />
+    </>
+  )
 }

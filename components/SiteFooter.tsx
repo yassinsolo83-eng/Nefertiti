@@ -49,6 +49,7 @@ export default function SiteFooter() {
           {NAV.map(([label, href]) => (
             <Link key={label} href={href}>{label}</Link>
           ))}
+          <Link href="/journal">{t.journal}</Link>
         </div>
         <div>
           <p className="footer-label">{t.contact}</p>

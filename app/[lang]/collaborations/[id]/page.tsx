@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
 import { buildMetadata } from '@/lib/seo'
 import { currentLocale, getCollaborations, getSiteSettings } from '@/sanity/lib/queries'
+import { breadcrumbJsonLd, jsonLdHtml, SECTION_LABELS } from '@/lib/jsonld'
 import { getUi } from '@/lib/ui'
 import { fitUrl } from '@/sanity/lib/image'
 import SiteNav from '@/components/SiteNav'
@@ -42,6 +43,10 @@ export default async function CollaborationDetailPage({ params }: Params) {
   return (
     <main className="inner-page">
       <SiteNav solid />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(breadcrumbJsonLd(locale, [
+        { name: SECTION_LABELS[locale].collaborations, path: '/collaborations' },
+        { name: item.name, path: `/collaborations/${id}` },
+      ]))} />
 
       <section className={s.detail}>
         <div className="dest-index-back"><BackButton /></div>

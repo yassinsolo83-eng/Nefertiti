@@ -7,6 +7,7 @@ import { currentLocale, getSiteSettings } from '@/sanity/lib/queries'
 import LegalPage from '@/components/LegalPage'
 import Link from '@/components/LocLink'
 import { getArticle, articleSlugs } from '../articles'
+import { breadcrumbJsonLd, faqJsonLd, jsonLdHtml, SECTION_LABELS } from '@/lib/jsonld'
 
 type Params = { params: Promise<{ slug: string }> }
 
@@ -34,6 +35,9 @@ export default async function Page({ params }: Params) {
   const article = getArticle(slug, locale)
   if (!article) return notFound()
 
+  // Question-style headings with their first paragraph as the short answer (shown on the page)
+  const faq = faqJsonLd(article.sections.filter((s) => s.heading.trim().endsWith('?')).map((s) => ({ q: s.heading, a: s.paragraphs[0] || '' })))
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -41,7 +45,8 @@ export default async function Page({ params }: Params) {
     description: article.metaDescription,
     inLanguage: locale,
     datePublished: article.published,
-    dateModified: article.published,
+    dateModified: article.modified || article.published,
+    image: `${SITE_URL}/og-image.jpg`,
     mainEntityOfPage: `${SITE_URL}${localePath(locale, `/journal/${slug}`)}`,
     author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
@@ -50,6 +55,11 @@ export default async function Page({ params }: Params) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(breadcrumbJsonLd(locale, [
+        { name: SECTION_LABELS[locale].journal, path: '/journal' },
+        { name: article.title, path: `/journal/${slug}` },
+      ]))} />
+      {faq && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faq)} />}
       <LegalPage
         locale={locale}
         eyebrow={article.eyebrow}

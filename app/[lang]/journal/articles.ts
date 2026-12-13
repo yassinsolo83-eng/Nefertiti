@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n'
+import { moreArticles } from './articles-more'
 
 type Section = { id: string; heading: string; paragraphs: string[]; link?: { href: string; label: string } }
 export type Article = {
@@ -8,6 +9,7 @@ export type Article = {
   eyebrow: string
   updatedLabel: string
   published: string
+  modified?: string
   intro: string
   sections: Section[]
 }
@@ -171,9 +173,16 @@ const yogaRetreatEgypt: Record<Locale, Article> = {
 
 const articles: Record<string, Record<Locale, Article>> = {
   'how-to-plan-a-yoga-retreat-in-egypt': yogaRetreatEgypt,
+  ...moreArticles,
 }
 
 export const articleSlugs = Object.keys(articles)
+
+export function listArticles(locale: Locale) {
+  return articleSlugs
+    .map((slug) => ({ slug, article: articles[slug][locale] }))
+    .sort((a, b) => b.article.published.localeCompare(a.article.published))
+}
 
 export function getArticle(slug: string, locale: Locale): Article | null {
   return articles[slug]?.[locale] ?? null

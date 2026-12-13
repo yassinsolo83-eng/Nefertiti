@@ -5,6 +5,7 @@ import { ArrowUpRight, Calendar, Check, MapPin, Moon } from 'lucide-react'
 import { buildMetadata } from '@/lib/seo'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 import { currentLocale, getRetreatBySlug, getSiteSettings } from '@/sanity/lib/queries'
+import { breadcrumbJsonLd, jsonLdHtml, SECTION_LABELS } from '@/lib/jsonld'
 import { getUi } from '@/lib/ui'
 import { localePath } from '@/lib/i18n'
 import { formatRetreatDates, isPastRetreat, retreatNights } from '@/lib/retreat-utils'
@@ -72,6 +73,10 @@ export default async function RetreatDetailPage({ params }: Params) {
     <main className="inner-page">
       <SiteNav solid />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(breadcrumbJsonLd(locale, [
+        { name: SECTION_LABELS[locale].retreats, path: '/retreats' },
+        { name: r.title, path: `/retreats/${slug}` },
+      ]))} />
 
       {/* Hero */}
       <section className="page-hero page-hero-split">
