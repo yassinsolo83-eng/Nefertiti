@@ -36,6 +36,8 @@ const nextConfig = {
       // One address for the Red Sea page (the Google-indexed one)
       { source: '/destinations/the-red-sea', destination: '/destinations/red-sea', permanent: true },
       { source: '/it/destinations/the-red-sea', destination: '/it/destinations/red-sea', permanent: true },
+      // Old mixed-language address seen by Google
+      { source: '/it/en/:path*', destination: '/it/:path*', permanent: true },
       { source: '/en', destination: '/', permanent: true },
       { source: '/en/:path*', destination: '/:path*', permanent: true },
     ]

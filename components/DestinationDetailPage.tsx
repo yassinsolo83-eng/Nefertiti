@@ -9,11 +9,13 @@ import SiteFooter from '@/components/SiteFooter'
 import BackButton from '@/components/BackButton'
 import s from '@/app/[lang]/destinations/[slug]/destination-detail.module.css'
 import Img from '@/components/Img'
+import RelatedGuides from '@/components/RelatedGuides'
+import type { Guide } from '@/app/[lang]/journal/related'
 import { useUi } from '@/components/LocaleProvider'
 
-type Props = { dest: Destination | null; detail: DestDetail | null }
+type Props = { dest: Destination | null; detail: DestDetail | null; guides?: Guide[] }
 
-export default function DestinationDetailPage({ dest, detail }: Props) {
+export default function DestinationDetailPage({ dest, detail, guides }: Props) {
   const t = useUi().detail
   const [scrolled, setScrolled] = useState(false)
 
@@ -132,6 +134,8 @@ export default function DestinationDetailPage({ dest, detail }: Props) {
           ))}
         </div>
       </section>
+
+      <RelatedGuides guides={guides} />
 
       {/* ── PARALLAX CTA ── */}
       <section

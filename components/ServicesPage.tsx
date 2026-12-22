@@ -10,11 +10,13 @@ import styles from '@/app/[lang]/services/services.module.css'
 import { Ornament } from '@/components/Motif'
 import Link from '@/components/LocLink'
 import Img from '@/components/Img'
+import RelatedGuides from '@/components/RelatedGuides'
+import type { Guide } from '@/app/[lang]/journal/related'
 import type { PageTexts } from '@/lib/data'
 
-type Props = { serviceTiers: ServiceTier[]; heroImage: string; texts: PageTexts }
+type Props = { serviceTiers: ServiceTier[]; heroImage: string; texts: PageTexts; guides?: Guide[] }
 
-export default function ServicesPage({ serviceTiers, heroImage, texts }: Props) {
+export default function ServicesPage({ serviceTiers, heroImage, texts, guides }: Props) {
   const [activeIdx, setActiveIdx] = useState(0)
   const listRef = useRef<HTMLDivElement>(null)
   const [imgY, setImgY] = useState(0)
@@ -94,6 +96,8 @@ export default function ServicesPage({ serviceTiers, heroImage, texts }: Props) 
           </div>
         </div>
       </section>
+
+      <RelatedGuides guides={guides} />
 
       <SiteFooter />
     </main>

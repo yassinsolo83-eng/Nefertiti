@@ -510,9 +510,119 @@ const whyEgypt: Record<Locale, Article> = {
   },
 }
 
+const meditationRetreats: Record<Locale, Article> = {
+  en: {
+    metaTitle: 'Meditation Retreats in Egypt: Desert and Red Sea | Nefertiti',
+    metaDescription: 'How to plan a meditation retreat in Egypt: desert, Siwa, the Red Sea or the Nile, the daily rhythm, the best season and what to prepare.',
+    title: 'Meditation retreats in Egypt',
+    eyebrow: 'Journal',
+    updatedLabel: '22 December 2026',
+    published: '2026-12-22',
+    intro: 'A meditation retreat needs quiet, space and a gentle rhythm. Egypt offers several very different settings for that. This guide is for meditation, yoga and breathwork teachers choosing where and how to hold a retreat.',
+    sections: [
+      {
+        id: 'where',
+        heading: 'Where can you hold a meditation retreat in Egypt?',
+        paragraphs: [
+          'The desert and Siwa suit silent and inward retreats, with open horizons and clear night skies. The Red Sea suits groups who want stillness with warm water and easy comfort. Luxor and Aswan add the calm of the Nile and the atmosphere of ancient places.',
+          'Choose the setting by the kind of quiet your guests need.',
+        ],
+        link: { href: '/destinations', label: 'Explore our destinations' },
+      },
+      {
+        id: 'red-sea',
+        heading: 'Is the Red Sea good for a meditation retreat?',
+        paragraphs: [
+          'Yes. Sunrise sits by the water, slow days and quiet evenings give a natural structure to practice. Look for a venue with a calm, shaded or indoor practice space away from busy areas.',
+        ],
+        link: { href: '/destinations/red-sea', label: 'Explore the Red Sea' },
+      },
+      {
+        id: 'day',
+        heading: 'What does a day on a meditation retreat look like?',
+        paragraphs: [
+          'A simple rhythm works well: meditation at sunrise, breakfast, a longer morning practice, free time through the middle of the day, then a sunset sit or sound healing in the evening.',
+          'Leave real gaps in the programme. Silence and rest are part of the practice.',
+        ],
+        link: { href: '/experiences', label: 'See our experiences' },
+      },
+      {
+        id: 'when',
+        heading: 'When is the best time for a meditation retreat in Egypt?',
+        paragraphs: [
+          'October to April is the most comfortable time for outdoor practice in most of Egypt. In summer, choose the Red Sea and practise early and late in the day. Desert nights can be cold in winter, so ask guests to bring warm layers.',
+        ],
+        link: { href: '/journal/best-time-for-a-retreat-in-egypt', label: 'Read: the best time of year for a retreat' },
+      },
+      {
+        id: 'prepare',
+        heading: 'What should you decide before booking?',
+        paragraphs: [
+          'Define your group size, the length of the stay, how much silence you want and the level of comfort your guests expect. Then share your dates with us so we can check venues and partners.',
+        ],
+        link: { href: '/pre-call', label: 'Book a discovery call' },
+      },
+    ],
+  },
+  it: {
+    metaTitle: 'Ritiri di meditazione in Egitto: deserto e Mar Rosso | Nefertiti',
+    metaDescription: 'Come organizzare un ritiro di meditazione in Egitto: deserto, Siwa, Mar Rosso o Nilo, il ritmo delle giornate, la stagione migliore e cosa preparare.',
+    title: 'Ritiri di meditazione in Egitto',
+    eyebrow: 'Journal',
+    updatedLabel: '22 dicembre 2026',
+    published: '2026-12-22',
+    intro: 'Un ritiro di meditazione ha bisogno di quiete, spazio e un ritmo dolce. L\'Egitto offre ambienti molto diversi per tutto questo. Questa guida è pensata per insegnanti di meditazione, yoga e respiro che stanno scegliendo dove e come organizzare un ritiro.',
+    sections: [
+      {
+        id: 'where',
+        heading: 'Dove organizzare un ritiro di meditazione in Egitto?',
+        paragraphs: [
+          'Il deserto e Siwa sono adatti ai ritiri silenziosi e introspettivi, con orizzonti aperti e cieli limpidi di notte. Il Mar Rosso è adatto ai gruppi che cercano quiete con acqua calda e comfort. Luxor e Assuan aggiungono la calma del Nilo e l\'atmosfera dei luoghi antichi.',
+          'Scegli in base al tipo di silenzio di cui hanno bisogno i tuoi ospiti.',
+        ],
+        link: { href: '/destinations', label: 'Scopri le nostre destinazioni' },
+      },
+      {
+        id: 'red-sea',
+        heading: 'Il Mar Rosso è adatto a un ritiro di meditazione?',
+        paragraphs: [
+          'Sì. La pratica all\'alba vicino all\'acqua, le giornate lente e le serate tranquille danno una struttura naturale. Cerca una struttura con uno spazio per la pratica silenzioso, ombreggiato o al chiuso, lontano dalle zone affollate.',
+        ],
+        link: { href: '/destinations/red-sea', label: 'Scopri il Mar Rosso' },
+      },
+      {
+        id: 'day',
+        heading: 'Com’è una giornata in un ritiro di meditazione?',
+        paragraphs: [
+          'Funziona un ritmo semplice: meditazione all\'alba, colazione, una pratica più lunga al mattino, tempo libero nelle ore centrali, poi una seduta al tramonto o un bagno sonoro la sera.',
+          'Lascia vere pause nel programma. Silenzio e riposo fanno parte della pratica.',
+        ],
+        link: { href: '/experiences', label: 'Scopri le nostre esperienze' },
+      },
+      {
+        id: 'when',
+        heading: 'Qual è il periodo migliore per un ritiro di meditazione in Egitto?',
+        paragraphs: [
+          'Da ottobre ad aprile è il periodo più confortevole per praticare all\'aperto nella maggior parte dell\'Egitto. In estate scegli il Mar Rosso e pratica al mattino presto e a fine giornata. In inverno le notti nel deserto possono essere fredde, quindi chiedi agli ospiti di portare strati caldi.',
+        ],
+        link: { href: '/journal/best-time-for-a-retreat-in-egypt', label: 'Leggi: il periodo migliore per un ritiro' },
+      },
+      {
+        id: 'prepare',
+        heading: 'Cosa decidere prima di prenotare?',
+        paragraphs: [
+          'Definisci la dimensione del gruppo, la durata del soggiorno, quanto silenzio desideri e il livello di comfort che si aspettano i tuoi ospiti. Poi condividi con noi le date, così verifichiamo strutture e partner.',
+        ],
+        link: { href: '/pre-call', label: 'Prenota una call conoscitiva' },
+      },
+    ],
+  },
+}
+
 export const moreArticles: Record<string, Record<Locale, Article>> = {
   'corporate-wellness-retreats-in-egypt': corporateRetreats,
   'wellness-and-mindfulness-retreats-on-the-red-sea': redSeaRetreats,
   'best-time-for-a-retreat-in-egypt': bestTime,
   'why-host-your-retreat-in-egypt': whyEgypt,
+  'meditation-retreats-in-egypt': meditationRetreats,
 }

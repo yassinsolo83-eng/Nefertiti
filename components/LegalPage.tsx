@@ -19,13 +19,14 @@ type Props = {
   intro: ReactNode
   sections: LegalSection[]
   locale: Locale
+  after?: ReactNode
 }
 
 /**
  * Shared layout for the Terms & Conditions and Privacy Policy pages:
  * title, last-updated date, a sticky table of contents and numbered sections.
  */
-export default function LegalPage({ eyebrow, title, updated, intro, sections, locale }: Props) {
+export default function LegalPage({ eyebrow, title, updated, intro, sections, locale, after }: Props) {
   const t = getUi(locale).legal
   return (
     <main className="inner-page">
@@ -63,6 +64,8 @@ export default function LegalPage({ eyebrow, title, updated, intro, sections, lo
           ))}
         </div>
       </section>
+
+      {after}
 
       <SiteFooter />
     </main>

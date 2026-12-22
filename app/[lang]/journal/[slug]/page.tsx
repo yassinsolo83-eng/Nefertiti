@@ -5,6 +5,8 @@ import { SITE_NAME, SITE_URL } from '@/lib/site'
 import { localePath } from '@/lib/i18n'
 import { currentLocale, getSiteSettings } from '@/sanity/lib/queries'
 import LegalPage from '@/components/LegalPage'
+import RelatedGuides from '@/components/RelatedGuides'
+import { articleGuides } from '../related'
 import Link from '@/components/LocLink'
 import { getArticle, articleSlugs } from '../articles'
 import { breadcrumbJsonLd, faqJsonLd, jsonLdHtml, SECTION_LABELS } from '@/lib/jsonld'
@@ -61,6 +63,7 @@ export default async function Page({ params }: Params) {
       ]))} />
       {faq && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faq)} />}
       <LegalPage
+        after={<RelatedGuides guides={articleGuides(slug, locale)} />}
         locale={locale}
         eyebrow={article.eyebrow}
         title={article.title}

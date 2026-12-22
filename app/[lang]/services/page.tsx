@@ -4,6 +4,7 @@ import { getUi } from '@/lib/ui'
 
 import { currentLocale, getPageImages, getPageTexts, getServiceTiers, getSiteSettings } from '@/sanity/lib/queries'
 import ServicesPage from '@/components/ServicesPage'
+import { pageGuides } from '../journal/related'
 import { faqJsonLd, jsonLdHtml } from '@/lib/jsonld'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,7 +32,7 @@ export default async function Page() {
   return (
     <>
       {faq && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faq)} />}
-      <ServicesPage serviceTiers={serviceTiers} heroImage={pageImages.servicesHero} texts={texts} />
+      <ServicesPage serviceTiers={serviceTiers} heroImage={pageImages.servicesHero} texts={texts} guides={pageGuides('services', locale)} />
     </>
   )
 }

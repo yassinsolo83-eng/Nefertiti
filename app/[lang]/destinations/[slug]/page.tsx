@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { currentLocale, getDestinationBySlug, getSiteSettings } from '@/sanity/lib/queries'
 import { getUi } from '@/lib/ui'
 import DestinationDetailPage from '@/components/DestinationDetailPage'
+import { destinationGuides } from '../../journal/related'
 import { SITE_URL } from '@/lib/site'
 import { buildMetadata } from '@/lib/seo'
 import { breadcrumbJsonLd, faqJsonLd, jsonLdHtml, SECTION_LABELS } from '@/lib/jsonld'
@@ -85,7 +86,7 @@ export default async function Page({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(crumbs)} />
       {faq && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faq)} />}
-      <DestinationDetailPage dest={dest} detail={detail} />
+      <DestinationDetailPage guides={destinationGuides(slug, locale)} dest={dest} detail={detail} />
     </>
   )
 }
