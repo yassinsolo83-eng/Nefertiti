@@ -770,6 +770,7 @@ export const menuPages: Record<string, string> = {
   collaborations: '/collaborations',
   howItWorks: '/how-it-works',
   contact: '/contact',
+  journal: '/journal',
   preCall: '/pre-call',
 }
 export const menuDefaults: [string, string][] = [
@@ -782,5 +783,6 @@ export const menuDefaults: [string, string][] = [
   ['Partners', '/partners'],
   ['Collaborations', '/collaborations'],
   ['How It Works', '/how-it-works'],
+  ['Journal', '/journal'],
   ['Contact', '/contact'],
 ]

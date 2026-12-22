@@ -81,6 +81,7 @@ export const siteSettings = defineType({
                   { title: 'Partners', value: 'partners' },
                   { title: 'Collaborations', value: 'collaborations' },
                   { title: 'How It Works', value: 'howItWorks' },
+                  { title: 'Journal', value: 'journal' },
                   { title: 'Contact', value: 'contact' },
                   { title: 'Pre-Call form', value: 'preCall' },
                 ],

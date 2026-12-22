@@ -377,6 +377,7 @@ export const menuLabelsIt: Record<string, string> = {
   '/partners': 'Partner',
   '/collaborations': 'Collaborazioni',
   '/how-it-works': 'Come funziona',
+  '/journal': 'Journal',
   '/contact': 'Contatti',
   '/pre-call': 'Pre-call',
 }
