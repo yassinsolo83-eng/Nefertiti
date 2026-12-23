@@ -40,6 +40,7 @@ export default async function AboutPage() {
 
       <section className={`dest-index-hero ${styles.header}`}>
         <div className="dest-index-back"><BackButton /></div>
+        <p className="eyebrow">{texts.aboutEyebrow}</p>
         <Ornament name="sun" center />
         <h1 className="dest-index-title">{texts.aboutTitle}</h1>
         <p className="dest-index-sub">{texts.aboutSubtitle}</p>

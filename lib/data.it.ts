@@ -331,6 +331,7 @@ export const pageTextDefaultsIt: PageTexts = {
   howItWorksPageLead: 'Otto passi, dal tuo primo messaggio fino a ritrovarti in Egitto con la tua community.',
   howItWorksPageButton: 'Condividi la tua idea, poi prenota una call',
   aboutTitle: 'Chi siamo',
+  aboutEyebrow: '◆ NEFERTITI RETREATS',
   aboutSubtitle: 'La storia e le persone dietro Nefertiti.',
   aboutQuote1: 'Ho sempre creduto che alcune delle cose più belle della vita comincino quando troviamo il coraggio di ricominciare.',
   aboutQuote2: 'Non sempre abbiamo bisogno che qualcuno ci dia le risposte. A volte abbiamo bisogno che qualcuno si sieda accanto a noi mentre troviamo le nostre.',

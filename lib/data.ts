@@ -729,6 +729,7 @@ export const pageTextDefaults = {
   howItWorksPageLead: 'Eight steps from your first message to standing in Egypt with your community.',
   howItWorksPageButton: 'Share your idea, then book a call',
   aboutTitle: 'About',
+  aboutEyebrow: '◆ NEFERTITI RETREATS',
   aboutSubtitle: 'The story and the people behind Nefertiti.',
   aboutQuote1: 'I’ve always believed that some of the most beautiful things in life begin when we find the courage to start again.',
   aboutQuote2: 'We don’t always need someone to give us the answers. Sometimes we need someone to sit beside us while we find our own.',

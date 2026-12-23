@@ -94,7 +94,8 @@ export const pageTexts = defineType({
     txt('howItWorksPageButton', 'Button text', 'howItWorks', 'Original: Share your idea, then book a call'),
 
     // ── About ──
-    txt('aboutTitle', 'Title (on the banner)', 'about', 'Original: About'),
+    txt('aboutEyebrow', 'Small label', 'about', 'Original: ◆ NEFERTITI RETREATS'),
+    txt('aboutTitle', 'Title', 'about', 'Original: About'),
     txt('aboutSubtitle', 'Line under the title', 'about', 'Original: The story and the people behind Nefertiti.'),
     ...[1, 2, 3, 4, 5].map((n) =>
       txt(`aboutQuote${n}`, `Large quote ${n}`, 'about', 'Copy one sentence exactly from the founder story: the page shows it large at that spot. Leave empty to keep the original one.', true),
