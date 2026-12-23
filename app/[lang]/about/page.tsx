@@ -36,25 +36,20 @@ export default async function AboutPage() {
 
   return (
     <main className="inner-page">
-      <SiteNav overHero />
+      <SiteNav solid />
 
-      <section className="phero" style={{ backgroundImage: `url('${pageImages.aboutHero}')`, backgroundPosition: 'center bottom' }}>
-        <div className="phero-shade" />
-        <div className="phero-back hero-back">
-          <BackButton />
-        </div>
-        <div className="phero-content">
-          <Ornament name="cartouche-ankh" />
-          <h1>{texts.aboutTitle}</h1>
-          <p className="phero-sub">{texts.aboutSubtitle}</p>
-        </div>
+      <section className={`dest-index-hero ${styles.header}`}>
+        <div className="dest-index-back"><BackButton /></div>
+        <Ornament name="sun" center />
+        <h1 className="dest-index-title">{texts.aboutTitle}</h1>
+        <p className="dest-index-sub">{texts.aboutSubtitle}</p>
       </section>
 
       {chapters.map((chapter, i) => {
         const photo = photos[i]
         const last = i === chapters.length - 1
         return (
-          <section key={i} className={`${styles.chapter} ${i % 2 ? styles.tinted : ''}`}>
+          <section key={i} className={`${styles.chapter} ${i === 0 ? styles.first : ''} ${i % 2 ? styles.tinted : ''}`}>
             <div className={photo ? `${styles.split} ${i % 2 ? styles.flip : ''}` : styles.single}>
               {photo && (
                 <figure className={styles.photo}>

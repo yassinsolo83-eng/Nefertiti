@@ -25,7 +25,8 @@ export const pageImages = defineType({
     { name: 'contact', title: 'Contact' },
   ],
   fields: [
-    img('aboutHero', 'About — Top banner', 'about', 'Wide image at the top of the About page.'),
+    // Not shown any more: the About page opens with its title. Kept so the stored image stays valid.
+    { ...img('aboutHero', 'About — Top banner', 'about'), hidden: true },
     img('founderPhoto', 'About — Founder photo', 'about'),
     ...[2, 3, 4, 5].map((n) =>
       img(`aboutPhoto${n}`, `About — Chapter ${n} photo`, 'about', 'Photo beside this chapter of the founder story. Leave empty to show the chapter without a photo.'),

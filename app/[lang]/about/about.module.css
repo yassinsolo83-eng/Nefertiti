@@ -4,6 +4,10 @@
 .tinted { background: var(--muted); }
 .chapter:last-of-type { padding-bottom: 112px; }
 
+/* The page opens with the title and the turning wheel, then straight into the first chapter */
+.header { padding-bottom: 0; }
+.chapter.first { padding-top: 48px; }
+
 /* Chapter with a photo: photo and text side by side */
 .split {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -17,7 +21,7 @@
 
 .photo { position: sticky; top: 112px; margin: 0; }
 .photo img {
-  width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 14px; display: block;
+  width: 100%; height: auto; border-radius: 14px; display: block;
   box-shadow: 0 20px 50px rgba(46,24,64,.12);
 }
 .caption {
@@ -69,6 +73,7 @@
 @media (max-width: 520px) {
   .chapter { padding: 56px max(20px, 6vw); }
   .chapter:last-of-type { padding-bottom: 80px; }
+  .chapter.first { padding-top: 32px; }
   .paragraph { font-size: 14px; }
   .quote { margin: 28px 0; padding-left: 18px; }
 }
