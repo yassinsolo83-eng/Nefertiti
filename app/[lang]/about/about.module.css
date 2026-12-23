@@ -8,6 +8,11 @@
 .header { padding-bottom: 0; }
 .chapter.first { padding-top: 48px; }
 
+/* The lotus rosette turns slowly, like the sun wheel on the other pages */
+.rosette { width: 96px; height: 96px; animation: turn 30s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rosette { animation: none; } }
+
 /* Chapter with a photo: photo and text side by side */
 .split {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -74,6 +79,7 @@
   .chapter { padding: 56px max(20px, 6vw); }
   .chapter:last-of-type { padding-bottom: 80px; }
   .chapter.first { padding-top: 32px; }
+  .rosette { width: 84px; height: 84px; }
   .paragraph { font-size: 14px; }
   .quote { margin: 28px 0; padding-left: 18px; }
 }
