@@ -144,18 +144,18 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         />
       </head>
       <body className="antialiased">
+        <LocaleProvider locale={locale}>
         <RetreatBar retreat={barRetreat} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <LocaleProvider locale={locale}>
         <SiteSettingsProvider value={{ contactEmail: settings.contactEmail, socialLinks: settings.socialLinks, whatsappLink: settings.whatsappLink, texts: pageTexts, menuItems, hiddenPaths }}>
           {children}
         </SiteSettingsProvider>
-        </LocaleProvider>
         <CookieNotice />
         <ComfortPanel />
+        </LocaleProvider>
         <ScrollMemory />
         <SeasonSleigh />
         {process.env.NODE_ENV === 'production' && <Analytics />}

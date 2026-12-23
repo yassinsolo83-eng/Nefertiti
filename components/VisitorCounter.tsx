@@ -46,7 +46,7 @@ export default function VisitorCounter({ visible }: { visible: boolean }) {
     const start = performance.now()
     const duration = 1900
     const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / duration)
+      const p = Math.max(0, Math.min(1, (now - start) / duration))
       setShown(Math.round(total * (1 - Math.pow(2, -10 * p))))
       if (p < 1) raf = requestAnimationFrame(tick)
       else setShown(total)
