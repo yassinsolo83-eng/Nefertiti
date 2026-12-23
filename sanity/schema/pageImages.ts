@@ -27,6 +27,9 @@ export const pageImages = defineType({
   fields: [
     img('aboutHero', 'About — Top banner', 'about', 'Wide image at the top of the About page.'),
     img('founderPhoto', 'About — Founder photo', 'about'),
+    ...[2, 3, 4, 5].map((n) =>
+      img(`aboutPhoto${n}`, `About — Chapter ${n} photo`, 'about', 'Photo beside this chapter of the founder story. Leave empty to show the chapter without a photo.'),
+    ),
     img('servicesHero', 'Services — Top banner', 'services', 'Wide image at the top of the Services page. Tier images are edited in Service Tiers.'),
     img('experiencesHero', 'Experiences — Top banner', 'experiences', 'Wide image at the top of the Experiences page. Each experience image is edited in Experiences.'),
     img('howItWorksHero', 'How It Works — Top banner', 'howItWorks', 'Wide image at the top of the How It Works page. Step images are edited in How It Works — Steps.'),

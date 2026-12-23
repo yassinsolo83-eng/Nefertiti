@@ -96,6 +96,9 @@ export const pageTexts = defineType({
     // ── About ──
     txt('aboutTitle', 'Title (on the banner)', 'about', 'Original: About'),
     txt('aboutSubtitle', 'Line under the title', 'about', 'Original: The story and the people behind Nefertiti.'),
+    ...[1, 2, 3, 4, 5].map((n) =>
+      txt(`aboutQuote${n}`, `Large quote ${n}`, 'about', 'Copy one sentence exactly from the founder story: the page shows it large at that spot. Leave empty to keep the original one.', true),
+    ),
 
     // ── Footer ──
     txt('footerTagline', 'Tagline', 'footer', 'Original: Find your peace within.'),

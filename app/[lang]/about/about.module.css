@@ -1,76 +1,74 @@
-/* ── About page ── */
+/* ── About page: the founder's story in chapters ── */
 
-/* Back button — overlaid on hero */
-.backWrap {
-  /* Back button visible on image */
-  position: absolute; top: 24px; left: max(28px, 6vw); z-index: 2;
+.chapter { padding: 88px max(28px, 6vw); }
+.tinted { background: var(--muted); }
+.chapter:last-of-type { padding-bottom: 112px; }
+
+/* Chapter with a photo: photo and text side by side */
+.split {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(40px, 6vw, 88px); align-items: start;
+  max-width: 1120px; margin: 0 auto;
 }
+.flip .photo { order: 2; }
 
-/* Hero — parallax fixed background */
-.hero {
-  position: relative;
-  width: 100%; height: 85vh;
-  margin-top: 100px;
-  background: url('/about-hero.webp') center bottom/cover fixed;
-}
+/* Chapter without a photo: one centred column */
+.single { max-width: 720px; margin: 0 auto; text-align: center; }
 
-/* Main section */
-.section {
-  padding: 80px max(28px, 6vw) 120px;
-}
-
-/* Two-column layout */
-.layout {
-  display: grid; grid-template-columns: 1fr;
-  gap: 0; align-items: start; max-width: 780px; margin: 0 auto;
-}
-
-/* Left — intro */
-.intro { position: sticky; top: 140px; }
-.title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(30px, 4vw, 48px);
-  font-weight: 400; line-height: 1.15;
-  color: var(--foreground); margin: 18px 0 0;
-  letter-spacing: -.02em;
-}
-
-/* Right — founder content */
-.content { display: flex; flex-direction: column; }
-
-.founderImg {
-  width: 100%; aspect-ratio: 16/10; border-radius: 14px;
-  overflow: hidden; margin-bottom: 32px;
+.photo { position: sticky; top: 112px; margin: 0; }
+.photo img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 14px; display: block;
   box-shadow: 0 20px 50px rgba(46,24,64,.12);
 }
-.founderImg img {
-  width: 100%; height: 100%; object-fit: cover;
+.caption {
+  margin-top: 16px; font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.4; color: var(--foreground);
+}
+.caption span {
+  display: block; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--gold-deep);
 }
 
-.founderText {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(18px, 2.5vw, 24px);
-  font-weight: 400; line-height: 1.6;
-  color: var(--foreground); margin-bottom: 24px;
+.head { margin-bottom: 28px; }
+.title {
+  font-family: 'Cormorant Garamond', serif; font-weight: 500;
+  font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -.01em;
+  color: var(--foreground); margin: 0;
+}
+.subtitle {
+  margin: 12px 0 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep);
 }
 
-.founderName {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 14px; font-weight: 500;
-  color: var(--foreground); margin-bottom: 32px; line-height: 1.6;
+.paragraph {
+  font-size: 15px; line-height: 1.95; color: var(--foreground); margin: 0 0 18px; white-space: pre-line;
 }
-.founderName span {
-  font-weight: 400; font-size: 12px;
-  color: var(--foreground); opacity: .55;
+
+/* The founder's own sentences, large */
+.quote {
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+  font-size: clamp(25px, 3vw, 34px); line-height: 1.35; color: var(--primary);
+  margin: 34px 0; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold-deep);
 }
+.single .quote {
+  border-left: 0; padding: 0; margin: 40px 0;
+}
+
+.sign {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.5;
+  color: var(--foreground); margin: 26px 0 0; white-space: pre-line;
+}
+
+.action { margin-top: 36px; }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; gap: 48px; }
-  .intro { position: static; }
-  .hero { height: 60vh; margin-top: 80px; background-attachment: scroll; }
+  .split { grid-template-columns: 1fr; gap: 36px; max-width: 620px; }
+  .flip .photo { order: 0; }
+  .photo { position: static; }
 }
 
 @media (max-width: 520px) {
-  .section { padding: 48px max(16px, 5vw) 80px; }
+  .chapter { padding: 56px max(20px, 6vw); }
+  .chapter:last-of-type { padding-bottom: 80px; }
+  .paragraph { font-size: 14px; }
+  .quote { margin: 28px 0; padding-left: 18px; }
 }

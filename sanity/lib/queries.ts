@@ -451,6 +451,16 @@ export async function getPageImages(): Promise<PageImages> {
   return merged
 }
 
+// Photos for chapters 2–5 of the About story. No built-in ones: an empty slot shows no photo.
+const ABOUT_PHOTOS_QUERY = `*[_id == "pageImages"][0] {
+  "photos": [aboutPhoto2.asset->url, aboutPhoto3.asset->url, aboutPhoto4.asset->url, aboutPhoto5.asset->url]
+}`
+
+export async function getAboutPhotos(): Promise<string[]> {
+  const result = await safeFetch<{ photos?: (string | null)[] } | null>(ABOUT_PHOTOS_QUERY, null)
+  return (result?.photos || []).map((url) => url || '')
+}
+
 // ══════════════════════════════════════
 //  SITE SETTINGS (WhatsApp, socials, etc.)
 // ══════════════════════════════════════
