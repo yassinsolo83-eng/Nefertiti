@@ -110,12 +110,6 @@
   color: var(--primary); margin-bottom: 14px;
 }
 .contactSocial { display: flex; flex-direction: column; gap: 4px; }
-.contactSocial a {
-  font-family: 'Montserrat', sans-serif; font-size: 15px;
-  color: var(--foreground); opacity: .75; padding: 4px 0;
-  transition: opacity .2s, color .2s; width: fit-content;
-}
-.contactSocial a:hover { opacity: 1; color: var(--primary); }
 
 
 /* ── Egypt map ── */

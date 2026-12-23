@@ -1,7 +1,8 @@
 'use client'
 
 import BrandLogo from '@/components/BrandLogo'
-import { ArrowUpRight, IdCard, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { IdCard, Mail, MapPin } from 'lucide-react'
+import SocialIcons from '@/components/SocialIcons'
 import { useSiteSettings } from '@/components/SiteSettingsProvider'
 import { BrandBand } from '@/components/Motif'
 import Link from '@/components/LocLink'
@@ -18,20 +19,11 @@ const NAV_DEFAULT = [
   ['Contact', '/contact'],
 ]
 
-// Only real profile links (e.g. https://instagram.com/nefertiti), not bare placeholders
-function isProfileLink(url: string) {
-  try {
-    return new URL(url).pathname.replace(/\/$/, '').length > 1
-  } catch {
-    return false
-  }
-}
-
 export default function SiteFooter() {
   const t = useUi().footer
   const { contactEmail, socialLinks, whatsappLink, texts, menuItems } = useSiteSettings()
   const NAV = menuItems && menuItems.length ? menuItems : NAV_DEFAULT
-  const socials = socialLinks.filter(([, url]) => isProfileLink(url))
+  const socials: [string, string][] = whatsappLink ? [...socialLinks, ['WhatsApp', whatsappLink]] : socialLinks
 
   return (
     <footer>
@@ -52,17 +44,10 @@ export default function SiteFooter() {
         </div>
         <div>
           <p className="footer-label">{t.contact}</p>
-          <a href={`mailto:${contactEmail}`}><Mail size={14} /> {contactEmail}</a>
-          {whatsappLink && (
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={14} /> WhatsApp</a>
-          )}
+          <a className="footer-email" href={`mailto:${contactEmail}`}><Mail size={14} /> {contactEmail}</a>
           <p><MapPin size={14} /> {texts?.footerLocation}</p>
           <Link href="/card"><IdCard size={14} /> {t.card}</Link>
-          {socials.map(([label, url]) => (
-            <a key={url} href={url} target="_blank" rel="noopener noreferrer">
-              <ArrowUpRight size={14} /> {label}
-            </a>
-          ))}
+          <SocialIcons links={socials} />
         </div>
       </div>
       <div className="footer-bottom">

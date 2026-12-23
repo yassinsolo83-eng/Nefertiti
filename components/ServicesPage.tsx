@@ -37,12 +37,15 @@ export default function ServicesPage({ serviceTiers, heroImage, texts, guides }:
     <main className="inner-page">
       <SiteNav overHero />
 
-      <section className="phero" style={{ backgroundImage: `url('${heroImage}')`, backgroundPosition: 'center' }}>
-        <div className="phero-shade" />
+      {/* The banner carries its own wordmark, so the text sits under the picture, never on it */}
+      <section className={`phero ${styles.banner}`}>
         <div className="phero-back hero-back">
           <BackButton />
         </div>
-        <div className="phero-content">
+        <div className={styles.bannerImage}>
+          <Img src={heroImage} alt="" priority />
+        </div>
+        <div className={`phero-content ${styles.bannerContent}`}>
           <Ornament name="sun" />
           <h1>{texts.servicesTitle}</h1>
           <p className="phero-sub">{texts.servicesSubtitle}</p>

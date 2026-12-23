@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import SelectMenu from '@/components/SelectMenu'
-import { MessageCircle, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import SocialIcons, { SocialEmblem } from '@/components/SocialIcons'
 import type { PageImages } from '@/lib/data'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
@@ -127,7 +128,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
               </Link>
               {whatsappLink && (
 <a className="button button-ghost-dark" href={whatsappLink} target="_blank" rel="noopener noreferrer">
-                <MessageCircle size={16} /> {t.chatWa}
+                <SocialEmblem label="whatsapp" /> {t.chatWa}
               </a>
 )}
             </div>
@@ -142,9 +143,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
 
           <div className={s.contactSocial}>
             <p className={s.contactSocialTitle}>{t.social}</p>
-            {socialLinks.map(([label, url]) => (
-              <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight size={12} /></a>
-            ))}
+            <SocialIcons links={socialLinks} />
           </div>
         </div>
         {/* Right — quick question form */}
@@ -256,7 +255,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
             </div>
             <p className={s.faqAsideText}>{t.faqAside}</p>
             {whatsappLink && (
-<a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="button button-berry">{t.askWa} <ArrowUpRight size={16} /></a>
+<a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="button button-berry"><SocialEmblem label="whatsapp" /> {t.askWa}</a>
 )}
           </div>
 

@@ -5,12 +5,27 @@
   position: absolute; top: 24px; left: max(28px, 6vw); z-index: 2;
 }
 
-/* Hero — parallax fixed background */
-.hero {
-  position: relative;
-  width: 100%; height: 85vh;
-  margin-top: 100px;
-  background: url('/srv-hero.webp') center/cover fixed;
+/* Hero: banner picture on top, title and text under it */
+.banner.banner { min-height: 0; justify-content: flex-start; gap: 0; background: #5a1025; }
+.bannerImage { position: relative; width: min(100%, 760px); margin: 0 auto; aspect-ratio: 10 / 3; }
+.bannerImage img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 47%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 76%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 76%, transparent 100%);
+}
+.banner .bannerContent { margin: 0 auto; text-align: center; padding-top: 12px; padding-bottom: 48px; }
+.banner .bannerContent :global(.ornament) { justify-content: center; }
+.banner .bannerContent :global(.phero-lead) { margin-left: auto; margin-right: auto; }
+
+@media (min-width: 1024px) {
+  .bannerImage { margin-top: -36px; }
+}
+@media (max-width: 768px) {
+  .bannerImage { margin-top: 12px; }
+  /* the sun stays beside the title, the pair centred */
+  .banner.banner .bannerContent.bannerContent { grid-template-columns: 1fr auto auto 1fr; }
+  .banner.banner .bannerContent.bannerContent > h1 { grid-column: 2; }
+  .banner.banner .bannerContent.bannerContent > :global(.ornament) { grid-column: 3; }
 }
 
 /* Main section */
@@ -130,7 +145,6 @@
   .layout { grid-template-columns: 1fr; gap: 48px; }
   .intro { position: static; }
   .floatingImg { display: none; }
-  .hero { height: 60vh; margin-top: 80px; background-attachment: scroll; }
   .rowImg {
     display: block; width: 100%; height: 200px;
     object-fit: cover; border-radius: 10px;

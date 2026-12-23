@@ -1,4 +1,5 @@
-import { Download, Mail, MessageCircle } from 'lucide-react'
+import { Download, Mail } from 'lucide-react'
+import { SocialEmblem } from '@/components/SocialIcons'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import Img from '@/components/Img'
@@ -31,7 +32,7 @@ export default function CardPage({ locale, email, whatsappLink }: Props) {
           </a>
           {whatsappLink && (
             <a className="button button-ghost-dark" href={whatsappLink} target="_blank" rel="noopener noreferrer">
-              <MessageCircle size={16} /> {t.whatsapp}
+              <SocialEmblem label="whatsapp" /> {t.whatsapp}
             </a>
           )}
           <a className="button button-ghost-dark" href={`mailto:${email}`}>

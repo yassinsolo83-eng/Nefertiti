@@ -565,10 +565,13 @@ h3 { font-size: 26px; line-height: 1.15; font-weight: 500; }
 ══════════════════════════════════ */
 footer { position: relative; padding: 130px 8vw 24px; background: var(--primary); color: #f4f0e8; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
 .footer-brand p { color: rgba(243,240,232,.92); font-size: 15px; font-weight: 400; line-height: 1.8; }
-.footer-links { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5vw; }
+.footer-links { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: clamp(16px, 5vw, 72px); }
+.footer-links > div:last-child { container-type: inline-size; min-width: 0; }
 .footer-links div { display: flex; flex-direction: column; gap: 9px; }
 .footer-links a, .footer-links p:not(.footer-label) { color: rgba(243,240,232,.92); display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 400; transition: color .2s; }
 .footer-links a:hover { color: var(--gold); }
+/* The address stays on one line: it shrinks only as far as the column needs */
+.footer-links .footer-email { white-space: nowrap; overflow-wrap: normal; align-items: center; font-size: clamp(11.5px, calc((100cqw - 24px) / 12.6), 15px); }
 .footer-bottom { grid-column: 1/-1; border-top: 1px solid rgba(255,255,255,.1); padding-top: 18px; margin-top: 18px; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; color: rgba(243,240,232,.82); font-size: 13.5px; font-weight: 400; }
 .footer-credit { grid-column: 1/-1; text-align: center; font-size: 14px; font-weight: 400; color: var(--gold); }
 .footer-credit a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(241,210,136,.45); text-underline-offset: 4px; transition: text-decoration-color .2s; }
@@ -760,7 +763,6 @@ footer { position: relative; padding: 130px 8vw 24px; background: var(--primary)
 
   /* Footer */
   footer { grid-template-columns: 1fr; padding: 110px 6vw 22px; gap: 40px; }
-  .footer-links { grid-template-columns: 1fr 1fr; }
   .footer-bottom { grid-column: 1; }
 
   /* Inner pages */
@@ -790,7 +792,6 @@ footer { position: relative; padding: 130px 8vw 24px; background: var(--primary)
 
 @media (max-width: 480px) {
   .hero h1 { font-size: clamp(24px, 6.8vw, 32px); line-height: 1.14; }
-  .footer-links { grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); gap: 20px; }
   .footer-links > div { min-width: 0; }
   .footer-links a, .footer-links p:not(.footer-label) { overflow-wrap: anywhere; align-items: flex-start; }
   .footer-links svg { flex-shrink: 0; margin-top: 2px; }
@@ -960,15 +961,14 @@ body:has(.retreat-bar) .site-nav { top: var(--retreat-bar-h); }
 .nav-solid .nav-links a, .is-scrolled .nav-links a { color: var(--plum); }
 body[data-kh-veil="on"] .nav-video:not(.is-scrolled) .nav-links a { color: var(--plum); }
 
-/* Social icons (side menu) */
-.social-icons { display: flex; gap: 10px; margin-bottom: 16px; }
-.social-icons a {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; border-radius: 50%; color: var(--plum);
-  border: 1px solid rgba(141,76,101,.25); transition: background .25s, border-color .25s, color .25s;
-}
-.social-icons a:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
-.social-icons svg { width: 17px; height: 17px; }
+/* Social icons: the lotus set (side menu, footer, contact page) */
+.social-icons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.social-icons a { display: inline-flex; width: clamp(34px, 10vw, 40px); aspect-ratio: 1; border-radius: 50%; color: inherit; transition: transform .25s; }
+.social-icons a:hover { transform: translateY(-2px); }
+.social-art { width: 100%; height: 100%; }
+.social-emblem { width: 24px; height: 24px; flex-shrink: 0; }
+.footer-links .social-icons { flex-direction: row; gap: 9px; margin: 12px 0 0; }
+.footer-links .social-icons a { padding: 0; }
 
 /* ══════════════════════════════════
    COMFORT PANEL — reading & viewing aids
