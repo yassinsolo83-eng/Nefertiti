@@ -1,6 +1,6 @@
 /* ── About page: the founder's story in chapters ── */
 
-.chapter { padding: 88px max(28px, 6vw); }
+.chapter { padding: 80px max(28px, 6vw); }
 .tinted { background: var(--muted); }
 .chapter:last-of-type { padding-bottom: 112px; }
 
@@ -21,8 +21,8 @@
 }
 .flip .photo { order: 2; }
 
-/* Chapter without a photo: one centred column */
-.single { max-width: 720px; margin: 0 auto; text-align: center; }
+/* Chapter without a photo: one reading column, text aligned to the left */
+.single { max-width: 620px; margin: 0 auto; }
 
 .photo { position: sticky; top: 112px; margin: 0; }
 .photo img {
@@ -37,36 +37,40 @@
   text-transform: uppercase; color: var(--gold-deep);
 }
 
-.head { margin-bottom: 28px; }
+.head { margin-bottom: 22px; }
 .title {
   font-family: 'Cormorant Garamond', serif; font-weight: 500;
-  font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -.01em;
+  font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.01em;
   color: var(--foreground); margin: 0;
 }
 .subtitle {
-  margin: 12px 0 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep);
+  margin: 10px 0 0; font-size: 11px; line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep);
 }
 
-.paragraph {
-  font-size: 15px; line-height: 1.95; color: var(--foreground); margin: 0 0 18px; white-space: pre-line;
-}
+.paragraph { font-size: 15.5px; line-height: 1.75; color: var(--foreground); margin: 0 0 16px; }
 
-/* The founder's own sentences, large */
+/* The founder's own sentences: centred, set apart by two short gold lines */
 .quote {
   font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
-  font-size: clamp(25px, 3vw, 34px); line-height: 1.35; color: var(--primary);
-  margin: 34px 0; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold-deep);
+  font-size: clamp(23px, 2.6vw, 30px); line-height: 1.35; color: var(--primary);
+  text-align: center; margin: 32px 0; padding: 0 4px;
 }
-.single .quote {
-  border-left: 0; padding: 0; margin: 40px 0;
+.quote::before, .quote::after {
+  content: ''; display: block; width: 44px; height: 1px; margin: 0 auto; background: var(--gold-deep); opacity: .6;
+}
+.quote::before { margin-bottom: 18px; }
+.quote::after { margin-top: 18px; }
+
+/* Sign-off */
+.signature { margin-top: 26px; }
+.signLine {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--foreground); margin: 0;
+}
+.signRole {
+  font-size: 11px; line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); margin: 0;
 }
 
-.sign {
-  font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.5;
-  color: var(--foreground); margin: 26px 0 0; white-space: pre-line;
-}
-
-.action { margin-top: 36px; }
+.action { margin-top: 28px; }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
@@ -76,10 +80,10 @@
 }
 
 @media (max-width: 520px) {
-  .chapter { padding: 56px max(20px, 6vw); }
-  .chapter:last-of-type { padding-bottom: 80px; }
+  .chapter { padding: 48px 24px; }
+  .chapter:last-of-type { padding-bottom: 64px; }
   .chapter.first { padding-top: 32px; }
   .rosette { width: 84px; height: 84px; }
-  .paragraph { font-size: 14px; }
-  .quote { margin: 28px 0; padding-left: 18px; }
+  .paragraph { font-size: 15px; }
+  .quote { margin: 26px 0; }
 }

@@ -11,10 +11,28 @@ import styles from './about.module.css'
 import { Ornament, type MotifName } from '@/components/Motif'
 import Link from '@/components/LocLink'
 import Img from '@/components/Img'
-import { toChapters } from '@/lib/aboutStory'
+import { toChapters, type StoryBlock } from '@/lib/aboutStory'
 
 // The motif that opens each chapter after the first
 const MOTIFS: MotifName[] = ['lotus', 'sun', 'ankh', 'cartouche']
+
+// Her sign-off ("Salam", her name, her role) is shown as one small block
+function Story({ blocks }: { blocks: StoryBlock[] }) {
+  return blocks.map((block, i) => {
+    if (block.type === 'quote') return <blockquote key={i} className={styles.quote}>{block.text}</blockquote>
+    if (block.type === 'text') return <p key={i} className={styles.paragraph}>{block.text}</p>
+    if (blocks[i - 1]?.type === 'sign') return null
+    const end = blocks.findIndex((b, j) => j > i && b.type !== 'sign')
+    const lines = blocks.slice(i, end === -1 ? undefined : end).flatMap((b) => b.text.split('\n'))
+    return (
+      <div key={i} className={styles.signature}>
+        {lines.map((line, j) => (
+          <p key={j} className={line.split(' ').length > 2 ? styles.signRole : styles.signLine}>{line}</p>
+        ))}
+      </div>
+    )
+  })
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const m = getUi(await currentLocale()).meta.about
@@ -69,20 +87,14 @@ export default async function AboutPage() {
                 </figure>
               )}
               <div className={styles.text}>
-                {i > 0 && <Ornament name={MOTIFS[(i - 1) % MOTIFS.length]} center={!photo} />}
+                {i > 0 && <Ornament name={MOTIFS[(i - 1) % MOTIFS.length]} />}
                 {chapter.title && (
                   <header className={styles.head}>
                     <h2 className={styles.title}>{chapter.title}</h2>
                     {chapter.subtitle && <p className={styles.subtitle}>{chapter.subtitle}</p>}
                   </header>
                 )}
-                {chapter.blocks.map((block, j) =>
-                  block.type === 'quote' ? (
-                    <blockquote key={j} className={styles.quote}>{block.text}</blockquote>
-                  ) : (
-                    <p key={j} className={block.type === 'sign' ? styles.sign : styles.paragraph}>{block.text}</p>
-                  ),
-                )}
+                <Story blocks={chapter.blocks} />
                 {last && (
                   <div className={styles.action}>
                     <Link href="/pre-call" className="button button-gold">

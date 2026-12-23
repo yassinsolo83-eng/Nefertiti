@@ -70,6 +70,24 @@ function toBlocks(paragraph: string, quotes: Set<string>): StoryBlock[] {
   return [{ type: signature ? 'sign' : 'text', text }]
 }
 
+// The story is typed one short sentence per line. On the page, neighbouring lines read as one
+// paragraph: same words, same order, only the line breaks between them change.
+function flow(blocks: StoryBlock[]): StoryBlock[] {
+  const out: StoryBlock[] = []
+  for (const block of blocks) {
+    const text = block.type === 'text' ? block.text.replace(/\s*\n\s*/g, ' ') : block.text
+    const last = out[out.length - 1]
+    const joins =
+      block.type === 'text' &&
+      last?.type === 'text' &&
+      last.text.length + text.length <= 440 &&
+      (last.text.length < 240 || text.length < 100)
+    if (joins) last.text = `${last.text} ${text}`
+    else out.push({ type: block.type, text })
+  }
+  return out
+}
+
 export function toChapters(story: string, largeQuotes: string[]): Chapter[] {
   const quotes = new Set(largeQuotes.map((q) => q.trim()).filter(Boolean))
   const chapters: Chapter[] = []
@@ -97,5 +115,5 @@ export function toChapters(story: string, largeQuotes: string[]): Chapter[] {
   }
   titles.forEach(add)
 
-  return chapters
+  return chapters.map((c) => ({ ...c, blocks: flow(c.blocks) }))
 }
