@@ -89,7 +89,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
     }
   }
 
-  const errorStyle = { color: '#b3261e', fontSize: 12, marginTop: 6 } as const
+  const errorStyle = { color: '#b3261e', fontSize: 14, marginTop: 6 } as const
 
   return (
     <main className="inner-page">
@@ -131,7 +131,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
               </a>
 )}
             </div>
-            <p style={{ fontSize: 11, opacity: 0.6, marginTop: 14 }}>
+            <p style={{ fontSize: 13, opacity: 0.6, marginTop: 14 }}>
               {t.talkFirst}
             </p>
           </div>
@@ -151,7 +151,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
         <div id="enquiry" className={`${s.contactRight} reveal is-in`} style={{ scrollMarginTop: 120 }}>
           <p className="eyebrow" style={{ marginBottom: 14 }}>{t.quick}</p>
           <h2 className={s.contactBlockTitle} style={{ marginBottom: 12 }}>{t.sendTitle}</h2>
-          <p style={{ fontSize: 14, lineHeight: 1.7, opacity: 0.75, marginBottom: 30 }}>
+          <p style={{ fontSize: 15, lineHeight: 1.7, opacity: 0.75, marginBottom: 30 }}>
             {t.sendLead}
           </p>
 
@@ -167,7 +167,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
           ) : (
             <div className={s.contactSimpleForm}>
               {retreat && (
-                <p style={{ fontSize: 12, color: 'var(--primary)', marginBottom: 18 }}>
+                <p style={{ fontSize: 14, color: 'var(--primary)', marginBottom: 18 }}>
                   {t.enquiring} <strong>{retreat}</strong>
                 </p>
               )}
@@ -220,7 +220,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
 
               {formError && <p style={errorStyle}>{formError}</p>}
 
-              <p style={{ fontSize: 11, lineHeight: 1.6, opacity: 0.7, margin: 0 }}>
+              <p style={{ fontSize: 13, lineHeight: 1.6, opacity: 0.7, margin: 0 }}>
                 {t.consentBefore}{' '}
                 <Link href="/privacy" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>{t.privacy}</Link>.
               </p>

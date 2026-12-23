@@ -36,7 +36,7 @@ function Icon({ label }: { label: string }) {
       </svg>
     )
   }
-  return <span aria-hidden="true" style={{ fontSize: 10, fontWeight: 600, letterSpacing: '.04em' }}>{label.slice(0, 2).toUpperCase()}</span>
+  return <span aria-hidden="true" style={{ fontSize: 12, fontWeight: 600, letterSpacing: '.04em' }}>{label.slice(0, 2).toUpperCase()}</span>
 }
 
 export default function SocialIcons({ links, className = '' }: Props) {

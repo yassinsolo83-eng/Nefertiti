@@ -17,7 +17,7 @@
   letter-spacing: -.02em; color: var(--primary); margin-bottom: 26px;
 }
 .introText {
-  font-size: 14px; line-height: 1.85; color: var(--foreground); opacity: .82;
+  font-size: 15px; line-height: 1.85; color: var(--foreground); opacity: .82;
 }
 .introText + .introText { margin-top: 14px; }
 .introFigure { margin: 34px 0 0; }
@@ -40,7 +40,7 @@
 .progress { margin-bottom: 38px; }
 .progressMeta {
   display: flex; justify-content: space-between;
-  font-family: 'Montserrat', sans-serif; font-size: 10px;
+  font-family: 'Montserrat', sans-serif; font-size: 12px;
   letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep);
   margin-bottom: 10px;
 }
@@ -57,7 +57,7 @@
 .stepDot {
   display: inline-flex; align-items: center; gap: 8px;
   background: none; border: 0; padding: 4px 0; cursor: default;
-  font-family: 'Montserrat', sans-serif; font-size: 11px;
+  font-family: 'Montserrat', sans-serif; font-size: 13px;
   color: var(--foreground); opacity: .45; transition: opacity .2s, color .2s;
 }
 .stepDone { cursor: pointer; opacity: .8; }
@@ -66,7 +66,7 @@
 .stepNum {
   width: 20px; height: 20px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid currentColor; font-size: 10px; font-weight: 600;
+  border: 1px solid currentColor; font-size: 12px; font-weight: 600;
 }
 .stepCurrent .stepNum { background: var(--primary); border-color: var(--primary); color: #fff; }
 .stepDone .stepNum { background: var(--gold); border-color: var(--gold); color: var(--plum); }
@@ -81,7 +81,7 @@
   font-family: 'Cormorant Garamond', serif; font-weight: 500;
   font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; color: var(--primary);
 }
-.stepDesc { margin-top: 8px; font-size: 13px; color: var(--foreground); opacity: .7; }
+.stepDesc { margin-top: 8px; font-size: 15px; color: var(--foreground); opacity: .7; }
 
 .questions { display: flex; flex-direction: column; gap: 34px; margin-top: 34px; }
 
@@ -89,20 +89,20 @@
 .question { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; }
 .question legend, .question > label { padding: 0; margin-bottom: 6px; }
 .qLabel {
-  font-family: 'Montserrat', sans-serif; font-size: 14px; line-height: 1.5;
+  font-family: 'Montserrat', sans-serif; font-size: 15px; line-height: 1.5;
   font-weight: 500; color: var(--foreground);
 }
 .star { color: var(--primary); font-weight: 600; }
-.qHelp { font-size: 12px; line-height: 1.6; color: var(--foreground); opacity: .65; margin-bottom: 4px; }
+.qHelp { font-size: 14px; line-height: 1.6; color: var(--foreground); opacity: .65; margin-bottom: 4px; }
 .qHint {
-  font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
   color: var(--gold-deep); margin: 4px 0 2px;
 }
 
 .input {
   width: 100%; margin-top: 8px; background: transparent; border: 0;
   border-bottom: 1px solid var(--border); padding: 10px 0;
-  font-family: 'Montserrat', sans-serif; font-size: 14px; color: var(--foreground);
+  font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--foreground);
   transition: border-color .25s;
 }
 textarea.input { resize: vertical; min-height: 96px; line-height: 1.7; }
@@ -114,7 +114,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.7; }
   display: inline-flex; align-items: center; gap: 10px;
   padding: 10px 16px; border-radius: 40px; cursor: pointer;
   background: rgba(243,240,232,.6); border: 1px solid var(--border);
-  font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--foreground);
+  font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--foreground);
   text-align: left; transition: border-color .2s, background .2s, color .2s, transform .15s;
 }
 .choice:hover { border-color: var(--primary); }
@@ -133,22 +133,22 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.7; }
 
 .hasError .input { border-color: #b3261e; }
 .hasError .choice { border-color: rgba(179,38,30,.45); }
-.qError { margin-top: 8px; font-size: 12px; color: #b3261e; }
+.qError { margin-top: 8px; font-size: 14px; color: #b3261e; }
 
 /* ── Footer ── */
-.privacy { margin-top: 34px; font-size: 11px; line-height: 1.6; opacity: .7; }
+.privacy { margin-top: 34px; font-size: 13px; line-height: 1.6; opacity: .7; }
 .privacy a { color: var(--primary); text-decoration: underline; }
-.formError { margin-top: 18px; font-size: 13px; color: #b3261e; }
+.formError { margin-top: 18px; font-size: 15px; color: #b3261e; }
 
 .nav {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--border);
 }
-.requiredNote { font-size: 11px; opacity: .7; }
+.requiredNote { font-size: 13px; opacity: .7; }
 .backBtn {
   display: inline-flex; align-items: center; gap: 8px; background: none; border: 0;
   cursor: pointer; padding: 10px 0;
-  font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: .1em;
+  font-family: 'Montserrat', sans-serif; font-size: 14px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--foreground); transition: color .2s, gap .2s;
 }
 .backBtn:hover { color: var(--primary); gap: 12px; }
@@ -156,7 +156,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.7; }
   display: inline-flex; align-items: center; gap: 10px;
   background: var(--primary); color: #fff; border: 0; border-radius: 6px;
   padding: 15px 34px; cursor: pointer;
-  font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: .1em;
+  font-family: 'Montserrat', sans-serif; font-size: 14px; letter-spacing: .1em;
   text-transform: uppercase; transition: background .25s, transform .2s, gap .2s;
 }
 .nextBtn:hover { background: #7a3f56; transform: translateY(-2px); gap: 14px; }
@@ -178,8 +178,8 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.7; }
   font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; color: var(--primary);
   max-width: 20ch; margin: 0 auto 22px;
 }
-.successText { max-width: 52ch; margin: 0 auto 12px; font-size: 14px; line-height: 1.8; opacity: .82; }
-.successTime { max-width: 52ch; margin: 18px auto 12px; font-size: 14px; line-height: 1.8; color: var(--primary); }
+.successText { max-width: 52ch; margin: 0 auto 12px; font-size: 15px; line-height: 1.8; opacity: .82; }
+.successTime { max-width: 52ch; margin: 18px auto 12px; font-size: 15px; line-height: 1.8; color: var(--primary); }
 .signature {
   margin: 22px 0 34px; font-family: 'Cormorant Garamond', serif;
   font-style: italic; font-size: 20px; color: var(--primary);
@@ -189,7 +189,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.7; }
 .calendar { display: flex; flex-direction: column; gap: 14px; }
 .calHead, .calGrid { width: 100%; max-width: 400px; }
 .calHead { display: flex; align-items: center; justify-content: space-between; }
-.calMonth { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; color: var(--foreground); text-transform: capitalize; }
+.calMonth { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 500; color: var(--foreground); text-transform: capitalize; }
 .calNav {
   width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; border: 1px solid var(--border); color: var(--foreground); cursor: pointer;
@@ -199,12 +199,12 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.7; }
 .calNav:disabled { opacity: .3; cursor: default; }
 .calGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .calWeekday {
-  text-align: center; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  text-align: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
   color: var(--gold-deep); padding-bottom: 4px;
 }
 .calDay {
   width: 100%; max-width: 46px; justify-self: center; aspect-ratio: 1; border-radius: 50%; border: 1px solid transparent; background: transparent;
-  font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--foreground); opacity: .3;
+  font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--foreground); opacity: .3;
   cursor: default; transition: border-color .2s, background .2s, color .2s;
 }
 .calDayOpen { opacity: 1; cursor: pointer; background: rgba(243,240,232,.6); border-color: var(--border); }
@@ -212,9 +212,9 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.7; }
 .calDay:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .calDayOn, .calDayOn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 .calTimes { display: flex; flex-direction: column; margin-top: 6px; }
-.calEmpty { font-size: 13px; opacity: .75; }
+.calEmpty { font-size: 15px; opacity: .75; }
 .choiceTaken, .choiceTaken:hover { opacity: .45; cursor: not-allowed; border-color: var(--border); }
-.takenLabel { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.takenLabel { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 .hasError .calDayOpen { border-color: rgba(179,38,30,.45); }
 
 /* ── Responsive ── */

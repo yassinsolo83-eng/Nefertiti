@@ -34,7 +34,7 @@
   letter-spacing: -.02em;
 }
 .lead {
-  font-size: 14px; line-height: 1.8;
+  font-size: 15px; line-height: 1.8;
   color: var(--foreground); opacity: .65;
   max-width: 38ch; margin-bottom: 32px;
 }
@@ -81,7 +81,7 @@
   transition: color .3s;
 }
 .rowNum {
-  font-size: 14px; font-weight: 500;
+  font-size: 15px; font-weight: 500;
   color: var(--primary); opacity: .5;
   font-family: 'Montserrat', sans-serif;
 }
@@ -99,7 +99,7 @@
   animation: textSlide .3s ease;
 }
 .rowText {
-  font-size: 13px; line-height: 1.8;
+  font-size: 15px; line-height: 1.8;
   color: var(--foreground); opacity: .6;
   margin-top: 10px; max-width: 50ch;
 }

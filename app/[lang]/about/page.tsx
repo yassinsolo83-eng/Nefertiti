@@ -16,6 +16,21 @@ import { toChapters, type StoryBlock } from '@/lib/aboutStory'
 // The motif that opens each chapter after the first
 const MOTIFS: MotifName[] = ['lotus', 'sun', 'ankh', 'cartouche']
 
+// The red heart she types after "Salam" is shown as the Nefertiti emblem
+const HEART = /\s*\u2764\uFE0F?/
+
+function withEmblem(line: string) {
+  if (!HEART.test(line)) return line
+  const [before, after] = line.split(HEART)
+  return (
+    <>
+      {before}
+      <span className={styles.emblem} role="img" aria-label="Nefertiti" />
+      {after}
+    </>
+  )
+}
+
 // Her sign-off ("Salam", her name, her role) is shown as one small block
 function Story({ blocks }: { blocks: StoryBlock[] }) {
   return blocks.map((block, i) => {
@@ -27,7 +42,7 @@ function Story({ blocks }: { blocks: StoryBlock[] }) {
     return (
       <div key={i} className={styles.signature}>
         {lines.map((line, j) => (
-          <p key={j} className={line.split(' ').length > 2 ? styles.signRole : styles.signLine}>{line}</p>
+          <p key={j} className={line.split(' ').length > 2 ? styles.signRole : styles.signLine}>{withEmblem(line)}</p>
         ))}
       </div>
     )

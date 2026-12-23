@@ -48,7 +48,7 @@
 .next { right: 14px; }
 .count {
   position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-  font-size: 11px; letter-spacing: .18em; color: rgba(255,255,255,.7);
+  font-size: 13px; letter-spacing: .18em; color: rgba(255,255,255,.7);
 }
 @media (max-width: 860px) {
   .viewer { padding: 56px 0; }

@@ -5,7 +5,7 @@
   width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: transparent; border: 0; border-bottom: 1px solid var(--border);
   padding: 8px 0; cursor: pointer; text-align: left;
-  font-family: 'Montserrat', sans-serif; font-size: 14px; color: var(--foreground);
+  font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--foreground);
   transition: border-color .25s;
 }
 .trigger:focus-visible, .open .trigger { outline: none; border-color: var(--primary); }
@@ -27,7 +27,7 @@
 .option {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 12px 14px; border-radius: 8px; cursor: pointer;
-  font-family: 'Montserrat', sans-serif; font-size: 14px; line-height: 1.4; color: var(--foreground);
+  font-family: 'Montserrat', sans-serif; font-size: 15px; line-height: 1.4; color: var(--foreground);
   transition: background .15s, color .15s;
 }
 .option + .option { margin-top: 2px; }

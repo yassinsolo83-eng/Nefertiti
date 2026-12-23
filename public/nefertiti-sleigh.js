@@ -147,6 +147,7 @@
       pointer-events: none;
       z-index: 90;
       background: transparent;
+      transition: opacity .3s;
     `;
 
     document.body.append(canvas);
@@ -179,6 +180,10 @@
         stop();
         return schedule();
       }
+
+      // Out of the way while the footer is on screen: it must not cover its text
+      const footer = document.querySelector('footer');
+      canvas.style.opacity = footer && footer.getBoundingClientRect().top < innerHeight - 40 ? '0' : '1';
 
       draw(t);
 

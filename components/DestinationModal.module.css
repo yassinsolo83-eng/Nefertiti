@@ -36,7 +36,7 @@
 .content { padding: 44px 40px; overflow-y: auto; max-height: 90vh; }
 
 .feeling {
-  font-size: 9px; text-transform: uppercase; letter-spacing: .18em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .18em;
   color: var(--gold); margin-bottom: 12px;
 }
 
@@ -52,12 +52,12 @@
 }
 
 .desc {
-  font-size: 13px; color: rgba(243,240,232,.75);
+  font-size: 15px; color: rgba(243,240,232,.75);
   line-height: 1.95; margin-bottom: 30px;
 }
 
 .subLabel {
-  font-size: 9px; text-transform: uppercase; letter-spacing: .16em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .16em;
   color: rgba(241,210,136,.75); margin: 0 0 14px; display: block;
 }
 .content .subLabel + .subLabel,
@@ -65,7 +65,7 @@
 
 .tags { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .tag {
-  font-size: 10px; padding: 4px 0;
+  font-size: 12px; padding: 4px 0;
   color: rgba(243,240,232,.78); letter-spacing: .04em; pointer-events: none;
 }
 .tag::after { content: '·'; margin-left: 6px; opacity: .35; }

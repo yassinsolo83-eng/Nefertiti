@@ -73,7 +73,7 @@ export const siteSettings = defineType({
                 list: [
                   { title: 'Home', value: 'home' },
                   { title: 'About', value: 'about' },
-                  { title: 'Why Egypt (home section)', value: 'whyEgypt' },
+                  { title: 'Why Egypt (not shown in the menu)', value: 'whyEgypt' },
                   { title: 'Destinations', value: 'destinations' },
                   { title: 'Retreats', value: 'retreats' },
                   { title: 'Experiences', value: 'experiences' },

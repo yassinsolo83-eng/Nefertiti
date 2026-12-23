@@ -35,12 +35,12 @@
 .logoBox img { max-width: 78%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .name { font-size: 22px; color: var(--primary); margin-bottom: 6px; }
 .country {
-  font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep);
+  font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep);
 }
-.text { margin: 14px 0 0; font-size: 14px; line-height: 1.8; color: var(--muted-fg); }
+.text { margin: 14px 0 0; font-size: 15px; line-height: 1.8; color: var(--muted-fg); }
 .visit {
   display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 18px;
-  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
   font-family: 'Montserrat', sans-serif; color: var(--primary);
 }
 .visit:hover { text-decoration: underline; }
@@ -64,14 +64,14 @@
 }
 .detailImage img { max-width: 100%; max-height: 520px; width: auto; height: auto; object-fit: contain; }
 .detailInitial { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 120px; color: var(--primary); }
-.detailCountry { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 14px; }
+.detailCountry { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 14px; }
 .detailName {
   font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4.4vw, 56px);
   font-weight: 400; line-height: 1.12; color: var(--primary); margin-bottom: 24px;
 }
 .detailBody { font-size: 17px; line-height: 1.95; color: var(--foreground); white-space: pre-line; }
 .detailActions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 34px; }
-.detailAll { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+.detailAll { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
 .detailAll:hover { text-decoration: underline; }
 
 /* ── Home section ── */

@@ -789,7 +789,6 @@ export const menuPages: Record<string, string> = {
 }
 export const menuDefaults: [string, string][] = [
   ['About', '/about'],
-  ['Why Egypt', '/#vision'],
   ['Destinations', '/destinations'],
   ['Retreats', '/retreats'],
   ['Experiences', '/experiences'],

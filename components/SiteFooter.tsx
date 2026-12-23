@@ -9,7 +9,6 @@ import { useUi } from '@/components/LocaleProvider'
 
 const NAV_DEFAULT = [
   ['About', '/about'],
-  ['Why Egypt', '/#vision'],
   ['Destinations', '/destinations'],
   ['Retreats', '/retreats'],
   ['Experiences', '/experiences'],

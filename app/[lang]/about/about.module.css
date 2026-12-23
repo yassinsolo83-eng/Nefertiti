@@ -33,7 +33,7 @@
   margin-top: 16px; font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.4; color: var(--foreground);
 }
 .caption span {
-  display: block; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: .14em;
+  display: block; font-family: 'Montserrat', sans-serif; font-size: 13px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--gold-deep);
 }
 
@@ -44,7 +44,7 @@
   color: var(--foreground); margin: 0;
 }
 .subtitle {
-  margin: 10px 0 0; font-size: 11px; line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep);
+  margin: 10px 0 0; font-size: 13px; line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep);
 }
 
 .paragraph { font-size: 15.5px; line-height: 1.75; color: var(--foreground); margin: 0 0 16px; }
@@ -66,8 +66,13 @@
 .signLine {
   font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--foreground); margin: 0;
 }
+.emblem {
+  display: inline-block; width: 22px; height: 28px; margin-left: 8px; vertical-align: -6px;
+  background: var(--primary);
+  -webkit-mask: url(/brand/logo-emblem-light.svg) center / 100% 100% no-repeat; mask: url(/brand/logo-emblem-light.svg) center / 100% 100% no-repeat;
+}
 .signRole {
-  font-size: 11px; line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); margin: 0;
+  font-size: 13px; line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); margin: 0;
 }
 
 .action { margin-top: 28px; }

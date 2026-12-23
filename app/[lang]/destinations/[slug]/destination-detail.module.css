@@ -35,7 +35,7 @@
   padding: 0 max(28px, 6vw) 64px; max-width: 760px;
 }
 .dpHeroFeeling {
-  font-size: 10px; text-transform: uppercase; letter-spacing: .18em;
+  font-size: 12px; text-transform: uppercase; letter-spacing: .18em;
   color: var(--gold); margin-bottom: 14px;
 }
 .dpHero h1 {
@@ -51,7 +51,7 @@
 .dpHeroMeta { display: flex; gap: 24px; flex-wrap: wrap; }
 .dpHeroMeta span {
   display: inline-flex; align-items: center; gap: 7px;
-  font-size: 11px; color: rgba(243,240,232,.6); letter-spacing: .04em;
+  font-size: 13px; color: rgba(243,240,232,.6); letter-spacing: .04em;
 }
 
 /* ── Overview ── */
@@ -69,7 +69,7 @@
 /* ── Section headings (shared) ── */
 .dpSectionHead { text-align: center; margin-bottom: 48px; }
 .dpLabel {
-  font-size: 9px; text-transform: uppercase; letter-spacing: .18em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .18em;
   color: var(--gold-deep); margin-bottom: 14px; display: block;
   font-family: 'Montserrat', sans-serif;
 }
@@ -121,7 +121,7 @@
   color: #fff; font-weight: 500; margin-bottom: 8px; line-height: 1.15;
 }
 .dpStripInfo p {
-  font-size: 12px; color: rgba(243,240,232,.72);
+  font-size: 14px; color: rgba(243,240,232,.72);
   line-height: 1.7; max-width: 320px;
 }
 
@@ -157,7 +157,7 @@
 .dpIdeal .dpLabel { margin-bottom: 20px; }
 .dpIdealTags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .dpIdealTag {
-  font-size: 12px; padding: 10px 22px; letter-spacing: .04em;
+  font-size: 14px; padding: 10px 22px; letter-spacing: .04em;
   border: 1px solid rgba(177,182,149,.4); color: var(--plum);
   font-family: 'Montserrat', sans-serif; border-radius: 40px;
   transition: background .3s, border-color .3s;
@@ -188,7 +188,7 @@
   color: #fff; font-weight: 400; line-height: 1.1; margin-bottom: 16px;
 }
 .dpParallaxPanel p {
-  font-size: 14px; color: rgba(243,240,232,.7);
+  font-size: 15px; color: rgba(243,240,232,.7);
   line-height: 1.8; margin-bottom: 32px; max-width: 38ch;
 }
 .dpParallaxActions { display: flex; gap: 14px; flex-wrap: wrap; }

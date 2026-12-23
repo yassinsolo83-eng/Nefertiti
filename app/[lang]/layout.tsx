@@ -98,7 +98,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     ...(retreats.length === 0 ? ['/retreats'] : []),
     ...(collaborations.length === 0 ? ['/collaborations'] : []),
   ]
-  const menuItems = (settings.menuItems && settings.menuItems.length ? settings.menuItems : menuDefaults).filter(([, href]) => !hiddenPaths.includes(href))
+  const menuItems = (settings.menuItems && settings.menuItems.length ? settings.menuItems : menuDefaults).filter(([, href]) => !hiddenPaths.includes(href) && href !== '/#vision')
   const sameAs = profileLinks(settings.socialLinks)
 
   const MONTHS = getUi(locale).months

@@ -62,7 +62,7 @@
 }
 
 .visionStatLabel {
-  font-size: 12px; color: var(--muted-fg); line-height: 1.6;
+  font-size: 14px; color: var(--muted-fg); line-height: 1.6;
 }
 
 
@@ -116,7 +116,7 @@
 }
 
 .destCardFeeling {
-  font-size: 9px; text-transform: uppercase; letter-spacing: .14em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .14em;
   color: var(--gold); margin-bottom: 8px;
 }
 
@@ -126,14 +126,14 @@
 }
 
 .destCardTagline {
-  font-size: 12px; color: rgba(243,240,232,.7);
+  font-size: 14px; color: rgba(243,240,232,.7);
   font-style: italic; font-family: 'Cormorant Garamond', serif;
 }
 
 
 .destCardExplore {
   display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
-  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--gold); font-family: 'Montserrat', sans-serif;
   padding: 8px 20px; border: 1px solid rgba(241,210,136,.3);
   border-radius: 40px;
@@ -164,7 +164,7 @@
   letter-spacing: -.01em; margin-bottom: 6px;
 }
 .carHead p {
-  color: var(--muted-fg); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0;
+  color: var(--muted-fg); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; margin: 0;
 }
 .carStage {
   position: relative; height: calc(var(--wh) + 8px);
@@ -235,7 +235,7 @@
   display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 16px; border-radius: 40px;
   background: rgba(20,6,14,.55); color: #fff;
-  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
   font-family: 'Montserrat', sans-serif;
 }
 .carHint svg { animation: carSway 1.6s ease-in-out infinite; }
@@ -267,7 +267,7 @@
   display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px;
 }
 .carControls { flex-direction: column; gap: 10px; }
-.carCount { margin: 0; font-size: 13px; letter-spacing: .12em; color: var(--muted-fg); }
+.carCount { margin: 0; font-size: 15px; letter-spacing: .12em; color: var(--muted-fg); }
 .carDots { display: flex; justify-content: center; gap: 10px; }
 .carDot,
 .carDotOn {
@@ -279,7 +279,7 @@
 .carAllWrap { position: relative; z-index: 5; display: flex; justify-content: center; margin-top: 16px; }
 .carAll {
   display: inline-flex; align-items: center; gap: 8px;
-  font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
   font-family: 'Montserrat', sans-serif; color: var(--primary);
   padding: 0 22px; height: 40px; border: 1px solid var(--primary); border-radius: 40px; background: transparent;
   transition: background .25s, color .25s;
@@ -325,15 +325,15 @@
 .howHomeItem { padding: 34px 32px 30px 0; border-right: 1px solid var(--border); margin-right: 32px; }
 .howHomeItem:last-child { border-right: 0; margin-right: 0; }
 .howHomeNum { display: block; font-family: 'Cormorant Garamond', serif; font-size: 44px; line-height: 1; color: var(--gold-deep); opacity: .7; margin-bottom: 16px; }
-.howHomeItem h3 { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .16em; color: var(--primary); margin-bottom: 10px; }
-.howHomeItem p { color: var(--muted-fg); line-height: 1.8; font-size: 13.5px; max-width: 34ch; }
+.howHomeItem h3 { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: .16em; color: var(--primary); margin-bottom: 10px; }
+.howHomeItem p { color: var(--muted-fg); line-height: 1.8; font-size: 15px; max-width: 34ch; }
 .howHomeAction { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 36px; }
 .howHomeAction :global(.text-link) { margin-top: 0; }
 
 /* More destinations — secondary grid */
 .destMoreSection { margin-top: 56px; }
 .destMoreLabel {
-  display: block; font-size: 13px; text-transform: uppercase;
+  display: block; font-size: 15px; text-transform: uppercase;
   letter-spacing: .16em; color: #8F6A1F; margin-bottom: 18px;
   font-family: 'Montserrat', sans-serif; font-weight: 500;
 }
@@ -373,7 +373,7 @@
 }
 .destMoreLink {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; letter-spacing: .06em;
+  font-size: 13px; letter-spacing: .06em;
   color: var(--gold); font-family: 'Montserrat', sans-serif;
   transition: gap .25s;
 }
@@ -399,7 +399,7 @@
 }
 .destCombosBody {
   color: var(--plum); opacity: .7; max-width: 440px;
-  margin: 0 auto; line-height: 1.9; font-size: 13px;
+  margin: 0 auto; line-height: 1.9; font-size: 15px;
 }
 .destComboList {
   display: flex; flex-wrap: wrap; justify-content: center;
@@ -407,7 +407,7 @@
 }
 .destComboPill {
   padding: 6px 0; color: var(--plum);
-  font-size: 11px; letter-spacing: .06em; pointer-events: none;
+  font-size: 13px; letter-spacing: .06em; pointer-events: none;
 }
 .destComboPill::after {
   content: '·'; margin-left: 10px;
@@ -451,7 +451,7 @@
 }
 .exploreCard:hover .exploreCardBody h3 { color: var(--primary); }
 .exploreCardBody p {
-  font-size: 13.5px; line-height: 1.7; color: var(--muted-fg); max-width: 40ch;
+  font-size: 15px; line-height: 1.7; color: var(--muted-fg); max-width: 40ch;
 }
 .exploreArrow {
   color: var(--gold-deep); flex-shrink: 0; margin-top: 4px;
@@ -465,7 +465,7 @@
 .partnersPreview :global(.section-heading) { margin-bottom: 56px; }
 .partnersPreview :global(.section-heading) p {
   margin-top: 14px; max-width: 46ch;
-  font-size: 14px; line-height: 1.8;
+  font-size: 15px; line-height: 1.8;
   color: var(--foreground); opacity: .7;
 }
 .partnersPreview :global(.team-grid) {
@@ -506,8 +506,8 @@
 }
 .testimonialWho img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; }
 .testimonialWho span { display: flex; flex-direction: column; gap: 3px; }
-.testimonialWho strong { font-size: 13px; font-weight: 600; color: var(--foreground); }
-.testimonialWho em { font-style: normal; font-size: 12px; color: var(--muted-fg); }
+.testimonialWho strong { font-size: 15px; font-weight: 600; color: var(--foreground); }
+.testimonialWho em { font-style: normal; font-size: 14px; color: var(--muted-fg); }
 @media (max-width: 860px) {
   .testimonials { padding-top: 64px; padding-bottom: 72px; }
   .testimonialScroll { grid-auto-columns: 85%; }
@@ -524,7 +524,7 @@
 }
 .ctaBandInner { position: relative; max-width: 780px; margin: auto; }
 .ctaBandInner p.ctaTagline {
-  font-size: 11px; letter-spacing: .3em; text-transform: uppercase; font-weight: 500;
+  font-size: 13px; letter-spacing: .3em; text-transform: uppercase; font-weight: 500;
   color: var(--gold); opacity: 1; margin: 0 auto 22px; max-width: none;
 }
 .ctaBandInner h2 {
