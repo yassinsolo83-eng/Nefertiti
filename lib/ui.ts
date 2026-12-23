@@ -136,6 +136,7 @@ const en = {
     ctaTitle: 'Dreaming of hosting your own?', ctaText: 'We design and produce retreats for coaches and facilitators across Egypt.', ctaButton: 'Explore Our Services',
     photoOf: (i: number, total: number) => `Open photo ${i} of ${total}`, photoAlt: (title: string, i: number) => `${title}, photo ${i}`, photosOf: (title: string) => `${title} photos`,
     prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
+    special: 'WHAT MAKES IT SPECIAL', host: 'YOUR HOST', guests: 'GUESTS YOU WILL MEET', venue: 'WHERE WE STAY', visit: 'Visit website', save: 'Save your place',
   },
   common: { back: 'Back', goBack: 'Go back', close: 'Close', view: 'View', learnMore: 'Learn more', previous: 'Previous', next: 'Next', loading: 'Loading…' },
   nav: {
@@ -290,6 +291,7 @@ const it: typeof en = {
     ctaTitle: 'Sogni di organizzarne uno tuo?', ctaText: 'Progettiamo e produciamo ritiri per coach e facilitatori in tutto l\'Egitto.', ctaButton: 'Scopri i nostri servizi',
     photoOf: (i: number, total: number) => `Apri la foto ${i} di ${total}`, photoAlt: (title: string, i: number) => `${title}, foto ${i}`, photosOf: (title: string) => `Foto di ${title}`,
     prevPhoto: 'Foto precedente', nextPhoto: 'Foto successiva',
+    special: 'COSA LO RENDE SPECIALE', host: 'LA TUA GUIDA', guests: 'GLI OSPITI CHE INCONTRERAI', venue: 'DOVE SOGGIORNIAMO', visit: 'Visita il sito', save: 'Riserva il tuo posto',
   },
   common: { back: 'Indietro', goBack: 'Torna indietro', close: 'Chiudi', view: 'Vedi', learnMore: 'Scopri di più', previous: 'Precedente', next: 'Successivo', loading: 'Caricamento…' },
   nav: {

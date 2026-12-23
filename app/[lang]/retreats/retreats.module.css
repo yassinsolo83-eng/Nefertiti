@@ -129,6 +129,42 @@
 .facilitator strong { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--primary); }
 .facilitator small { font-size: 11px; opacity: .7; }
 
+/* ── Detail: what makes it special ── */
+.points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.point { padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.35); }
+.point span { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: .16em; color: var(--gold-deep); }
+.point h3, .lead h3, .venue h3 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 500; color: var(--primary); line-height: 1.2;
+}
+.point h3 { font-size: 23px; margin: 8px 0; }
+.point p, .lead p, .venue p { font-size: 13px; line-height: 1.8; opacity: .85; white-space: pre-line; }
+
+/* ── Detail: host and guests ── */
+.lead { display: grid; grid-template-columns: minmax(0, 240px) 1fr; gap: 28px; align-items: center; }
+.lead > img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 120px 120px 14px 14px; }
+.lead h3 { font-size: 32px; }
+.lead small { display: block; margin: 4px 0 12px; font-size: 11px; letter-spacing: .06em; color: var(--gold-deep); }
+.lead a { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; }
+.guests { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 18px; }
+.guests a, .guests div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.guests img {
+  width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
+  border: 1px solid var(--gold); padding: 4px; transition: transform .3s ease;
+}
+.guests a:hover img { transform: translateY(-3px); }
+.guests strong { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--primary); }
+.guests small { font-size: 11px; line-height: 1.6; opacity: .75; }
+
+/* ── Detail: venue and closing line ── */
+.venue img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
+.venue h3 { font-size: 28px; margin-bottom: 8px; }
+.quoteBand { text-align: center; padding: 72px 8vw 88px; border-top: 1px solid var(--border); }
+.quoteBand blockquote {
+  max-width: 22ch; margin: 0 auto 30px;
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.18; color: var(--primary);
+}
+
 /* ── Detail: aside ── */
 .aside {
   position: sticky; top: 120px;
@@ -178,6 +214,11 @@
   .detailText p { font-size: 19px; }
   .ctaRow { flex-direction: column; }
   .ctaBand { padding: 56px 5vw 72px; }
+  .points { grid-template-columns: 1fr; }
+  .lead { grid-template-columns: 1fr; gap: 18px; }
+  .lead > img { max-width: 260px; }
+  .guests { grid-template-columns: repeat(2, 1fr); }
+  .quoteBand { padding: 52px 5vw 64px; }
 }
 
 /* Highlights bar under the banner */

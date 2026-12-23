@@ -540,6 +540,10 @@ const RETREAT_QUERY = `*[_type == "retreat" && defined(slug.current)] | order(st
   "destination": destination->{ "id": slug.current, title, title_it },
   "itinerary": itinerary[] { day, title, description, day_it, title_it, description_it },
   "facilitators": facilitators[]->{ "id": slug.current, name, category, category_it, "image": image.asset->url },
+  venueName, venueText, venueText_it, quote, quote_it,
+  "venueImage": venueImage.asset->url,
+  "points": points[] { title, text, title_it, text_it },
+  "hosts": hosts[] { name, role, role_it, bio, bio_it, url, lead, "image": photo.asset->url },
   "seo": seo { metaTitle, metaDescription, metaTitle_it, metaDescription_it, noIndex, "ogImage": ogImage.asset->url }
 }`
 
@@ -565,6 +569,12 @@ function normalizeRetreat(r: any, locale: Locale): Retreat {
     included: (r.included || []).filter(Boolean),
     highlights: (r.highlights || []).filter(Boolean),
     facilitators: (r.facilitators || []).filter((f: any) => f?.id),
+    points: (r.points || []).filter((p: any) => p?.title || p?.text),
+    hosts: (r.hosts || [])
+      .filter((h: any) => h?.name)
+      .map((h: any) => ({ name: h.name, role: h.role || '', bio: h.bio || '', url: h.url || '', image: h.image || '', lead: !!h.lead })),
+    venue: r.venueName ? { name: r.venueName, text: r.venueText || '', image: r.venueImage || '' } : null,
+    quote: r.quote || '',
     seo: r.seo || undefined,
   }
 }

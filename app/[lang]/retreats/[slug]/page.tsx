@@ -47,6 +47,9 @@ export default async function RetreatDetailPage({ params }: Params) {
   const nights = retreatNights(r.startDate, r.endDate)
   const paragraphs = r.description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
 
+  const lead = r.hosts.filter((h) => h.lead)
+  const guests = r.hosts.filter((h) => !h.lead)
+  const performers = [...r.facilitators, ...r.hosts]
   const enquireLink = `/pre-call?retreat=${encodeURIComponent(r.title)}`
 
   const jsonLd = {
@@ -66,7 +69,7 @@ export default async function RetreatDetailPage({ params }: Params) {
       address: { '@type': 'PostalAddress', addressLocality: r.destination?.title, addressCountry: 'EG' },
     },
     organizer: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    performer: r.facilitators.length ? r.facilitators.map((f) => ({ '@type': 'Person', name: f.name })) : undefined,
+    performer: performers.length ? performers.map((f) => ({ '@type': 'Person', name: f.name })) : undefined,
   }
 
   return (
@@ -134,6 +137,21 @@ export default async function RetreatDetailPage({ params }: Params) {
             </div>
           )}
 
+          {r.points.length > 0 && (
+            <div className={s.block}>
+              <p className="section-label">{t.special}</p>
+              <div className={s.points}>
+                {r.points.map((p, i) => (
+                  <article key={i} className={s.point}>
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                    <h3>{p.title}</h3>
+                    <p>{p.text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+
           {r.gallery.length > 0 && (
             <div className={s.block}>
               <p className="section-label">{t.gallery}</p>
@@ -153,6 +171,60 @@ export default async function RetreatDetailPage({ params }: Params) {
                   </li>
                 ))}
               </ol>
+            </div>
+          )}
+
+          {lead.length > 0 && (
+            <div className={s.block}>
+              <p className="section-label">{t.host}</p>
+              {lead.map((h) => (
+                <article key={h.name} className={s.lead}>
+                  {h.image && <Img src={h.image} alt={h.name} loading="lazy" sizes="(max-width: 860px) 90vw, 280px" />}
+                  <div>
+                    <h3>{h.name}</h3>
+                    {h.role && <small>{h.role}</small>}
+                    {h.bio && <p>{h.bio}</p>}
+                    {h.url && (
+                      <a href={h.url} target="_blank" rel="noopener noreferrer" className="text-link">
+                        {t.visit} <ArrowUpRight size={15} />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {guests.length > 0 && (
+            <div className={s.block}>
+              <p className="section-label">{t.guests}</p>
+              <ul className={s.guests}>
+                {guests.map((h) => {
+                  const inner = (
+                    <>
+                      {h.image && <Img src={h.image} alt={h.name} loading="lazy" sizes="120px" />}
+                      <strong>{h.name}</strong>
+                      {h.role && <small>{h.role}</small>}
+                    </>
+                  )
+                  return (
+                    <li key={h.name}>
+                      {h.url ? <a href={h.url} target="_blank" rel="noopener noreferrer">{inner}</a> : <div>{inner}</div>}
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          )}
+
+          {r.venue && (
+            <div className={s.block}>
+              <p className="section-label">{t.venue}</p>
+              <div className={s.venue}>
+                {r.venue.image && <Img src={r.venue.image} alt={r.venue.name} loading="lazy" sizes="(max-width: 860px) 90vw, 55vw" />}
+                <h3>{r.venue.name}</h3>
+                {r.venue.text && <p>{r.venue.text}</p>}
+              </div>
             </div>
           )}
 
@@ -221,6 +293,15 @@ export default async function RetreatDetailPage({ params }: Params) {
           )}
         </aside>
       </section>
+
+      {r.quote && !past && r.status !== 'soldout' && (
+        <section className={s.quoteBand}>
+          <blockquote>{r.quote}</blockquote>
+          <Link href={enquireLink} className="button button-berry">
+            {t.save} <ArrowUpRight size={16} />
+          </Link>
+        </section>
+      )}
 
       <SiteFooter />
     </main>

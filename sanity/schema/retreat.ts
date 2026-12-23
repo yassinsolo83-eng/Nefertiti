@@ -9,6 +9,7 @@ export const retreat = defineType({
   groups: [
     { name: 'main', title: 'Main', default: true },
     { name: 'programme', title: 'Programme' },
+    { name: 'story', title: 'Story, People & Venue' },
     { name: 'seo', title: 'SEO' },
   ],
   fields: [
@@ -145,6 +146,73 @@ export const retreat = defineType({
       type: 'array',
       group: 'programme',
       of: [{ type: 'reference', to: [{ type: 'partner' }] }],
+    }),
+    defineField({
+      name: 'points',
+      title: 'What makes it special',
+      type: 'array',
+      group: 'story',
+      description: 'Up to 4 short cards. Leave empty to hide.',
+      of: [
+        {
+          type: 'object',
+          name: 'retreatPoint',
+          fields: [
+            { name: 'title', title: 'Title', type: 'string' },
+            { name: 'text', title: 'Text', type: 'text', rows: 3 },
+          ],
+          preview: { select: { title: 'title' } },
+        },
+      ],
+      validation: (r) => r.max(4),
+    }),
+    defineField({
+      name: 'hosts',
+      title: 'Hosts and guests',
+      type: 'array',
+      group: 'story',
+      description: 'People of this retreat only. They are not added to the Partners page.',
+      of: [
+        {
+          type: 'object',
+          name: 'retreatHost',
+          fields: [
+            { name: 'name', title: 'Name', type: 'string' },
+            { name: 'role', title: 'Role', type: 'string' },
+            { name: 'lead', title: 'Retreat host (shown large)', type: 'boolean' },
+            { name: 'bio', title: 'Short introduction (host only)', type: 'text', rows: 4 },
+            { name: 'url', title: 'Website or social link', type: 'url' },
+            { name: 'photo', title: 'Photo', type: 'image', options: { hotspot: true } },
+          ],
+          preview: { select: { title: 'name', subtitle: 'role', media: 'photo' } },
+        },
+      ],
+    }),
+    defineField({
+      name: 'venueName',
+      title: 'Venue Name',
+      type: 'string',
+      group: 'story',
+    }),
+    defineField({
+      name: 'venueText',
+      title: 'About the Venue',
+      type: 'text',
+      rows: 5,
+      group: 'story',
+    }),
+    defineField({
+      name: 'venueImage',
+      title: 'Venue Photo',
+      type: 'image',
+      group: 'story',
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: 'quote',
+      title: 'Closing Line',
+      type: 'string',
+      group: 'story',
     }),
     defineField({
       name: 'seo',

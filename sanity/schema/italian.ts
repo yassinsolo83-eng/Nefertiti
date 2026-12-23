@@ -15,7 +15,10 @@ const TRANSLATABLE: Record<string, string[] | '*'> = {
   serviceTier: ['name', 'description', 'features'],
   siteContent: ['heading', 'subheading', 'body', 'buttonText', 'stats.label'],
   step: ['title', 'description'],
-  retreat: ['title', 'summary', 'description', 'included', 'highlights', 'itinerary.day', 'itinerary.title', 'itinerary.description'],
+  retreat: [
+    'title', 'summary', 'description', 'included', 'highlights', 'itinerary.day', 'itinerary.title', 'itinerary.description',
+    'points.title', 'points.text', 'hosts.role', 'hosts.bio', 'venueText', 'quote',
+  ],
   testimonial: ['quote', 'role'],
   siteSettings: ['whatsappMessage', 'menuItems.label', 'appointmentServices', 'combinations'],
   pageTexts: '*',

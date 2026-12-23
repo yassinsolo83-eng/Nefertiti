@@ -6,6 +6,7 @@ import { visionTool } from '@sanity/vision'
 import { schemaTypes } from '@/sanity/schema'
 import { structure } from '@/sanity/structure'
 import { importDefaultsTool } from '@/sanity/tools/importDefaults'
+import { addRetreatTool } from '@/sanity/tools/addRetreat'
 import { projectId, dataset } from '@/sanity/env'
 
 // Types that must never be created by hand in the Studio:
@@ -24,7 +25,7 @@ export default defineConfig({
 
   plugins: [structureTool({ structure }), visionTool()],
 
-  tools: (prev) => [...prev, importDefaultsTool],
+  tools: (prev) => [...prev, importDefaultsTool, addRetreatTool],
 
   schema: {
     types: schemaTypes,

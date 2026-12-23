@@ -678,6 +678,10 @@ export type RetreatDay = { day: string; title: string; description: string }
 
 export type RetreatFacilitator = { id: string; name: string; category: string; image: string }
 
+export type RetreatPoint = { title: string; text: string }
+
+export type RetreatHost = { name: string; role: string; bio: string; url: string; image: string; lead: boolean }
+
 export type Retreat = {
   id: string                 // slug used in the URL
   title: string
@@ -693,6 +697,10 @@ export type Retreat = {
   included: string[]
   highlights: string[]       // short bullet points shown under the banner
   facilitators: RetreatFacilitator[]
+  points: RetreatPoint[]
+  hosts: RetreatHost[]
+  venue: { name: string; text: string; image: string } | null
+  quote: string
   seo?: SeoFields
 }
 
