@@ -29,12 +29,13 @@ export default function HowItWorksPage({ steps, heroImage, texts }: Props) {
       </PageHero>
 
       <section className={s.section}>
+        {/* The step pictures carry their own lettering, so they are never cropped */}
         <MediaRows
           rows={steps.map(({ title, description, image }, i) => ({
             key: `${i}-${title}`,
             media: (
-              <div className={s.photo}>
-                <Img src={image} alt={title} sizes="(max-width: 860px) 90vw, 500px" />
+              <div className={s.natural}>
+                <Img src={image} alt={title} sizes="(max-width: 860px) 90vw, 420px" />
               </div>
             ),
             body: (
