@@ -8,9 +8,10 @@ import { currentLocale, getPartners, getPageTexts, getSiteSettings } from '@/san
 import { fitUrl } from '@/sanity/lib/image'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
-import BackButton from '@/components/BackButton'
-import s from './partners.module.css'
-import PageIcon from '@/components/PageIcon'
+import PageHero from '@/components/unified/PageHero'
+import MediaRows from '@/components/unified/MediaRows'
+import IconFrame from '@/components/unified/IconFrame'
+import s from '@/components/unified/layout.module.css'
 import Img from '@/components/Img'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,40 +34,46 @@ export default async function PartnersPage() {
     <main className="inner-page">
       <SiteNav solid />
 
-      <section className={s.partnersHero}>
-        <div className="dest-index-back"><BackButton /></div>
-        <p className="eyebrow">{texts.partnersEyebrow}</p>
-<PageIcon name="falcon" center />
-        <h1 className={s.partnersHeroTitle}>
-          {texts.partnersTitle.split('\n').map((line, i, a) => (
-            <span key={i}>{line}{i < a.length - 1 && <br />}</span>
-          ))}
-        </h1>
-      </section>
+      <PageHero icon="falcon" iconFrame eyebrow={texts.partnersEyebrow} title={texts.partnersTitle} />
 
-      <section className="section inner-section">
-        <div className="team-grid">
-          {partners.map((p) => (
-            <div className="team-card reveal is-in" key={p.id}>
-              <Link href={`/partners/${p.id}`} className="team-card-media">
-                <Img src={fitUrl(p.image, 640)} alt={p.name} />
-              </Link>
-              <Link href={`/partners/${p.id}`} className="team-card-name">{p.name}</Link>
-              <p className="team-card-role">{p.category}</p>
-              {(p.instagram || p.x || p.tiktok) && (
-                <div className="team-card-socials">
-                  {p.instagram && <a href={`https://instagram.com/${p.instagram}`} target="_blank" rel="noopener noreferrer" aria-label={h.onInstagram(p.name)}>IN</a>}
-                  {p.x && <a href={`https://x.com/${p.x}`} target="_blank" rel="noopener noreferrer" aria-label={h.onX(p.name)}>X</a>}
-                  {p.tiktok && <a href={`https://tiktok.com/@${p.tiktok}`} target="_blank" rel="noopener noreferrer" aria-label={h.onTiktok(p.name)}>TT</a>}
-                </div>
-              )}
-            </div>
-          ))}
+      <section className={s.section}>
+        <MediaRows
+          rows={partners.map((p) => {
+            const image = fitUrl(p.image, 640)
+            const href = `/partners/${p.id}`
+            const bio = p.bio?.split(/\n{2,}/)[0]
+            return {
+              key: p.id,
+              media: image ? (
+                <Link href={href} className={s.natural}>
+                  <Img src={image} alt={p.name} sizes="(max-width: 860px) 90vw, 420px" />
+                </Link>
+              ) : (
+                <IconFrame icon="falcon" />
+              ),
+              body: (
+                <>
+                  <h2 className={s.heading}><Link href={href}>{p.name}</Link></h2>
+                  <p className={s.meta}>{p.category}</p>
+                  {bio && <p className={`${s.desc} ${s.clamp}`}>{bio}</p>}
+                  {(p.instagram || p.x || p.tiktok) && (
+                    <div className={s.links}>
+                      {p.instagram && <a href={`https://instagram.com/${p.instagram}`} target="_blank" rel="noopener noreferrer" aria-label={h.onInstagram(p.name)}>IN</a>}
+                      {p.x && <a href={`https://x.com/${p.x}`} target="_blank" rel="noopener noreferrer" aria-label={h.onX(p.name)}>X</a>}
+                      {p.tiktok && <a href={`https://tiktok.com/@${p.tiktok}`} target="_blank" rel="noopener noreferrer" aria-label={h.onTiktok(p.name)}>TT</a>}
+                    </div>
+                  )}
+                </>
+              ),
+            }
+          })}
+        />
+
+        <div className={s.after}>
+          <Link href="/pre-call" className="button button-gold">
+            {texts.partnersButton} <ArrowUpRight size={16} />
+          </Link>
         </div>
-
-        <Link href="/pre-call" className="button button-gold inner-cta">
-          {texts.partnersButton} <ArrowUpRight size={16} />
-        </Link>
       </section>
 
       <SiteFooter />
