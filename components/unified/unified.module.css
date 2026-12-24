@@ -7,7 +7,7 @@
 @media (prefers-reduced-motion: reduce) { .rosette { animation: none; } }
 
 /* One content width for everything under the header */
-.body { padding: 56px max(28px, 6vw) 96px; }
+.body { padding: 56px max(28px, 6vw) 96px; overflow-x: clip; }
 .wrap { max-width: 1120px; margin: 0 auto; }
 
 /* Intro: reading text on the left, the page button on the right */

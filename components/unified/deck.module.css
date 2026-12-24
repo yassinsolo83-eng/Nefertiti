@@ -1,5 +1,5 @@
 /* ── Photo card deck ── */
-.deck { isolation: isolate; overflow-x: clip; padding-top: 4px; }
+.deck { isolation: isolate; padding-top: 4px; }
 
 /* All cards share one cell, so the deck is as tall as its tallest card */
 .stack {
@@ -18,7 +18,7 @@
 }
 
 /* The whole photo is always visible; a soft copy of it fills what is left of the frame */
-.photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: var(--muted); }
+.photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: var(--muted); }
 .fill, .shot { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .fill { object-fit: cover; filter: blur(22px); transform: scale(1.2); opacity: .65; }
 .shot { object-fit: contain; }
