@@ -2,11 +2,6 @@
 
 /* Header */
 .hero.hero { padding-bottom: 48px; }
-.hero .title { font-size: clamp(44px, 5.6vw, 80px); line-height: 1.02; text-wrap: balance; }
-.sub {
-  margin-top: 18px; font-family: 'Cormorant Garamond', serif; font-style: italic;
-  font-size: 23px; line-height: 1.35; color: var(--primary);
-}
 .action { margin-top: 26px; }
 
 /* Picture-sized frame for a partner's logo */
@@ -52,8 +47,6 @@
 /* ── Responsive ── */
 @media (max-width: 860px) {
   .hero.hero { padding-bottom: 32px; }
-  .hero .title { font-size: clamp(38px, 11vw, 60px); }
-  .sub { font-size: 20px; margin-top: 12px; }
   .action { margin-top: 20px; }
   .frame { aspect-ratio: 16/10; }
   .section { padding: 16px 6vw 56px; }

@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { currentLocale, getAboutPhotos, getPageImages, getPageTexts, getSiteContent, getSiteSettings } from '@/sanity/lib/queries'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
-import BackButton from '@/components/BackButton'
+import PageHero from '@/components/unified/PageHero'
 import styles from './about.module.css'
 import { Ornament, type MotifName } from '@/components/Motif'
 import Link from '@/components/LocLink'
@@ -71,15 +71,17 @@ export default async function AboutPage() {
     <main className="inner-page">
       <SiteNav solid />
 
-      <section className={`dest-index-hero ${styles.header}`}>
-        <div className="dest-index-back"><BackButton /></div>
-        <p className="eyebrow">{texts.aboutEyebrow}</p>
-        <div className="ornament ornament-center" aria-hidden="true">
-          <Img className={styles.rosette} src="/brand/about-rosette.webp" alt="" width={96} height={96} priority />
-        </div>
-        <h1 className="dest-index-title">{texts.aboutTitle}</h1>
-        <p className="dest-index-sub">{texts.aboutSubtitle}</p>
-      </section>
+      <PageHero
+        className={styles.header}
+        eyebrow={texts.aboutEyebrow}
+        emblem={
+          <div className="ornament page-icon" aria-hidden="true">
+            <Img className={styles.rosette} src="/brand/about-rosette.webp" alt="" width={96} height={96} priority />
+          </div>
+        }
+        title={texts.aboutTitle}
+        sub={texts.aboutSubtitle}
+      />
 
       {chapters.map((chapter, i) => {
         const photo = photos[i]

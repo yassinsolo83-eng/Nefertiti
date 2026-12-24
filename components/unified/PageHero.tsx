@@ -5,7 +5,10 @@ import Img from '@/components/Img'
 import s from './layout.module.css'
 
 type Props = {
-  icon: PageIconName
+  icon?: PageIconName
+  // A page with its own artwork (About's rosette) passes it here instead of an icon name
+  emblem?: ReactNode
+  className?: string
   title: string
   eyebrow?: string
   sub?: string
@@ -16,15 +19,16 @@ type Props = {
 }
 
 // The one opening every page shares (the Retreats page layout): text on the left, picture on the right
-export default function PageHero({ icon, title, eyebrow, sub, lead, image, imageAlt = '', children }: Props) {
+export default function PageHero({ icon, emblem, className = '', title, eyebrow, sub, lead, image, imageAlt = '', children }: Props) {
   return (
-    <section className={`page-hero ${s.hero}${image ? '' : ' page-hero-single'}`}>
+    <section className={`page-hero ${s.hero}${image ? '' : ' page-hero-single'} ${className}`}>
       <div className="page-hero-text">
         <BackButton />
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <PageIcon name={icon} />
-        <h1 className={`page-title ${s.title}`}>{title.split('\n').join(' ')}</h1>
-        {sub && <p className={s.sub}>{sub}</p>}
+        {emblem}
+        {icon && <PageIcon name={icon} />}
+        <h1 className="page-title">{title.split('\n').join(' ')}</h1>
+        {sub && <p className="page-sub">{sub}</p>}
         {lead && <p className="page-lead">{lead}</p>}
         {children && <div className={s.action}>{children}</div>}
       </div>

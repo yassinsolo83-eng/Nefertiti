@@ -35,12 +35,12 @@
   padding: 0 max(28px, 6vw) 64px; max-width: 760px;
 }
 .dpHeroFeeling {
-  font-size: 12px; text-transform: uppercase; letter-spacing: .18em;
+  font-size: 14px; text-transform: uppercase; letter-spacing: .18em;
   color: var(--gold); margin-bottom: 14px;
 }
 .dpHero h1 {
   font-family: 'Cormorant Garamond', serif; font-weight: 500;
-  font-size: clamp(40px, 7vw, 72px); color: #fff; line-height: 1.05;
+  font-size: clamp(44px, 5.6vw, 80px); color: #fff; line-height: 1.02;
   margin-bottom: 10px;
 }
 .dpHeroTagline {
@@ -200,7 +200,7 @@
 @media (max-width: 860px) {
   .dpHero { height: 70vh; min-height: 420px; }
   .dpHeroContent { padding: 0 6vw 48px; }
-  .dpHero h1 { font-size: clamp(32px, 9vw, 48px); }
+  .dpHero h1 { font-size: clamp(38px, 11vw, 60px); }
   .dpOverview { padding: 60px 6vw; }
   .dpOverviewText { font-size: 20px; }
 

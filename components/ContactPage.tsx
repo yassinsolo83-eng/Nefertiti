@@ -9,7 +9,7 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import BackButton from '@/components/BackButton'
 import s from '@/app/[lang]/contact/contact.module.css'
-import { Ornament } from '@/components/Motif'
+import Motif from '@/components/Motif'
 import { openWhatsapp } from '@/lib/openWhatsapp'
 import EgyptMap from '@/components/EgyptMap'
 import type { Destination } from '@/lib/data'
@@ -101,7 +101,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
         <div className="page-hero-text reveal is-in">
           <BackButton />
           <p className="eyebrow">{t.eyebrow}</p>
-<Ornament name="sun" />
+<div className="ornament page-icon" data-motif="sun" aria-hidden="true"><Motif name="sun" /></div>
           <h1 className="page-title">{t.title}</h1>
           <p className="page-lead">
             {t.lead}

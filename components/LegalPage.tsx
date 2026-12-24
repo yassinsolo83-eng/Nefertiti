@@ -36,7 +36,7 @@ export default function LegalPage({ eyebrow, title, updated, intro, sections, lo
     <main className="inner-page">
       <SiteNav solid />
 
-      <PageHero icon={icon || 'eye-of-horus'} eyebrow={`◆ ${eyebrow}`} title={title} image={image} imageAlt="">
+      <PageHero icon={icon || 'eye-of-horus'} eyebrow={eyebrow} title={title} image={image} imageAlt="">
         <p className={styles.updated}>{t.updatedLabel} {updated}</p>
         <div className={styles.intro}>{intro}</div>
       </PageHero>

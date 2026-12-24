@@ -41,7 +41,7 @@
 .text + .visit { margin-top: 0; }
 
 /* ── Detail page: a place for the image and a place for the text ── */
-.detail { padding: 130px max(28px, 6vw) 80px; max-width: 1200px; margin: 0 auto; }
+.detail { padding: 168px 8vw 80px; max-width: 1400px; margin: 0 auto; }
 .detailGrid {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 72px); align-items: center; margin-top: 28px;
@@ -52,12 +52,9 @@
 }
 .detailImage img { max-width: 100%; max-height: 520px; width: auto; height: auto; object-fit: contain; }
 .detailInitial { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 120px; color: var(--primary); }
-.detailCountry { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 14px; }
-.detailName {
-  font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4.4vw, 56px);
-  font-weight: 400; line-height: 1.12; color: var(--primary); margin-bottom: 24px;
-}
-.detailBody { font-size: 17px; line-height: 1.95; color: var(--foreground); white-space: pre-line; }
+.detailCountry { margin-bottom: 14px; }
+.detailName { margin-bottom: 24px; }
+.detailBody { font-size: 15px; line-height: 1.8; color: var(--foreground); white-space: pre-line; }
 .detailActions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 34px; }
 .detailAll { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
 .detailAll:hover { text-decoration: underline; }
@@ -65,7 +62,11 @@
 /* ── Home section ── */
 .homeAction { display: flex; justify-content: center; margin-top: 40px; }
 
+/* Text beside picture, in the same order as the other pages */
+@media (min-width: 961px) { .detailImage { order: 2; } }
+
 @media (max-width: 960px) {
+  .detail { padding: 120px 6vw 56px; }
   .detailGrid { grid-template-columns: 1fr; }
   .detailImage { min-height: 300px; padding: 28px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }

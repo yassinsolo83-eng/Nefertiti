@@ -86,9 +86,9 @@ export default async function RetreatDetailPage({ params }: Params) {
         <div className="page-hero-text reveal is-in">
           <BackButton />
           <p className="eyebrow">
-            ◆ {r.destination ? `${r.destination.title.toUpperCase()} · ` : ''}{past ? t.pastWord : t.retreatWord}
+            {r.destination ? `${r.destination.title.toUpperCase()} · ` : ''}{past ? t.pastWord : t.retreatWord}
           </p>
-          <h1 className={s.detailTitle}>{r.title}</h1>
+          <h1 className="page-title">{r.title}</h1>
           <div className={s.detailMeta}>
             <span><Calendar size={14} /> {dates}</span>
             {nights > 0 && <span><Moon size={14} /> {t.nights(nights)}</span>}

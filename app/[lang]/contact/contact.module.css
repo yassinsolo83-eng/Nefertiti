@@ -10,7 +10,7 @@
 
 .contactBlockTitle {
   font-family: 'Cormorant Garamond', serif; font-weight: 500;
-  font-size: clamp(32px, 4vw, 52px); color: var(--primary);
+  font-size: clamp(28px, 3vw, 38px); color: var(--primary);
   letter-spacing: -.01em; margin-bottom: 30px;
 }
 
@@ -89,7 +89,7 @@
 }
 .discoveryTitle {
   font-family: 'Cormorant Garamond', serif; font-weight: 500;
-  font-size: clamp(24px, 3vw, 34px); color: var(--primary);
+  font-size: clamp(28px, 3vw, 38px); color: var(--primary);
   margin-bottom: 14px;
 }
 .discoveryText {
@@ -176,6 +176,5 @@
   .contactMap { padding: 0 6vw 80px; }
   .contactMap iframe { height: 340px; }
   .contactMapLink { left: calc(6vw + 12px); }
-  .contactBlockTitle { font-size: clamp(28px, 7vw, 44px); }
   .faqGrid { grid-template-columns: 1fr; gap: 40px; }
 }

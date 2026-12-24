@@ -391,12 +391,18 @@ h3 { font-size: 26px; line-height: 1.15; font-weight: 500; }
 }
 .ornament { display: flex; align-items: center; gap: 16px; color: var(--gold-deep); margin: 16px 0 24px; }
 .ornament-center { justify-content: center; }
-/* Page emblems: one box for all, so wide and tall ones sit alike */
-.page-icon img { width: auto; height: 108px; max-width: 160px; object-fit: contain; }
-@media (max-width: 600px) { .page-icon img { height: 100px; max-width: 150px; } }
+/* Page emblems: one size for all, in step with the page title */
+.page-icon { --icon: clamp(64px, 5.6vw, 80px); }
+.page-icon img { width: auto; height: var(--icon); max-width: calc(var(--icon) * 2); object-fit: contain; object-position: left center; }
+.page-icon .motif { width: var(--icon) !important; height: var(--icon) !important; }
+/* Emblems inside a page section: one smaller size */
+.section .page-icon { --icon: 40px; }
+@media (max-width: 600px) { .page-icon { --icon: clamp(48px, 13vw, 60px); } }
 /* On hero photos a soft dark edge keeps the emblem readable */
 .phero-content .page-icon img { filter: drop-shadow(0 0 2px rgba(25,10,6,.85)) drop-shadow(0 0 14px rgba(25,10,6,.75)); }
 .ornament::before, .ornament::after { content: ''; height: 1px; width: 56px; background: currentColor; opacity: .5; }
+/* A left-aligned emblem starts on the same line as the text around it */
+.ornament:not(.ornament-center)::before { display: none; }
 
 
 /* ══════════════════════════════════
@@ -654,8 +660,12 @@ footer { position: relative; padding: 130px 8vw 24px; background: var(--primary)
 .page-hero-text .eyebrow { margin-bottom: 18px; }
 .page-title {
   font-family: 'Cormorant Garamond', serif; font-weight: 500;
-  font-size: clamp(56px, 9vw, 128px); line-height: .92;
-  letter-spacing: -.02em; color: var(--primary);
+  font-size: clamp(44px, 5.6vw, 80px); line-height: 1.02;
+  letter-spacing: -.02em; color: var(--primary); text-wrap: balance;
+}
+.page-sub {
+  margin-top: 18px; font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 23px; line-height: 1.35; color: var(--primary);
 }
 .page-lead {
   margin-top: 22px; max-width: 46ch;
@@ -776,7 +786,8 @@ footer { position: relative; padding: 130px 8vw 24px; background: var(--primary)
   .page-hero-image { order: -1; aspect-ratio: 16/10; }
   .page-hero-image.partner-hero-photo { aspect-ratio: auto; justify-self: center; }
   .page-hero-image.partner-hero-photo img { max-height: 420px; }
-  .page-title { font-size: clamp(44px, 15vw, 72px); word-break: break-word; }
+  .page-title { font-size: clamp(38px, 11vw, 60px); overflow-wrap: break-word; }
+  .page-sub { font-size: 20px; margin-top: 12px; }
   .page-lead { margin-top: 16px; }
   .page-hero-split { grid-template-columns: 1fr; }
   .form-row.two { grid-template-columns: 1fr; }

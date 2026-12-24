@@ -5,11 +5,11 @@
 .chapter:last-of-type { padding-bottom: 112px; }
 
 /* The page opens with the title and the turning wheel, then straight into the first chapter */
-.header { padding-bottom: 0; }
+.header.header { padding-bottom: 0; }
 .chapter.first { padding-top: 48px; }
 
 /* The lotus rosette turns slowly, like the sun wheel on the other pages */
-.rosette { width: 96px; height: 96px; animation: turn 30s linear infinite; }
+.rosette { width: var(--icon); height: var(--icon); animation: turn 30s linear infinite; }
 @keyframes turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .rosette { animation: none; } }
 
@@ -40,14 +40,14 @@
 .head { margin-bottom: 22px; }
 .title {
   font-family: 'Cormorant Garamond', serif; font-weight: 500;
-  font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.01em;
+  font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -.01em;
   color: var(--foreground); margin: 0;
 }
 .subtitle {
   margin: 10px 0 0; font-size: 13px; line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep);
 }
 
-.paragraph { font-size: 15.5px; line-height: 1.75; color: var(--foreground); margin: 0 0 16px; }
+.paragraph { font-size: 15px; line-height: 1.75; color: var(--foreground); margin: 0 0 16px; }
 
 /* The founder's own sentences: centred, set apart by two short gold lines */
 .quote {
@@ -88,7 +88,6 @@
   .chapter { padding: 48px 24px; }
   .chapter:last-of-type { padding-bottom: 64px; }
   .chapter.first { padding-top: 32px; }
-  .rosette { width: 84px; height: 84px; }
   .paragraph { font-size: 15px; }
   .quote { margin: 26px 0; }
 }

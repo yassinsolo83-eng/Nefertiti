@@ -75,11 +75,6 @@
 .ctaBand p { margin: 12px auto 26px; max-width: 46ch; opacity: .8; }
 
 /* ── Detail: hero ── */
-.detailTitle {
-  font-family: 'Cormorant Garamond', serif; font-weight: 500;
-  font-size: clamp(40px, 5.6vw, 76px); line-height: 1; letter-spacing: -.015em;
-  color: var(--primary);
-}
 .detailMeta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
   margin-top: 20px; font-size: 14px; color: var(--foreground);

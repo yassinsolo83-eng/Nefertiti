@@ -40,7 +40,7 @@ export function BrandBand({ className = '' }: { className?: string }) {
 }
 
 // Small divider: line - motif - line. Sits under a section label or eyebrow.
-export function Ornament({ name, height = 32, center = false }: { name: MotifName; height?: number; center?: boolean }) {
+export function Ornament({ name, height = 40, center = false }: { name: MotifName; height?: number; center?: boolean }) {
   return (
     <div className={`ornament${center ? ' ornament-center' : ''}`} data-motif={name} aria-hidden="true">
       <Motif name={name} height={height} />
