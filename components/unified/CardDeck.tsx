@@ -9,7 +9,9 @@ import s from './deck.module.css'
 type Card = { title: string; text: string; image: string }
 
 const two = (n: number) => String(n).padStart(2, '0')
-const FLY_MS = 340
+const FLY_MS = 220
+// A tiny copy, stretched, gives the soft backdrop without a costly CSS blur
+const tiny = (url: string) => (url.startsWith('https://cdn.sanity.io/') && !url.includes('?') ? `${url}?w=32&auto=format&q=40` : url)
 // How the cards under the top one peek out, like a hand of playing cards
 const FAN = [
   'translate(0, 0) rotate(0deg)',
@@ -26,16 +28,24 @@ export default function CardDeck({ cards, label }: { cards: Card[]; label: strin
   const t = useUi().common
   const n = cards.length
   const [top, setTop] = useState(0)
-  const [drag, setDrag] = useState(0)
-  const [dragging, setDragging] = useState(false)
   // A card flying off the deck (next), or waiting outside to slide back onto it (previous)
   const [moving, setMoving] = useState<{ index: number; side: 1 | -1; back: boolean } | null>(null)
   const start = useRef<{ x: number; at: number } | null>(null)
+  const cardRefs = useRef<(HTMLLIElement | null)[]>([])
+
+  // While the finger is down the top card is moved directly, without re-rendering the deck
+  const follow = (dx: number | null) => {
+    const el = cardRefs.current[top]
+    if (!el) return
+    el.style.transition = dx === null ? '' : 'none'
+    el.style.transform = dx === null ? FAN[0] : `translate3d(${dx}px, 0, 0) rotate(${dx / 20}deg)`
+  }
   const timer = useRef<number | undefined>(undefined)
 
   const next = (side: 1 | -1 = -1) => {
     window.clearTimeout(timer.current)
-    setDrag(0)
+    const el = cardRefs.current[top]
+    if (el) el.style.transition = ''
     if (!still()) {
       setMoving({ index: top, side, back: false })
       timer.current = window.setTimeout(() => setMoving(null), FLY_MS)
@@ -57,19 +67,17 @@ export default function CardDeck({ cards, label }: { cards: Card[]; label: strin
     if (e.button !== 0) return
     e.currentTarget.setPointerCapture(e.pointerId)
     start.current = { x: e.clientX, at: e.timeStamp }
-    setDragging(true)
   }
   const onPointerMove = (e: PointerEvent<HTMLUListElement>) => {
-    if (start.current) setDrag(e.clientX - start.current.x)
+    if (start.current) follow(e.clientX - start.current.x)
   }
   const onPointerEnd = (e: PointerEvent<HTMLUListElement>) => {
     if (!start.current) return
     const dx = e.clientX - start.current.x
-    const flick = Math.abs(dx) > 30 && e.timeStamp - start.current.at < 250
+    const flick = Math.abs(dx) > 16 && e.timeStamp - start.current.at < 300
     start.current = null
-    setDragging(false)
-    if (e.type === 'pointerup' && (Math.abs(dx) > 80 || flick)) next(dx > 0 ? 1 : -1)
-    else setDrag(0)
+    if (e.type === 'pointerup' && (Math.abs(dx) > 50 || flick)) next(dx > 0 ? 1 : -1)
+    else follow(null)
   }
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -84,15 +92,13 @@ export default function CardDeck({ cards, label }: { cards: Card[]; label: strin
     if (moving?.index === i) {
       return { transform: away(moving.side), zIndex: 30, ...(moving.back ? { transition: 'none' } : {}) }
     }
-    if (depth === 0) {
-      return {
-        transform: `translate(${drag}px, 0) rotate(${drag / 20}deg)`,
-        zIndex: 20,
-        ...(dragging ? { transition: 'none' } : {}),
-      }
-    }
     const shown = depth < FAN.length
-    return { transform: FAN[Math.min(depth, FAN.length - 1)], zIndex: shown ? 20 - depth : 0, opacity: shown ? 1 : 0 }
+    // Cards deeper in the pile keep their space but are not painted
+    return {
+      transform: FAN[Math.min(depth, FAN.length - 1)],
+      zIndex: shown ? 20 - depth : 0,
+      visibility: shown ? 'visible' : 'hidden',
+    }
   }
 
   return (
@@ -107,10 +113,18 @@ export default function CardDeck({ cards, label }: { cards: Card[]; label: strin
       >
         {cards.map((card, i) => {
           const depth = (i - top + n) % n
+          // Fetch the next few photos (and the previous one) before they are needed
+          const near = depth <= FAN.length || depth === n - 1
           return (
-            <li key={card.title} className={s.card} style={styleOf(i)} inert={depth !== 0}>
+            <li
+              key={card.title}
+              ref={(el) => { cardRefs.current[i] = el }}
+              className={s.card}
+              style={styleOf(i)}
+              inert={depth !== 0}
+            >
               <div className={s.photo}>
-                <Img src={card.image} alt="" className={s.fill} draggable={false} sizes="200px" maxWidth={480} />
+                <Img src={tiny(card.image)} alt="" className={s.fill} draggable={false} />
                 <Img
                   src={card.image}
                   alt={card.title}
@@ -118,6 +132,7 @@ export default function CardDeck({ cards, label }: { cards: Card[]; label: strin
                   draggable={false}
                   sizes="(max-width: 480px) 90vw, 400px"
                   priority={i === 0}
+                  loading={near ? 'eager' : 'lazy'}
                 />
               </div>
               <h2 className={s.title}>{card.title}</h2>
