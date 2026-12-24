@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
-import BackButton from '@/components/BackButton'
 import styles from './LegalPage.module.css'
-import PageIcon, { type PageIconName } from '@/components/PageIcon'
+import PageHero from '@/components/unified/PageHero'
+import type { PageIconName } from '@/components/PageIcon'
 import { getUi } from '@/lib/ui'
 import type { Locale } from '@/lib/i18n'
 
@@ -22,26 +22,24 @@ type Props = {
   locale: Locale
   after?: ReactNode
   icon?: PageIconName
+  /** Photo beside the title; without one the page is a single text column. */
+  image?: string
 }
 
 /**
  * Shared layout for the Terms & Conditions and Privacy Policy pages:
- * title, last-updated date, a sticky table of contents and numbered sections.
+ * the shared page header, then one text column: table of contents and numbered sections.
  */
-export default function LegalPage({ eyebrow, title, updated, intro, sections, locale, after, icon }: Props) {
+export default function LegalPage({ eyebrow, title, updated, intro, sections, locale, after, icon, image }: Props) {
   const t = getUi(locale).legal
   return (
     <main className="inner-page">
       <SiteNav solid />
 
-      <section className={styles.header}>
-        <BackButton />
-        <p className="eyebrow">◆ {eyebrow}</p>
-        {icon && <PageIcon name={icon} />}
-        <h1 className={styles.title}>{title}</h1>
+      <PageHero icon={icon || 'eye-of-horus'} eyebrow={`◆ ${eyebrow}`} title={title} image={image} imageAlt="">
         <p className={styles.updated}>{t.updatedLabel} {updated}</p>
         <div className={styles.intro}>{intro}</div>
-      </section>
+      </PageHero>
 
       <section className={styles.layout}>
         <nav className={styles.toc} aria-label={t.onThisPage}>
