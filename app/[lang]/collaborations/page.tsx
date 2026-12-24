@@ -5,10 +5,15 @@ import { getUi } from '@/lib/ui'
 import { currentLocale, getCollaborations, getPageTexts, getSiteSettings } from '@/sanity/lib/queries'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
-import BackButton from '@/components/BackButton'
-import CollaborationCard from '@/components/CollaborationCard'
-import PageIcon from '@/components/PageIcon'
-import s from '@/components/Collaborations.module.css'
+import { ArrowUpRight } from 'lucide-react'
+import Link from '@/components/LocLink'
+import Img from '@/components/Img'
+import { fitUrl } from '@/sanity/lib/image'
+import PageHero from '@/components/unified/PageHero'
+import MediaRows from '@/components/unified/MediaRows'
+import IconFrame from '@/components/unified/IconFrame'
+import s from '@/components/unified/layout.module.css'
+import styles from '@/components/Collaborations.module.css'
 
 export async function generateMetadata(): Promise<Metadata> {
   const m = getUi(await currentLocale()).meta.collaborations
@@ -24,31 +29,48 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CollaborationsPage() {
   const [items, texts, locale] = await Promise.all([getCollaborations(), getPageTexts(), currentLocale()])
-  const t = getUi(locale).detail
+  const { detail: t, collab } = getUi(locale)
 
   return (
     <main className="inner-page">
       <SiteNav solid />
 
-      <section className={s.hero}>
-        <div className="dest-index-back"><BackButton /></div>
-        <p className="eyebrow">{texts.collaborationsEyebrow}</p>
-        <PageIcon name="knot" center />
-        <h1 className={s.heroTitle}>
-          {texts.collaborationsTitle.split('\n').map((line, i, a) => (
-            <span key={i}>{line}{i < a.length - 1 && <br />}</span>
-          ))}
-        </h1>
-        <p className={s.lead}>{texts.collaborationsLead}</p>
-      </section>
+      <PageHero icon="knot" iconFrame eyebrow={texts.collaborationsEyebrow} title={texts.collaborationsTitle} lead={texts.collaborationsLead} />
 
-      <section className="section inner-section">
+      <section className={s.section}>
         {items.length > 0 ? (
-          <div className={s.grid}>
-            {items.map((c) => <CollaborationCard key={c.id} item={c} href={`/collaborations/${c.id}`} instant />)}
-          </div>
+          <MediaRows
+            rows={items.map((c) => {
+              const logo = c.logo ? fitUrl(c.logo, 640) : ''
+              const href = `/collaborations/${c.id}`
+              return {
+                key: c.id,
+                media: logo ? (
+                  <Link href={href} className={`${s.frame} ${s.logo}`}>
+                    <Img src={logo} alt={collab.logo(c.name)} sizes="(max-width: 860px) 60vw, 340px" />
+                  </Link>
+                ) : (
+                  <IconFrame icon="knot" />
+                ),
+                body: (
+                  <>
+                    <h2 className={s.heading}><Link href={href}>{c.name}</Link></h2>
+                    {c.country && <p className={s.meta}>{c.country}</p>}
+                    {c.description && <p className={s.desc}>{c.description}</p>}
+                    {c.website && (
+                      <div className={s.links}>
+                        <a href={c.website} target="_blank" rel="noopener noreferrer">
+                          {collab.visit} <ArrowUpRight size={13} />
+                        </a>
+                      </div>
+                    )}
+                  </>
+                ),
+              }
+            })}
+          />
         ) : (
-          <p className={s.empty}>{t.collabsEmpty}</p>
+          <p className={styles.empty}>{t.collabsEmpty}</p>
         )}
       </section>
 
