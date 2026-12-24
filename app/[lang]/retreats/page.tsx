@@ -8,10 +8,8 @@ import { splitRetreats } from '@/lib/retreat-utils'
 import RetreatCard from '@/components/RetreatCard'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
-import BackButton from '@/components/BackButton'
 import s from './retreats.module.css'
-import PageIcon from '@/components/PageIcon'
-import Img from '@/components/Img'
+import PageHero from '@/components/unified/PageHero'
 
 export async function generateMetadata(): Promise<Metadata> {
   const [settings, pageImages, locale] = await Promise.all([getSiteSettings(), getPageImages(), currentLocale()])
@@ -35,18 +33,14 @@ export default async function RetreatsPage() {
     <main className="inner-page">
       <SiteNav solid />
 
-      <section className="page-hero">
-        <div className="page-hero-text reveal is-in">
-          <BackButton />
-          <p className="eyebrow">{texts.retreatsEyebrow}</p>
-<PageIcon name="obelisk" />
-          <h1 className="page-title">{texts.retreatsPageTitle}</h1>
-          <p className="page-lead">{texts.retreatsLead}</p>
-        </div>
-        <div className="page-hero-image reveal is-in">
-          <Img priority src={pageImages.retreatsHero} alt={t.heroAlt} />
-        </div>
-      </section>
+      <PageHero
+        icon="obelisk"
+        eyebrow={texts.retreatsEyebrow}
+        title={texts.retreatsPageTitle}
+        lead={texts.retreatsLead}
+        image={pageImages.retreatsHero}
+        imageAlt={t.heroAlt}
+      />
 
       <section className={s.listSection}>
         <div className="section-heading">
