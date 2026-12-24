@@ -9,15 +9,11 @@
 }
 .action { margin-top: 26px; }
 
-/* Picture-sized frame for the emblem or a logo */
+/* Picture-sized frame for a partner's logo */
 .frame {
   display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4/3; padding: 32px;
   border-radius: 14px; border: 1px solid var(--border); background: #FCFAF5;
 }
-.frame img { max-width: 72%; max-height: 72%; width: auto; height: auto; object-fit: contain; }
-.heroFrame { box-shadow: 0 24px 60px rgba(46,24,64,.1); }
-.heroFrame img { height: 72%; }
-
 /* Everything under the header, on the same edges as the header */
 .section { max-width: 1400px; margin: 0 auto; padding: 24px 8vw 88px; overflow-x: clip; }
 .after { display: flex; justify-content: center; margin-top: 56px; }
@@ -59,7 +55,7 @@
   .hero .title { font-size: clamp(38px, 11vw, 60px); }
   .sub { font-size: 20px; margin-top: 12px; }
   .action { margin-top: 20px; }
-  .frame { aspect-ratio: 16/10; padding: 20px; }
+  .frame { aspect-ratio: 16/10; }
   .section { padding: 16px 6vw 56px; }
   .after { margin-top: 40px; }
   .rows { gap: 48px; }

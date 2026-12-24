@@ -11,7 +11,6 @@ import Img from '@/components/Img'
 import { fitUrl } from '@/sanity/lib/image'
 import PageHero from '@/components/unified/PageHero'
 import MediaRows from '@/components/unified/MediaRows'
-import IconFrame from '@/components/unified/IconFrame'
 import s from '@/components/unified/layout.module.css'
 import styles from '@/components/Collaborations.module.css'
 
@@ -35,7 +34,13 @@ export default async function CollaborationsPage() {
     <main className="inner-page">
       <SiteNav solid />
 
-      <PageHero icon="knot" iconFrame eyebrow={texts.collaborationsEyebrow} title={texts.collaborationsTitle} lead={texts.collaborationsLead} />
+      <PageHero
+        icon="knot"
+        eyebrow={texts.collaborationsEyebrow}
+        title={texts.collaborationsTitle}
+        lead={texts.collaborationsLead}
+        image="/brand/cta-pyramid.webp"
+      />
 
       <section className={s.section}>
         {items.length > 0 ? (
@@ -49,9 +54,7 @@ export default async function CollaborationsPage() {
                   <Link href={href} className={`${s.frame} ${s.logo}`}>
                     <Img src={logo} alt={collab.logo(c.name)} sizes="(max-width: 860px) 60vw, 340px" />
                   </Link>
-                ) : (
-                  <IconFrame icon="knot" />
-                ),
+                ) : undefined,
                 body: (
                   <>
                     <h2 className={s.heading}><Link href={href}>{c.name}</Link></h2>

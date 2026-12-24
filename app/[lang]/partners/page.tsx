@@ -10,7 +10,6 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import PageHero from '@/components/unified/PageHero'
 import MediaRows from '@/components/unified/MediaRows'
-import IconFrame from '@/components/unified/IconFrame'
 import s from '@/components/unified/layout.module.css'
 import Img from '@/components/Img'
 
@@ -34,7 +33,7 @@ export default async function PartnersPage() {
     <main className="inner-page">
       <SiteNav solid />
 
-      <PageHero icon="falcon" iconFrame eyebrow={texts.partnersEyebrow} title={texts.partnersTitle} />
+      <PageHero icon="falcon" eyebrow={texts.partnersEyebrow} title={texts.partnersTitle} image="/og-image.jpg" />
 
       <section className={s.section}>
         <MediaRows
@@ -48,9 +47,7 @@ export default async function PartnersPage() {
                 <Link href={href} className={s.natural}>
                   <Img src={image} alt={p.name} sizes="(max-width: 860px) 90vw, 420px" />
                 </Link>
-              ) : (
-                <IconFrame icon="falcon" />
-              ),
+              ) : undefined,
               body: (
                 <>
                   <h2 className={s.heading}><Link href={href}>{p.name}</Link></h2>

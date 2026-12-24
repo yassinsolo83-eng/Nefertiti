@@ -31,7 +31,6 @@ export default async function DestinationsPage() {
 
       <PageHero
         icon="felucca"
-        iconFrame
         eyebrow={texts.destPageEyebrow}
         title={texts.destPageTitle}
         lead={texts.destPageSub}
