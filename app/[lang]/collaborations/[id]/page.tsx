@@ -57,7 +57,7 @@ export default async function CollaborationDetailPage({ params }: Params) {
           </div>
 
           <div className={s.detailText}>
-            {item.country && <p className={`eyebrow ${s.detailCountry}`}>{item.country}</p>}
+            {item.country && <p className={`eyebrow ${s.detailCountry}`}>◆ {item.country}</p>}
             <h1 className={`page-title ${s.detailName}`}>{item.name}</h1>
             {item.description && <p className={s.detailBody}>{item.description}</p>}
             <div className={s.detailActions}>

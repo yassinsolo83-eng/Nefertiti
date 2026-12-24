@@ -41,7 +41,7 @@ export default function PartnerDetailPage({ partner }: Props) {
       <section className="page-hero page-hero-split">
         <div className="page-hero-text reveal is-in">
           <BackButton />
-          <p className="eyebrow">{partner.category}</p>
+          <p className="eyebrow">◆ {partner.category}</p>
           <h1 className="page-title">{partner.name}</h1>
           <p className="page-lead">{partner.tagline}</p>
           <div className={s.partnerMeta}>

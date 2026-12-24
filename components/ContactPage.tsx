@@ -100,7 +100,7 @@ export default function ContactPage({ faqs, whatsappLink, socialLinks, appointme
       <section className="page-hero">
         <div className="page-hero-text reveal is-in">
           <BackButton />
-          <p className="eyebrow">{t.eyebrow}</p>
+          <p className="eyebrow">◆ {t.eyebrow.replace(/^◆\s*/, '')}</p>
 <div className="ornament page-icon" data-motif="sun" aria-hidden="true"><Motif name="sun" /></div>
           <h1 className="page-title">{t.title}</h1>
           <p className="page-lead">

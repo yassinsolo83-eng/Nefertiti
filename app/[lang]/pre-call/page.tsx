@@ -33,7 +33,7 @@ export default async function PreCallPage() {
       <section className={s.layout}>
         <aside className={s.intro}>
           <BackButton />
-          <p className="eyebrow">{form.eyebrow}</p>
+          <p className="eyebrow">◆ {form.eyebrow.replace(/^◆\s*/, '')}</p>
           <h1 className={`page-title ${s.title}`}>{form.title}</h1>
           {form.intro.split(/\n{2,}/).map((p, i) => (
             <p key={i} className={s.introText}>{p}</p>

@@ -24,7 +24,7 @@ export default function PageHero({ icon, emblem, className = '', title, eyebrow,
     <section className={`page-hero ${s.hero}${image ? '' : ' page-hero-single'} ${className}`}>
       <div className="page-hero-text">
         <BackButton />
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        {eyebrow && <p className="eyebrow">◆ {eyebrow.replace(/^◆\s*/, '')}</p>}
         {emblem}
         {icon && <PageIcon name={icon} />}
         <h1 className="page-title">{title.split('\n').join(' ')}</h1>

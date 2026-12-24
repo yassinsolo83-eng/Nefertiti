@@ -219,7 +219,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.7; }
   .intro { position: static; max-width: 680px; }
 }
 @media (max-width: 600px) {
-  .layout { padding: 120px 16px 80px; }
+  .layout { padding: 120px 6vw 80px; }
   .card { padding: 28px 20px 30px; }
   .stepLabel { display: none; }
   .stepCurrent .stepLabel { display: inline; }
