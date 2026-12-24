@@ -112,7 +112,13 @@ body[data-kh-veil="off"] .site-nav.nav-video:not(.is-scrolled)::before { opacity
 .brand-logo { display: inline-flex; align-items: center; gap: 8px; height: 100%; }
 .brand-logo-mark {
   display: block; flex: none; height: 100%; aspect-ratio: 2271 / 669; background: currentColor;
-  -webkit-mask: url(/brand/logo-bold.svg) center / 100% 100% no-repeat; mask: url(/brand/logo-bold.svg) center / 100% 100% no-repeat;
+  -webkit-mask: url(/brand/logo-bold-plum.svg) center / 100% 100% no-repeat; mask: url(/brand/logo-bold-plum.svg) center / 100% 100% no-repeat;
+}
+/* Light logo on dark backgrounds (hero video, footer): its own artwork, so the face stays light */
+.nav-clear.tone-light:not(.nav-glass) .nav-brand .brand-logo-mark,
+.nav-clear.on-footer .nav-brand .brand-logo-mark,
+.brand-logo-footer .brand-logo-mark {
+  -webkit-mask-image: url(/brand/logo-bold.svg); mask-image: url(/brand/logo-bold.svg);
 }
 .brand-logo-footer { height: 78px; margin-bottom: 18px; color: var(--gold); }
 
