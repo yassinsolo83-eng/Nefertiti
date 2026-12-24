@@ -392,8 +392,8 @@ h3 { font-size: 26px; line-height: 1.15; font-weight: 500; }
 .ornament { display: flex; align-items: center; gap: 16px; color: var(--gold-deep); margin: 16px 0 24px; }
 .ornament-center { justify-content: center; }
 /* Page emblems: one box for all, so wide and tall ones sit alike */
-.page-icon img { width: 128px; height: 104px; object-fit: contain; }
-@media (max-width: 600px) { .page-icon img { width: 112px; height: 92px; } }
+.page-icon img { width: auto; height: 108px; max-width: 160px; object-fit: contain; }
+@media (max-width: 600px) { .page-icon img { height: 100px; max-width: 150px; } }
 .ornament::before, .ornament::after { content: ''; height: 1px; width: 56px; background: currentColor; opacity: .5; }
 
 
