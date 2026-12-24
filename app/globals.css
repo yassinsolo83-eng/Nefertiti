@@ -613,6 +613,9 @@ footer { position: relative; padding: 130px 8vw 24px; background: var(--primary)
 .kh-track { height: 220vh; position: relative; background: #F5E6C8; } /* purple, so a mobile address-bar resize never flashes the cream page colour */
 .kh-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #F5E6C8; }
 .kh-stage .hero { position: absolute; inset: 0; min-height: 100%; }
+/* Keep the hero text on screen: the stage is 100vh, but the phone address bar and the retreat bar cover part of it */
+.kh-stage .hero-content { margin-bottom: calc(100vh - 100svh); }
+body:has(.retreat-bar) .kh-stage .hero-content { margin-bottom: calc(100vh - 100svh + var(--retreat-bar-h)); }
 
 .kh-frost {
   position: absolute; inset: 0; z-index: 13; pointer-events: none;

@@ -50,9 +50,9 @@
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* ── "From Airport to Airport" line under the hero heading ── */
+/* ── "From Airport to Airport" line under the hero button ── */
 .route {
-  display: flex; align-items: center; gap: 14px; margin: -4px 0 0;
+  display: flex; align-items: center; gap: 14px; margin: 22px 0 0;
   color: var(--gold, #F1D288); font-family: 'Montserrat', sans-serif; font-weight: 600;
   font-size: clamp(14px, 1.05vw, 16px); letter-spacing: .32em; text-transform: uppercase;
   text-shadow: 0 2px 14px rgba(0,0,0,.45);
@@ -62,7 +62,7 @@
 
 /* ── Light glass "Create your retreat" button ── */
 .cta {
-  display: inline-flex; align-items: center; margin-top: 22px; padding: 14px 30px; border-radius: 999px;
+  display: inline-flex; align-items: center; padding: 14px 30px; border-radius: 999px;
   font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .22em;
   text-transform: uppercase; text-decoration: none; color: #fff;
   background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.55);

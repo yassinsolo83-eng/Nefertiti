@@ -121,8 +121,8 @@ export default function HomePage({ featuredDestinations, moreDestinations, partn
             <div className="hero-shade" />
             <div className={`hero-content ${introDone ? 'kh-text-in' : 'kh-text-out'}`}>
               <h1 className={ex.sr}>{t.hero}</h1>
-              <p className={ex.route}><Plane size={15} strokeWidth={1.6} aria-hidden="true" /> {h.airport}</p>
               <Link className={ex.cta} href="/pre-call">{t.explore}</Link>
+              <p className={ex.route}><Plane size={15} strokeWidth={1.6} aria-hidden="true" /> {h.airport}</p>
             </div>
             <VisitorCounter visible={introDone} />
           </section>
