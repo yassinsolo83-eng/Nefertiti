@@ -32,6 +32,8 @@ export function useKeyhole({ setIntroDone, setScrolled }: Setters) {
     const scrollProgress = () => {
       const track = document.getElementById('kh-track')
       if (!track) return null
+      // intro already seen this visit: the hero is simply open
+      if (document.documentElement.dataset.intro === 'seen') return 1
       const rect = track.getBoundingClientRect()
       const stage = track.querySelector('.kh-stage') as HTMLElement | null
       const range = track.offsetHeight - (stage ? stage.offsetHeight : window.innerHeight)

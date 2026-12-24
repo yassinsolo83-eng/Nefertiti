@@ -14,6 +14,7 @@ import { getUi } from '@/lib/ui'
 import CookieNotice from '@/components/CookieNotice'
 import ComfortPanel from '@/components/ComfortPanel'
 import ScrollMemory from '@/components/ScrollMemory'
+import IntroOnce from '@/components/IntroOnce'
 import SeasonSleigh from '@/components/SeasonSleigh'
 import { SiteSettingsProvider } from '@/components/SiteSettingsProvider'
 import '../globals.css'
@@ -142,8 +143,15 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             __html: `try{var p=JSON.parse(localStorage.getItem('nef-comfort')||'{}'),d=document.documentElement;['text','contrast','motion','links','tone'].forEach(function(k){if(p[k])d.dataset['c'+k.charAt(0).toUpperCase()+k.slice(1)]=p[k]})}catch(e){}`,
           }}
         />
+        {/* Intro once per visit: set before the first paint so it never flashes on a reload */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('nef-intro'))document.documentElement.dataset.intro='seen';else sessionStorage.setItem('nef-intro','1')}catch(e){}`,
+          }}
+        />
       </head>
       <body className="antialiased">
+        <IntroOnce />
         <LocaleProvider locale={locale}>
         <RetreatBar retreat={barRetreat} />
         <script

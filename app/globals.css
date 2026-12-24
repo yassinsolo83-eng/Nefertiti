@@ -633,6 +633,13 @@ footer { position: relative; padding: 130px 8vw 24px; background: var(--primary)
   50% { transform: translateX(-50%) translateY(6px); }
 }
 
+/* Intro already seen this visit: the home page starts on the open hero */
+html[data-intro="seen"] .kh-track { height: 100vh; }
+html[data-intro="seen"] .kh-stage { position: relative; }
+html[data-intro="seen"] .kh-overlay,
+html[data-intro="seen"] .kh-frost { display: none; }
+html[data-intro="seen"] .hero-content { opacity: 1; transform: none; pointer-events: auto; }
+
 
 /* ══════════════════════════════════
    REVEAL ANIMATIONS

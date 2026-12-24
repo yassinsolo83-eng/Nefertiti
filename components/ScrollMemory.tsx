@@ -19,7 +19,11 @@ export default function ScrollMemory() {
     let timer = 0
     const onScroll = () => {
       const path = window.location.pathname
-      const y = Math.round(window.scrollY)
+      // on the home page, positions are counted from the end of the intro, which is skipped on return
+      const track = document.getElementById('kh-track')
+      const stage = track?.querySelector<HTMLElement>('.kh-stage')
+      const intro = track && stage ? track.offsetHeight - stage.offsetHeight : 0
+      const y = Math.max(0, Math.round(window.scrollY - intro))
       window.clearTimeout(timer)
       timer = window.setTimeout(() => {
         try { sessionStorage.setItem(KEY + path, String(y)) } catch {}
@@ -39,9 +43,10 @@ export default function ScrollMemory() {
   useEffect(() => {
     if (!popped.current) return
     popped.current = false
-    let y = 0
-    try { y = Number(sessionStorage.getItem(KEY + pathname)) || 0 } catch {}
-    if (y <= 0) return
+    let saved: string | null = null
+    try { saved = sessionStorage.getItem(KEY + pathname) } catch {}
+    if (saved === null) return
+    const y = Number(saved) || 0
     let raf = 0
     let stopped = false
     const started = performance.now()
