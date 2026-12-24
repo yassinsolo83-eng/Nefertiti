@@ -19,9 +19,10 @@
 
 /* The whole photo is always visible; a soft copy of it fills what is left of the frame */
 .photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: var(--muted); }
-.fill, .shot { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.fill { object-fit: cover; opacity: .55; }
-.shot { object-fit: contain; }
+.fill, .shot { position: absolute; pointer-events: none; }
+/* Blurred while tiny, then scaled up: a soft backdrop that stays cheap to draw */
+.fill { left: 45%; top: 45%; width: 10%; height: 10%; object-fit: cover; filter: blur(2px); transform: scale(12); opacity: .65; }
+.shot { inset: 0; width: 100%; height: 100%; object-fit: contain; }
 
 .title {
   font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; line-height: 1.2;
