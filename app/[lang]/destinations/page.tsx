@@ -7,8 +7,7 @@ import { currentLocale, getFeaturedDestinations, getMoreDestinations, getPageTex
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import DestinationsOverview from '@/components/DestinationsOverview'
-import PageIcon from '@/components/PageIcon'
-import BackButton from '@/components/BackButton'
+import PageHero from '@/components/unified/PageHero'
 import Link from '@/components/LocLink'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,13 +29,15 @@ export default async function DestinationsPage() {
     <main className="inner-page">
       <SiteNav solid />
 
-      <section className="dest-index-hero">
-        <div className="dest-index-back"><BackButton /></div>
-        <p className="eyebrow">{texts.destPageEyebrow}</p>
-        <PageIcon name="felucca" center />
-        <h1 className="dest-index-title">{texts.destPageTitle}</h1>
-        <p className="dest-index-sub">{texts.destPageSub}</p>
-      </section>
+      <PageHero
+        icon="felucca"
+        iconFrame
+        eyebrow={texts.destPageEyebrow}
+        title={texts.destPageTitle}
+        lead={texts.destPageSub}
+        image={featured[0]?.image}
+        imageAlt={featured[0]?.title}
+      />
 
       <section className="section inner-section">
         <DestinationsOverview featured={featured} more={more} moreLabel={t.destMoreLabel} />
