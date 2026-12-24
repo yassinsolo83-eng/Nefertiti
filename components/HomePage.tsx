@@ -12,7 +12,6 @@ import {
 import type { Collaboration, Destination, HomeStat, Partner, Retreat, Testimonial } from '@/lib/data'
 import { fitUrl } from '@/sanity/lib/image'
 import RetreatCard from '@/components/RetreatCard'
-import VisitorCounter from '@/components/VisitorCounter'
 import ex from '@/components/HeroExtras.module.css'
 import rs from '@/app/[lang]/retreats/retreats.module.css'
 import EgyptMap from '@/components/EgyptMap'
@@ -119,12 +118,11 @@ export default function HomePage({ featuredDestinations, moreDestinations, partn
           <section id="top" className="hero">
             <HeroVideo label={h.heroLabel} />
             <div className="hero-shade" />
-            <div className={`hero-content ${introDone ? 'kh-text-in' : 'kh-text-out'}`}>
+            <div className={`hero-content ${ex.dock} ${introDone ? 'kh-text-in' : 'kh-text-out'}`}>
               <h1 className={ex.sr}>{t.hero}</h1>
               <Link className={ex.cta} href="/pre-call">{t.explore}</Link>
               <p className={ex.route}><Plane size={15} strokeWidth={1.6} aria-hidden="true" /> {h.airport}</p>
             </div>
-            <VisitorCounter visible={introDone} />
           </section>
 
           {/* Frosted-glass layer — blurs the whole hero video */}
@@ -433,7 +431,7 @@ export default function HomePage({ featuredDestinations, moreDestinations, partn
       </section>
 
       {/* FOOTER */}
-      <SiteFooter />
+      <SiteFooter visitors />
 
       {/* Back to top — lotus-inspired */}
       <button

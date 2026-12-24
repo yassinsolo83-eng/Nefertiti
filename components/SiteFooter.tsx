@@ -1,6 +1,7 @@
 'use client'
 
 import BrandLogo from '@/components/BrandLogo'
+import VisitorCounter from '@/components/VisitorCounter'
 import { IdCard, Mail, MapPin } from 'lucide-react'
 import SocialIcons from '@/components/SocialIcons'
 import { useSiteSettings } from '@/components/SiteSettingsProvider'
@@ -19,7 +20,7 @@ const NAV_DEFAULT = [
   ['Contact', '/contact'],
 ]
 
-export default function SiteFooter() {
+export default function SiteFooter({ visitors = false }: { visitors?: boolean }) {
   const t = useUi().footer
   const { contactEmail, socialLinks, whatsappLink, texts, menuItems } = useSiteSettings()
   const NAV = menuItems && menuItems.length ? menuItems : NAV_DEFAULT
@@ -33,6 +34,7 @@ export default function SiteFooter() {
         <p className="footer-tagline">{texts?.footerTagline}</p>
         <p>{texts?.footerLine1}</p>
         <p>{texts?.footerLine2}</p>
+        {visitors && <VisitorCounter />}
       </div>
       <div className="footer-links">
         <div>

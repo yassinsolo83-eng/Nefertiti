@@ -1,19 +1,10 @@
-/* ── Visitor counter (glass pill, bottom-right of the hero) ── */
+/* ── Visitor counter (pill in the home page footer) ── */
 .counter {
-  position: absolute; right: 8vw; bottom: 12vh; z-index: 2;
-  display: inline-flex; align-items: center; gap: 16px;
+  display: inline-flex; align-items: center; gap: 16px; margin-top: 22px;
   padding: 14px 30px 14px 22px; border-radius: 999px; color: #fff;
-  /* brand plum tint: stays readable on both the bright beach clip and the darker pool clip */
   background: linear-gradient(135deg, rgba(107,58,78,.88), rgba(107,58,78,.76));
   border: 1px solid rgba(241,210,136,.6);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
   box-shadow: 0 14px 44px rgba(10,4,4,.35), inset 0 1px 0 rgba(255,255,255,.28);
-  opacity: 0; transform: translateY(16px); pointer-events: none;
-}
-.in {
-  opacity: 1; transform: translateY(0); pointer-events: auto;
-  transition: opacity .9s ease .35s, transform .9s ease .35s;
 }
 
 /* Pulsing gold "live" dot */
@@ -50,14 +41,15 @@
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* ── "From Airport to Airport" line under the hero button ── */
+/* ── Hero dock: button above the airport line, beside the round settings button ──
+   The line is as tall as that button (52px) and sits at the same height (see .cf-dock). */
+:global(.hero-content).dock { width: max-content; max-width: calc(100% - 112px); margin-left: 104px; padding: 0 0 29px; display: flex; flex-direction: column; align-items: center; }
 .route {
-  display: flex; align-items: center; gap: 14px; margin: 22px 0 0;
+  display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; margin: 4px 0 0; white-space: nowrap;
   color: var(--gold, #F1D288); font-family: 'Montserrat', sans-serif; font-weight: 600;
   font-size: clamp(14px, 1.05vw, 16px); letter-spacing: .32em; text-transform: uppercase;
   text-shadow: 0 2px 14px rgba(0,0,0,.45);
 }
-.route::before { content: ''; flex: none; width: 44px; height: 1px; background: currentColor; opacity: .85; }
 .route svg { flex: none; }
 
 /* ── Light glass "Create your retreat" button ── */
@@ -73,15 +65,14 @@
 .cta:hover { background: rgba(255,255,255,.2); border-color: #fff; }
 
 @media (max-width: 860px) {
-  .cta { margin-left: 64px; padding: 13px 22px; letter-spacing: .18em; }
-  .counter { right: auto; left: 8vw; bottom: auto; top: 112px; gap: 9px; padding: 7px 16px 7px 12px; }
+  :global(.hero-content).dock { margin-left: 96px; max-width: calc(100% - 100px); padding-bottom: 18px; }
+  .cta { padding: 13px 22px; letter-spacing: .18em; }
+  .counter { gap: 9px; padding: 7px 16px 7px 12px; }
   .num { font-size: 20px; }
   .label { margin-top: 5px; font-size: 11px; letter-spacing: .2em; }
   .dot { width: 7px; height: 7px; }
-  .route { letter-spacing: .22em; gap: 10px; }
-  .route::before { width: 28px; }
+  .route { font-size: clamp(9.5px, 3vw, 12px); letter-spacing: .12em; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dot::after { animation: none; }
-  .in { transition: none; }
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import s from './HeroExtras.module.css'
 import { useUi } from '@/components/LocaleProvider'
 
@@ -20,8 +20,10 @@ function registerVisit() {
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 
-export default function VisitorCounter({ visible }: { visible: boolean }) {
+export default function VisitorCounter() {
   const ui = useUi()
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
   const [total, setTotal] = useState<number | null>(null)
   const [shown, setShown] = useState(0)
 
@@ -35,7 +37,21 @@ export default function VisitorCounter({ visible }: { visible: boolean }) {
     }
   }, [])
 
-  // Count up once the hero is revealed
+  // Start the count when the counter scrolls into view
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true)
+        io.disconnect()
+      }
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [total])
+
+  // Count up once it is visible
   useEffect(() => {
     if (total === null || !visible) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -59,7 +75,7 @@ export default function VisitorCounter({ visible }: { visible: boolean }) {
   if (total === null) return null
 
   return (
-    <div className={`${s.counter} ${visible ? s.in : ''}`}>
+    <div ref={ref} className={s.counter}>
       <span className={s.dot} aria-hidden="true" />
       <span className={s.body}>
         <span className={s.num} aria-hidden="true">
