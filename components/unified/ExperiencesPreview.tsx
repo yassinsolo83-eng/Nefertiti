@@ -2,16 +2,14 @@ import { ArrowUpRight } from 'lucide-react'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import Link from '@/components/LocLink'
-import Img from '@/components/Img'
 import RelatedGuides from '@/components/RelatedGuides'
+import CardDeck from '@/components/unified/CardDeck'
 import PageHeader from '@/components/unified/PageHeader'
 import s from '@/components/unified/unified.module.css'
 import type { Guide } from '@/app/[lang]/journal/related'
 import type { PageTexts } from '@/lib/data'
 
 type Props = { experiences: { title: string; text: string; image: string }[]; label: string; texts: PageTexts; guides?: Guide[] }
-
-const two = (n: number) => String(n).padStart(2, '0')
 
 export default function ExperiencesPreview({ experiences, label, texts, guides }: Props) {
   return (
@@ -31,23 +29,7 @@ export default function ExperiencesPreview({ experiences, label, texts, guides }
             </div>
           </div>
 
-          <ul className={s.cards} tabIndex={0} aria-label={texts.experiencesTitle}>
-            {experiences.map((item, i) => (
-              <li key={item.title} className={s.card}>
-                <div className={s.frame}>
-                  <Img
-                    src={item.image}
-                    alt={item.title}
-                    sizes="(max-width: 600px) 82vw, (max-width: 900px) 45vw, 360px"
-                    priority={i === 0}
-                  />
-                </div>
-                <span className={s.count}>{two(i + 1)} / {two(experiences.length)}</span>
-                <h2 className={s.title}>{item.title}</h2>
-                <p className={s.text}>{item.text}</p>
-              </li>
-            ))}
-          </ul>
+          <CardDeck cards={experiences} label={texts.experiencesTitle} />
         </div>
       </section>
 
