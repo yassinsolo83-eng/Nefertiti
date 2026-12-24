@@ -237,6 +237,7 @@ export default async function PrivacyPage() {
 
   return (
     <LegalPage
+      icon="scales"
       locale={locale}
       eyebrow={ui.legal.eyebrow}
       title={ui.meta.privacy.title}

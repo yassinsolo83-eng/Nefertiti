@@ -3,6 +3,7 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import BackButton from '@/components/BackButton'
 import styles from './LegalPage.module.css'
+import PageIcon, { type PageIconName } from '@/components/PageIcon'
 import { getUi } from '@/lib/ui'
 import type { Locale } from '@/lib/i18n'
 
@@ -20,13 +21,14 @@ type Props = {
   sections: LegalSection[]
   locale: Locale
   after?: ReactNode
+  icon?: PageIconName
 }
 
 /**
  * Shared layout for the Terms & Conditions and Privacy Policy pages:
  * title, last-updated date, a sticky table of contents and numbered sections.
  */
-export default function LegalPage({ eyebrow, title, updated, intro, sections, locale, after }: Props) {
+export default function LegalPage({ eyebrow, title, updated, intro, sections, locale, after, icon }: Props) {
   const t = getUi(locale).legal
   return (
     <main className="inner-page">
@@ -35,6 +37,7 @@ export default function LegalPage({ eyebrow, title, updated, intro, sections, lo
       <section className={styles.header}>
         <BackButton />
         <p className="eyebrow">◆ {eyebrow}</p>
+        {icon && <PageIcon name={icon} />}
         <h1 className={styles.title}>{title}</h1>
         <p className={styles.updated}>{t.updatedLabel} {updated}</p>
         <div className={styles.intro}>{intro}</div>

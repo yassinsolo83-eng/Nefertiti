@@ -7,7 +7,7 @@ import { currentLocale, getFeaturedDestinations, getMoreDestinations, getPageTex
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import DestinationsOverview from '@/components/DestinationsOverview'
-import { Ornament } from '@/components/Motif'
+import PageIcon from '@/components/PageIcon'
 import BackButton from '@/components/BackButton'
 import Link from '@/components/LocLink'
 
@@ -33,7 +33,7 @@ export default async function DestinationsPage() {
       <section className="dest-index-hero">
         <div className="dest-index-back"><BackButton /></div>
         <p className="eyebrow">{texts.destPageEyebrow}</p>
-        <Ornament name="sun" center />
+        <PageIcon name="felucca" center />
         <h1 className="dest-index-title">{texts.destPageTitle}</h1>
         <p className="dest-index-sub">{texts.destPageSub}</p>
       </section>

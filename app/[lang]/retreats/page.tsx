@@ -10,7 +10,7 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import BackButton from '@/components/BackButton'
 import s from './retreats.module.css'
-import { Ornament } from '@/components/Motif'
+import PageIcon from '@/components/PageIcon'
 import Img from '@/components/Img'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,7 +39,7 @@ export default async function RetreatsPage() {
         <div className="page-hero-text reveal is-in">
           <BackButton />
           <p className="eyebrow">{texts.retreatsEyebrow}</p>
-<Ornament name="cartouche-ankh" />
+<PageIcon name="obelisk" />
           <h1 className="page-title">{texts.retreatsPageTitle}</h1>
           <p className="page-lead">{texts.retreatsLead}</p>
         </div>

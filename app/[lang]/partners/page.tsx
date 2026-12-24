@@ -10,7 +10,7 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import BackButton from '@/components/BackButton'
 import s from './partners.module.css'
-import { Ornament } from '@/components/Motif'
+import PageIcon from '@/components/PageIcon'
 import Img from '@/components/Img'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,7 +36,7 @@ export default async function PartnersPage() {
       <section className={s.partnersHero}>
         <div className="dest-index-back"><BackButton /></div>
         <p className="eyebrow">{texts.partnersEyebrow}</p>
-<Ornament name="ankh" center />
+<PageIcon name="falcon" center />
         <h1 className={s.partnersHeroTitle}>
           {texts.partnersTitle.split('\n').map((line, i, a) => (
             <span key={i}>{line}{i < a.length - 1 && <br />}</span>

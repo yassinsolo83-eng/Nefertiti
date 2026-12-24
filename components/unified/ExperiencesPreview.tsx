@@ -16,7 +16,7 @@ export default function ExperiencesPreview({ experiences, label, texts, guides }
     <main className="inner-page">
       <SiteNav solid />
 
-      <PageHeader label={label} title={texts.experiencesTitle} subtitle={texts.experiencesSubtitle} />
+      <PageHeader icon="sistrum" label={label} title={texts.experiencesTitle} subtitle={texts.experiencesSubtitle} />
 
       <section className={s.body}>
         <div className={s.wrap}>

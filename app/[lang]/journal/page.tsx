@@ -65,6 +65,7 @@ export default async function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(blog)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(crumbs)} />
       <LegalPage
+        icon="eye-of-horus"
         locale={locale}
         eyebrow={c.eyebrow}
         title={c.title}

@@ -22,10 +22,6 @@
 }
 @media (max-width: 768px) {
   .bannerImage { margin-top: 12px; }
-  /* the sun stays beside the title, the pair centred */
-  .banner.banner .bannerContent.bannerContent { grid-template-columns: 1fr auto auto 1fr; }
-  .banner.banner .bannerContent.bannerContent > h1 { grid-column: 2; }
-  .banner.banner .bannerContent.bannerContent > :global(.ornament) { grid-column: 3; }
 }
 
 /* Main section */

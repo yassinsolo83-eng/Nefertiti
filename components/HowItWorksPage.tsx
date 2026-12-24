@@ -7,7 +7,7 @@ import SiteFooter from '@/components/SiteFooter'
 import BackButton from '@/components/BackButton'
 import styles from '@/app/[lang]/how-it-works/how-it-works.module.css'
 import type { Step } from '@/sanity/lib/queries'
-import { Ornament } from '@/components/Motif'
+import PageIcon from '@/components/PageIcon'
 import Link from '@/components/LocLink'
 import Img from '@/components/Img'
 import type { PageTexts } from '@/lib/data'
@@ -41,7 +41,7 @@ export default function HowItWorksPage({ steps, heroImage, texts }: Props) {
           <BackButton />
         </div>
         <div className="phero-content">
-          <Ornament name="cartouche" />
+          <PageIcon name="anubis" />
           <h1>{texts.howItWorksPageTitle}</h1>
           <p className="phero-sub">{texts.howItWorksPageSubtitle}</p>
           <p className="phero-lead">{texts.howItWorksPageLead}</p>

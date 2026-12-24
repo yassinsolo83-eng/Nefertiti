@@ -7,7 +7,7 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import BackButton from '@/components/BackButton'
 import CollaborationCard from '@/components/CollaborationCard'
-import { Ornament } from '@/components/Motif'
+import PageIcon from '@/components/PageIcon'
 import s from '@/components/Collaborations.module.css'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +33,7 @@ export default async function CollaborationsPage() {
       <section className={s.hero}>
         <div className="dest-index-back"><BackButton /></div>
         <p className="eyebrow">{texts.collaborationsEyebrow}</p>
-        <Ornament name="ankh" center />
+        <PageIcon name="knot" center />
         <h1 className={s.heroTitle}>
           {texts.collaborationsTitle.split('\n').map((line, i, a) => (
             <span key={i}>{line}{i < a.length - 1 && <br />}</span>

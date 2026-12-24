@@ -6,7 +6,7 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import BackButton from '@/components/BackButton'
 import styles from '@/app/[lang]/experiences/experiences.module.css'
-import { Ornament } from '@/components/Motif'
+import PageIcon from '@/components/PageIcon'
 import Link from '@/components/LocLink'
 import Img from '@/components/Img'
 import RelatedGuides from '@/components/RelatedGuides'
@@ -42,7 +42,7 @@ export default function ExperiencesPage({ experiences, heroImage, texts, guides 
           <BackButton />
         </div>
         <div className="phero-content">
-          <Ornament name="lotus" />
+          <PageIcon name="sistrum" />
           <h1>{texts.experiencesTitle}</h1>
           <p className="phero-sub">{texts.experiencesSubtitle}</p>
           <p className="phero-lead">{texts.experiencesLead}</p>

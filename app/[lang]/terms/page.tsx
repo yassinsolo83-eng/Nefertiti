@@ -253,6 +253,7 @@ export default async function TermsPage() {
 
   return (
     <LegalPage
+      icon="scales"
       locale={locale}
       eyebrow={ui.legal.eyebrow}
       title={ui.meta.terms.title}

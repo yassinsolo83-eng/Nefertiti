@@ -23,6 +23,7 @@ import SiteNav from '@/components/SiteNav'
 import { useSiteSettings } from '@/components/SiteSettingsProvider'
 import SiteFooter from '@/components/SiteFooter'
 import { Ornament, BrandBand } from '@/components/Motif'
+import PageIcon from '@/components/PageIcon'
 import { useKeyhole } from '@/hooks/useKeyhole'
 import { useIntroSnap } from '@/hooks/useIntroSnap'
 import type { PageTexts } from '@/lib/data'
@@ -155,7 +156,7 @@ export default function HomePage({ featuredDestinations, moreDestinations, partn
       {/* VISION / WHY EGYPT */}
       <section id="vision" className={`section ${s.vision}`}>
         <div className="section-label reveal" style={{ marginBottom: 0 }}>01 / {pt.labelWhy}</div>
-        <Ornament name="ankh" />
+        <PageIcon name="ankh-lotus" />
         <h2 className={`${s.visionStatement} reveal`}>
           {h.visionLine1}<br />
           <em>{h.visionLine2}</em>

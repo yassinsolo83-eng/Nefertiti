@@ -7,7 +7,7 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import BackButton from '@/components/BackButton'
 import styles from '@/app/[lang]/services/services.module.css'
-import { Ornament } from '@/components/Motif'
+import PageIcon from '@/components/PageIcon'
 import Link from '@/components/LocLink'
 import Img from '@/components/Img'
 import RelatedGuides from '@/components/RelatedGuides'
@@ -46,7 +46,7 @@ export default function ServicesPage({ serviceTiers, heroImage, texts, guides }:
           <Img src={heroImage} alt="" priority />
         </div>
         <div className={`phero-content ${styles.bannerContent}`}>
-          <Ornament name="sun" />
+          <PageIcon name="scarab" />
           <h1>{texts.servicesTitle}</h1>
           <p className="phero-sub">{texts.servicesSubtitle}</p>
           <p className="phero-lead">{texts.servicesLead}</p>
