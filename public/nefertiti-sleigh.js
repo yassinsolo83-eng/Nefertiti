@@ -138,6 +138,7 @@
     if (!ctx) return;
 
     canvas.setAttribute('aria-hidden', 'true');
+    canvas.setAttribute('data-sleigh-canvas', '');
 
     canvas.style.cssText = `
       position: ${bottom ? 'fixed' : 'absolute'};
