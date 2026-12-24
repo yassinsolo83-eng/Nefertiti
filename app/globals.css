@@ -396,7 +396,7 @@ h3 { font-size: 26px; line-height: 1.15; font-weight: 500; }
 .page-icon img { width: auto; height: var(--icon); max-width: calc(var(--icon) * 2); object-fit: contain; object-position: left center; }
 .page-icon .motif { width: var(--icon) !important; height: var(--icon) !important; }
 /* Emblems inside a page section: one smaller size */
-.section .page-icon { --icon: 40px; }
+.section .page-icon { --icon: 48px; }
 @media (max-width: 600px) { .page-icon { --icon: clamp(48px, 13vw, 60px); } }
 /* On hero photos a soft dark edge keeps the emblem readable */
 .phero-content .page-icon img { filter: drop-shadow(0 0 2px rgba(25,10,6,.85)) drop-shadow(0 0 14px rgba(25,10,6,.75)); }
