@@ -34,7 +34,8 @@
 /* Partner pictures are never cropped */
 .natural { display: block; width: fit-content; max-width: 100%; margin: 0 auto; overflow: hidden; border-radius: 14px; box-shadow: 0 14px 34px rgba(46,24,64,.12); }
 .natural img { display: block; width: auto; height: auto; max-width: 100%; max-height: 420px; }
-.logo { background: #fff; }
+.frame.logo { padding: 20px; background: #fff; }
+.logo img { width: auto; height: 100%; max-width: 100%; max-height: 100%; }
 
 .num { font-size: 13px; letter-spacing: .16em; font-weight: 500; color: var(--gold-deep); }
 .heading {
