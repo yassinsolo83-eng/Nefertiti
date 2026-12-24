@@ -394,6 +394,8 @@ h3 { font-size: 26px; line-height: 1.15; font-weight: 500; }
 /* Page emblems: one box for all, so wide and tall ones sit alike */
 .page-icon img { width: auto; height: 108px; max-width: 160px; object-fit: contain; }
 @media (max-width: 600px) { .page-icon img { height: 100px; max-width: 150px; } }
+/* On hero photos a soft dark edge keeps the emblem readable */
+.phero-content .page-icon img { filter: drop-shadow(0 0 2px rgba(25,10,6,.85)) drop-shadow(0 0 14px rgba(25,10,6,.75)); }
 .ornament::before, .ornament::after { content: ''; height: 1px; width: 56px; background: currentColor; opacity: .5; }
 
 
