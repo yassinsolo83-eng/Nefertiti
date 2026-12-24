@@ -1122,6 +1122,12 @@ html[data-c-motion="still"] *, html[data-c-motion="still"] *::before, html[data-
 .nav-clear.tone-dark .nav-links a { color: var(--plum); }
 .nav-clear.tone-dark .nav-icon { color: var(--foreground); border-color: rgba(141,76,101,.3); }
 .nav-clear.tone-dark .nav-icon:hover { border-color: var(--primary); background: rgba(141,76,101,.06); }
+/* Home with the intro already seen: the video is on screen from the first paint, so the bar
+   starts white instead of flashing plum until the script has read the background */
+html[data-intro="seen"] body:has(#kh-track) .site-nav.tone-dark:not(.nav-glass):not(.on-footer) .nav-brand,
+html[data-intro="seen"] body:has(#kh-track) .site-nav.tone-dark:not(.nav-glass):not(.on-footer) .nav-links a { color: #fff; }
+html[data-intro="seen"] body:has(#kh-track) .site-nav.tone-dark:not(.nav-glass):not(.on-footer) .nav-icon { color: #fff; border-color: rgba(255,255,255,.5); }
+html[data-intro="seen"] body:has(#kh-track) .site-nav.tone-dark:not(.nav-glass):not(.on-footer) .nav-brand .brand-logo-mark { -webkit-mask-image: url(/brand/logo-bold.svg); mask-image: url(/brand/logo-bold.svg); }
 .nav-clear.on-footer .nav-brand,
 .nav-clear.on-footer .nav-links a { color: #f4f0e8; }
 .nav-clear.on-footer .nav-icon { color: #f4f0e8; border-color: rgba(244,240,232,.5); }
