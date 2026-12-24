@@ -4,33 +4,33 @@ import SiteFooter from '@/components/SiteFooter'
 import Link from '@/components/LocLink'
 import RelatedGuides from '@/components/RelatedGuides'
 import CardDeck from '@/components/unified/CardDeck'
-import PageHeader from '@/components/unified/PageHeader'
-import s from '@/components/unified/unified.module.css'
+import PageHero from '@/components/unified/PageHero'
+import s from '@/components/unified/layout.module.css'
 import type { Guide } from '@/app/[lang]/journal/related'
 import type { PageTexts } from '@/lib/data'
 
-type Props = { experiences: { title: string; text: string; image: string }[]; label: string; texts: PageTexts; guides?: Guide[] }
+type Props = { experiences: { title: string; text: string; image: string }[]; label: string; heroImage: string; texts: PageTexts; guides?: Guide[] }
 
-export default function ExperiencesPage({ experiences, label, texts, guides }: Props) {
+export default function ExperiencesPage({ experiences, label, heroImage, texts, guides }: Props) {
   return (
     <main className="inner-page">
       <SiteNav solid />
 
-      <PageHeader icon="sistrum" label={label} title={texts.experiencesTitle} subtitle={texts.experiencesSubtitle} />
+      <PageHero
+        icon="sistrum"
+        eyebrow={label}
+        title={texts.experiencesTitle}
+        sub={texts.experiencesSubtitle}
+        lead={texts.experiencesLead}
+        image={heroImage}
+      >
+        <Link href="/pre-call" className="button button-gold">
+          {texts.experiencesButton} <ArrowUpRight size={14} />
+        </Link>
+      </PageHero>
 
-      <section className={s.body}>
-        <div className={s.wrap}>
-          <div className={s.intro}>
-            <p className={s.lead}>{texts.experiencesLead}</p>
-            <div className={s.action}>
-              <Link href="/pre-call" className="button button-gold">
-                {texts.experiencesButton} <ArrowUpRight size={14} />
-              </Link>
-            </div>
-          </div>
-
-          <CardDeck cards={experiences} label={texts.experiencesTitle} />
-        </div>
+      <section className={s.section}>
+        <CardDeck cards={experiences} label={texts.experiencesTitle} />
       </section>
 
       <RelatedGuides guides={guides} />

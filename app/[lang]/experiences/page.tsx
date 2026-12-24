@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo'
 import { getUi } from '@/lib/ui'
 
-import { currentLocale, getExperiences, getPageTexts, getSiteContent, getSiteSettings } from '@/sanity/lib/queries'
+import { currentLocale, getExperiences, getPageImages, getPageTexts, getSiteContent, getSiteSettings } from '@/sanity/lib/queries'
 import ExperiencesPage from '@/components/ExperiencesPage'
 import { pageGuides } from '../journal/related'
 
@@ -19,6 +19,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [experiences, content, texts, locale] = await Promise.all([getExperiences(), getSiteContent(), getPageTexts(), currentLocale()])
-  return <ExperiencesPage experiences={experiences} label={content.experiences} texts={texts} guides={pageGuides('experiences', locale)} />
+  const [experiences, content, pageImages, texts, locale] = await Promise.all([getExperiences(), getSiteContent(), getPageImages(), getPageTexts(), currentLocale()])
+  return <ExperiencesPage experiences={experiences} label={content.experiences} heroImage={pageImages.experiencesHero} texts={texts} guides={pageGuides('experiences', locale)} />
 }
