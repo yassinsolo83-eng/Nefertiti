@@ -72,15 +72,20 @@ for (let i = 0; i < 36; i++) {
   await pause(15000)
 }
 if (!deployed) throw new Error('Production deployment not confirmed; no URLs submitted')
-const keyResponse = await fetch(keyLocation, { cache: 'no-store' })
-if (!keyResponse.ok || (await keyResponse.text()).trim() !== key) throw new Error('IndexNow public key is not live')
-const siteResponse = await fetch(origin + '/sitemap.xml', { cache: 'no-store' })
-if (!siteResponse.ok) throw new Error('Live sitemap unavailable')
-const sitemap = await siteResponse.text()
-// Added/modified articles must be listed; deleted paths can intentionally be absent.
-for (const path of changes) {
-  if (after.has(path) && !sitemap.includes('<loc>' + origin + path + '</loc>')) throw new Error('Article not present in live sitemap: ' + path)
+// Vercel can report success briefly before the production alias serves the new build.
+let ready = false
+for (let i = 0; i < 12; i++) {
+  try {
+    const keyResponse = await fetch(keyLocation, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+    const matches = keyResponse.ok && (await keyResponse.text()).trim() === key
+    const siteResponse = await fetch(origin + '/sitemap.xml', { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+    const sitemap = siteResponse.ok ? await siteResponse.text() : ''
+    const hasPages = [...changes].every(path => !after.has(path) || sitemap.includes('<loc>' + origin + path + '</loc>'))
+    if (matches && siteResponse.ok && hasPages) { ready = true; break }
+  } catch (error) { console.log('Waiting for production: ' + error.message) }
+  await pause(10000)
 }
+if (!ready) throw new Error('Production key or sitemap not ready; no URLs submitted')
 const response = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json; charset=utf-8' },
