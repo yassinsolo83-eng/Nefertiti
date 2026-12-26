@@ -1,0 +1,36 @@
+name: IndexNow Journal updates
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**/journal/**'
+      - 'scripts/indexnow-journal.mjs'
+      - '.github/workflows/indexnow-journal.yml'
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'Commit before the Journal changes (blank means HEAD~1)'
+        required: false
+permissions:
+  contents: read
+  statuses: read
+concurrency:
+  group: indexnow-journal
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Submit changed Journal URLs when Vercel is ready
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.before || inputs.base || '' }}
+        run: node scripts/indexnow-journal.mjs "${BASE_SHA:-HEAD~1}" "$GITHUB_SHA"

@@ -4,7 +4,7 @@ import type { Article } from './articles'
 export const firstRetreat: Record<Locale, Article> = {
   "en": {
     "metaTitle": "How to Host Your First Retreat Without the Stress | Nefertiti Retreats",
-    "metaDescription": "Planning your first wellness retreat in Egypt? Discover how a local retreat production partner can simplify budgeting, logistics and operations so you can focus on your community.",
+    "metaDescription": "Planning your first wellness retreat in Egypt? Learn how a local production partner handles budgets, logistics and operations so you can focus on your guests.",
     "title": "Your First Retreat Shouldn’t Be Your Biggest Source of Stress",
     "eyebrow": "Journal",
     "updatedLabel": "26 December 2026",
@@ -116,7 +116,7 @@ export const firstRetreat: Record<Locale, Article> = {
   },
   "it": {
     "metaTitle": "Come organizzare il tuo primo ritiro senza stress | Nefertiti Retreats",
-    "metaDescription": "Stai organizzando il tuo primo ritiro di benessere in Egitto? Scopri come un partner locale può aiutarti a gestire budget, logistica e organizzazione.",
+    "metaDescription": "Organizza il tuo primo ritiro in Egitto con un partner locale che ti aiuta a gestire budget, logistica e organizzazione, così puoi dedicarti ai tuoi ospiti.",
     "title": "Il tuo primo ritiro non dovrebbe essere la tua maggiore fonte di stress",
     "eyebrow": "Journal",
     "updatedLabel": "26 dicembre 2026",
