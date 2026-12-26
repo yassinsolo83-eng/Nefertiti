@@ -18,6 +18,7 @@ type Props = {
   title: string
   updated: string
   intro: ReactNode
+  lead?: ReactNode
   sections: LegalSection[]
   locale: Locale
   after?: ReactNode
@@ -30,7 +31,7 @@ type Props = {
  * Shared layout for the Terms & Conditions and Privacy Policy pages:
  * the shared page header, then one text column: table of contents and numbered sections.
  */
-export default function LegalPage({ eyebrow, title, updated, intro, sections, locale, after, icon, image }: Props) {
+export default function LegalPage({ eyebrow, title, updated, intro, lead, sections, locale, after, icon, image }: Props) {
   const t = getUi(locale).legal
   return (
     <main className="inner-page">
@@ -54,6 +55,7 @@ export default function LegalPage({ eyebrow, title, updated, intro, sections, lo
         </nav>
 
         <div className={styles.content}>
+          {lead && <div className={styles.block}>{lead}</div>}
           {sections.map((s, i) => (
             <article key={s.id} id={s.id} className={styles.block}>
               <h2>

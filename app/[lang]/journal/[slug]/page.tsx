@@ -69,6 +69,7 @@ export default async function Page({ params }: Params) {
         title={article.title}
         updated={article.updatedLabel}
         intro={<p>{article.intro}</p>}
+        lead={article.lead?.map((text) => <p key={text}>{text}</p>)}
         sections={article.sections.map((s) => ({
           id: s.id,
           heading: s.heading,
@@ -77,6 +78,8 @@ export default async function Page({ params }: Params) {
               {s.paragraphs.map((text) => (
                 <p key={text}>{text}</p>
               ))}
+              {s.bullets && <ul>{s.bullets.map((text) => <li key={text}>{text}</li>)}</ul>}
+              {s.afterList?.map((text) => <p key={text}>{text}</p>)}
               {s.link && (
                 <p>
                   <Link href={s.link.href}>{s.link.label}</Link>

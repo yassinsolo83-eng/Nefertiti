@@ -1,7 +1,8 @@
 import type { Locale } from '@/lib/i18n'
 import { moreArticles } from './articles-more'
+import { firstRetreat } from './first-retreat'
 
-type Section = { id: string; heading: string; paragraphs: string[]; link?: { href: string; label: string } }
+type Section = { id: string; heading: string; paragraphs: string[]; bullets?: string[]; afterList?: string[]; link?: { href: string; label: string } }
 export type Article = {
   metaTitle: string
   metaDescription: string
@@ -11,6 +12,7 @@ export type Article = {
   published: string
   modified?: string
   intro: string
+  lead?: string[]
   sections: Section[]
 }
 
@@ -174,6 +176,7 @@ const yogaRetreatEgypt: Record<Locale, Article> = {
 const articles: Record<string, Record<Locale, Article>> = {
   'how-to-plan-a-yoga-retreat-in-egypt': yogaRetreatEgypt,
   ...moreArticles,
+  'your-first-retreat-without-stress': firstRetreat,
 }
 
 export const articleSlugs = Object.keys(articles)

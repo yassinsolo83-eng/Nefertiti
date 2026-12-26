@@ -23,6 +23,7 @@ const PAGES = {
 }
 
 const ARTICLES: Record<string, string[]> = {
+  'your-first-retreat-without-stress': [PLAN, WHY_EGYPT, BEST_TIME],
   [PLAN]: [MEDITATION, BEST_TIME, RED_SEA],
   [CORPORATE]: [WHY_EGYPT, RED_SEA, BEST_TIME],
   [RED_SEA]: [MEDITATION, CORPORATE, BEST_TIME],
