@@ -16,7 +16,7 @@ export async function GET() {
     ...(settings.whatsappNumber ? [`TEL;TYPE=CELL,VOICE:+${settings.whatsappNumber}`] : []),
     `EMAIL;TYPE=INTERNET:${settings.contactEmail}`,
     `URL:${SITE_URL}`,
-    'ADR;TYPE=WORK:;;;Sheikh Zayed;;;Egypt',
+    'ADR;TYPE=WORK:;;;Cairo;;;Egypt',
     'X-ABShowAs:COMPANY',
     'END:VCARD',
   ]

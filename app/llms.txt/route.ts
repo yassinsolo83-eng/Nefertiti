@@ -41,7 +41,7 @@ async function build() {
   lines.push(`> ${oneLine(ui.meta.siteDescription)}`, '')
   lines.push(oneLine(content.visionSeo), '')
   lines.push(
-    `- Based in: Sheikh Zayed, Egypt`,
+    `- Based in: Cairo, Egypt`,
     `- Works with: wellness coaches, facilitators, retreat leaders and companies (group retreats, not individual travel)`,
     `- Languages: English (${SITE_URL}/) and Italian (${SITE_URL}/it)`,
     `- Contact: ${email}`,

@@ -739,7 +739,7 @@ export const pageTextDefaults = {
   footerTagline: 'Find your peace within.',
   footerLine1: 'You lead the transformation. We create the experience.',
   footerLine2: 'Based between Egypt & Italy.',
-  footerLocation: 'Sheikh Zayed, Egypt',
+  footerLocation: 'Cairo',
   labelWhy: 'WHY EGYPT',
   labelWay: 'THE NEFERTITI WAY',
   labelHowItWorks: 'HOW IT WORKS',

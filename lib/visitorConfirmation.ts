@@ -86,7 +86,7 @@ export async function sendVisitorConfirmation(i: Input) {
     ...(phone ? [phone] : []),
     i.contactEmail,
     SITE_URL,
-    'Sheikh Zayed, Egypt',
+    'Cairo, Egypt',
     `${t.viewCard}: ${cardUrl}`,
   ].join('\n')
 
@@ -109,7 +109,7 @@ export async function sendVisitorConfirmation(i: Input) {
         ${phone ? `${link(`https://wa.me/${i.whatsappNumber}`, phone)}<br>` : ''}
         ${link(`mailto:${i.contactEmail}`, i.contactEmail)}<br>
         ${link(SITE_URL, SITE_URL.replace(/^https?:\/\//, ''))}<br>
-        Sheikh Zayed, Egypt
+        Cairo, Egypt
       </div>
       <div style="padding-top:8px">${link(cardUrl, t.viewCard, 'color:#A8647F;text-decoration:underline')}</div>
     </td></tr>
