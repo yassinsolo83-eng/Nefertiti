@@ -600,3 +600,10 @@
   .destCard:nth-child(5) { grid-column: span 1; min-height: 280px; }
   .destMoreGrid { grid-template-columns: 1fr 1fr; }
 }
+
+/* Phones: the destination cards are narrow, so centre their text and keep the button inside */
+@media (max-width: 480px) {
+  .destCardBody { padding: 56px 10px 18px; text-align: center; }
+  .destCardBody .destCardExplore { margin-top: 10px; padding: 6px 14px; font-size: 12px; }
+  .destMoreBody { padding: 16px 10px; align-items: center; text-align: center; }
+}
