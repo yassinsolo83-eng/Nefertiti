@@ -11,11 +11,12 @@ import s from '@/app/[lang]/destinations/[slug]/destination-detail.module.css'
 import Img from '@/components/Img'
 import RelatedGuides from '@/components/RelatedGuides'
 import type { Guide } from '@/app/[lang]/journal/related'
+import OtherDestinations, { type OtherDestination } from '@/components/OtherDestinations'
 import { useUi } from '@/components/LocaleProvider'
 
-type Props = { dest: Destination | null; detail: DestDetail | null; guides?: Guide[] }
+type Props = { dest: Destination | null; detail: DestDetail | null; guides?: Guide[]; others?: OtherDestination[] }
 
-export default function DestinationDetailPage({ dest, detail, guides }: Props) {
+export default function DestinationDetailPage({ dest, detail, guides, others }: Props) {
   const t = useUi().detail
   const [scrolled, setScrolled] = useState(false)
 
@@ -136,6 +137,7 @@ export default function DestinationDetailPage({ dest, detail, guides }: Props) {
       </section>
 
       <RelatedGuides guides={guides} />
+      <OtherDestinations items={others} />
 
       {/* ── PARALLAX CTA ── */}
       <section

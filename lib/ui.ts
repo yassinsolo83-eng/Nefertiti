@@ -16,7 +16,7 @@ const en = {
     privacyIntro: 'Your privacy matters to us. This policy explains what personal information we collect when you visit our website or get in touch, why we collect it and the choices you have.' },
   detail: {
     destNotFound: 'Destination not found', backToDest: '← Back to destinations', bestTime: 'Best time:', signature: 'SIGNATURE EXPERIENCES',
-    moments: (t: string) => `Moments that define ${t}`, whatElse: 'WHAT ELSE AWAITS', more: 'More to explore', idealFor: 'IDEAL FOR',
+    moments: (t: string) => `Moments that define ${t}`, whatElse: 'WHAT ELSE AWAITS', more: 'More to explore', idealFor: 'IDEAL FOR', otherDestinations: 'Other destinations',
     createIn: (t: string) => `Create your retreat in ${t}`, createLead: (t: string) => `Tell us your vision and we'll show you what ${t} can become for your community.`,
     createButton: 'Create Your Retreat', bookCall: 'Book a Discovery Call',
     partnerNotFound: 'Partner not found', allPartners: 'All Partners', website: 'Website', about: 'ABOUT', offer: 'WHAT THEY OFFER',
@@ -171,7 +171,7 @@ const it: typeof en = {
     privacyIntro: 'La tua privacy è importante per noi. Questa informativa spiega quali dati personali raccogliamo quando visiti il nostro sito o ci contatti, perché li raccogliamo e quali scelte hai.' },
   detail: {
     destNotFound: 'Destinazione non trovata', backToDest: '← Torna alle destinazioni', bestTime: 'Periodo migliore:', signature: 'ESPERIENZE ESCLUSIVE',
-    moments: (t: string) => `I momenti che definiscono ${t}`, whatElse: 'COSA TI ASPETTA ANCORA', more: 'Altro da scoprire', idealFor: 'IDEALE PER',
+    moments: (t: string) => `I momenti che definiscono ${t}`, whatElse: 'COSA TI ASPETTA ANCORA', more: 'Altro da scoprire', idealFor: 'IDEALE PER', otherDestinations: 'Altre destinazioni',
     createIn: (t: string) => `Crea il tuo ritiro: ${t}`, createLead: (t: string) => `Raccontaci la tua visione e ti mostreremo cosa può diventare ${t} per la tua community.`,
     createButton: 'Crea il tuo ritiro', bookCall: 'Prenota una call conoscitiva',
     partnerNotFound: 'Partner non trovato', allPartners: 'Tutti i partner', website: 'Sito web', about: 'CHI È', offer: 'COSA OFFRE',

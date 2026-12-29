@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { currentLocale, getDestinationBySlug, getSiteSettings } from '@/sanity/lib/queries'
+import { currentLocale, getDestinationBySlug, getFeaturedDestinations, getMoreDestinations, getSiteSettings } from '@/sanity/lib/queries'
 import { getUi } from '@/lib/ui'
 import DestinationDetailPage from '@/components/DestinationDetailPage'
 import { destinationGuides } from '../../journal/related'
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function Page({ params }: Params) {
   const { slug } = await params
-  const [result, locale] = await Promise.all([getDestinationBySlug(slug), currentLocale()])
+  const [result, locale, featured, more] = await Promise.all([getDestinationBySlug(slug), currentLocale(), getFeaturedDestinations(), getMoreDestinations()])
 
   // Real 404 status instead of a "not found" page with 200 (soft 404)
   if (!result) return notFound()
@@ -51,6 +51,7 @@ export default async function Page({ params }: Params) {
   }
 
   const { dest, detail } = result
+  const others = [...featured, ...more].filter((d) => d.id !== slug).map(({ id, title }) => ({ id, title }))
   const t = getUi(locale).detail
   const list = (items: string[]) => items.filter(Boolean).join(', ')
   const seen = new Set<string>()
@@ -86,7 +87,7 @@ export default async function Page({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(crumbs)} />
       {faq && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faq)} />}
-      <DestinationDetailPage guides={destinationGuides(slug, locale)} dest={dest} detail={detail} />
+      <DestinationDetailPage guides={destinationGuides(slug, locale)} dest={dest} detail={detail} others={others} />
     </>
   )
 }
