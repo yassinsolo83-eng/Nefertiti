@@ -171,7 +171,7 @@ export async function getDestinationBySlug(slug: string): Promise<{ dest: Destin
   const dest = all.find(d => d.id === slug)
 
   if (!dest) {
-    const staticDest = staticDestinations(staticFeatured, locale).find(d => d.id === slug)
+    const staticDest = staticDestinations([...staticFeatured, ...staticMore] as Destination[], locale).find(d => d.id === slug)
     const fallbackDetail = staticDetail(slug, locale)
     if (!staticDest || !fallbackDetail) return null
     return { dest: staticDest, detail: fallbackDetail }

@@ -11,11 +11,8 @@ import { destinationTravelIt } from '@/lib/data.it'
 
 type Props = {
   destinations: Destination[]
-  /** Destinations with a full page of their own (bigger pin, "Explore" link) */
+  /** Featured destinations (bigger pin) */
   featuredIds: string[]
-  /** Called by the "View details" button of destinations without a page. When
-   *  missing, that button links to /destinations?open=<id> instead. */
-  onOpen?: (id: string) => void
 }
 
 type Geo = Record<string, unknown>
@@ -70,7 +67,7 @@ const ZOOM_RANGE = 3
 // Tapping a pin opens a fixed detail card in the corner of the map (never a floating popup, so it
 // is never clipped), and draws a line back to Cairo.
 // Leaflet and the atlas are loaded only when the map scrolls into view, so they never slow the page down.
-export default function EgyptMap({ destinations, featuredIds, onOpen }: Props) {
+export default function EgyptMap({ destinations, featuredIds }: Props) {
   const locale = useLocale()
   const uiAll = useUi()
   const ui = uiAll.map
@@ -87,8 +84,6 @@ export default function EgyptMap({ destinations, featuredIds, onOpen }: Props) {
   const routeRef = useRef<import('leaflet').Polyline | null>(null)
   const [active, setActive] = useState<Destination | null>(null)
   const [touchHint, setTouchHint] = useState(false)
-  const onOpenRef = useRef(onOpen)
-  onOpenRef.current = onOpen
   activeIdRef.current = active?.id ?? null
 
   // ── Build the map once ──────────────────────────────────────────────
@@ -452,7 +447,6 @@ export default function EgyptMap({ destinations, featuredIds, onOpen }: Props) {
   }, [active])
 
   const travel = active ? active.fromCairo || (locale === 'it' ? destinationTravelIt : destinationTravel)[active.id] : null
-  const featured = active ? featuredIds.includes(active.id) : false
 
   return (
     <div className="egm-stage">
@@ -481,13 +475,7 @@ export default function EgyptMap({ destinations, featuredIds, onOpen }: Props) {
                 ))}
               </div>
             ) : null}
-            {featured ? (
-              <Link className="egm-link" href={`/destinations/${active.id}`}>{ui.explore}</Link>
-            ) : onOpenRef.current ? (
-              <button className="egm-link" type="button" onClick={() => onOpenRef.current?.(active.id)}>{ui.viewDetails}</button>
-            ) : (
-              <Link className="egm-link" href={`/destinations?open=${encodeURIComponent(active.id)}`}>{ui.viewDetails}</Link>
-            )}
+            <Link className="egm-link" href={`/destinations/${active.id}`}>{ui.explore}</Link>
           </div>
         </div>
       )}
