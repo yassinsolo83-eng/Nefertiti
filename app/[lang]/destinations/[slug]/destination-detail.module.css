@@ -125,6 +125,34 @@
   line-height: 1.7; max-width: 320px;
 }
 
+/* ── Icon cards (highlights without photos) ── */
+.dpIconGrid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.dpIconCard {
+  padding: 36px 24px; text-align: center; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(141,76,101,.08), rgba(46,24,64,.12));
+  border: 1px solid rgba(141,76,101,.12);
+  transition: transform .4s ease, box-shadow .4s ease, border-color .4s;
+}
+.dpIconCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(46,24,64,.18);
+  border-color: rgba(241,210,136,.3);
+}
+.dpIconBadge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 58px; height: 58px; border-radius: 50%; margin-bottom: 18px;
+  color: var(--gold-deep); border: 1px solid rgba(241,210,136,.45);
+}
+.dpIconCard h3 {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500;
+  color: var(--foreground); line-height: 1.2; margin-bottom: 10px;
+}
+.dpIconCard p { font-size: 14px; line-height: 1.7; color: var(--foreground); opacity: .75; }
+@media (max-width: 1100px) { .dpIconGrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .dpIconGrid { grid-template-columns: 1fr; } }
+
 /* ── Activity grid — hover scale cards ── */
 .dpGridSection { padding: 0 max(20px, 5vw) 80px; }
 .dpActivityGrid {

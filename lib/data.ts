@@ -474,7 +474,8 @@ export const destinationTravel: Record<string, string> = {
 // ── Destination detail pages — highlights for the accordion strip + activity grid ──
 export type DestHighlight = {
   title: string
-  image: string
+  image?: string
+  icon?: string    // used when there is no photo
   desc: string
 }
 
@@ -668,6 +669,102 @@ export const destinationDetails: Record<string, DestDetail> = {
     ],
     bestTime: 'October – April',
     parallaxImage: '/cta-desert.webp',
+  },
+  fayoum: {
+    overview:
+      'Fayoum is where the pace drops without going far. Lakes, waterfalls, open desert and pottery villages sit a short drive from Cairo, making it an easy, grounding setting for weekend and short-format retreats.',
+    highlights: [
+      { title: 'Lakeside yoga', icon: 'yoga', desc: 'Morning practice beside the water, with birdsong and wide, quiet horizons.' },
+      { title: 'Desert meditation', icon: 'sun', desc: 'Stillness on open sand, a short drive from the lake.' },
+      { title: 'Pottery workshops', icon: 'pottery', desc: 'Work with clay in village studios and take home something made by hand.' },
+      { title: 'Waterfall visits', icon: 'waves', desc: 'A day out to the Wadi El Rayan falls, where water meets the desert.' },
+    ],
+    bestTime: 'October – April',
+    parallaxImage: '',
+  },
+  aswan: {
+    overview:
+      'Aswan is the Nile at its most peaceful. Feluccas drift between granite islands, Nubian villages glow with colour and the light turns golden every evening. It is a slower, soulful setting for retreats built around water, culture and stillness.',
+    highlights: [
+      { title: 'Felucca & dahabiya sailing', icon: 'sail', desc: 'Unhurried hours under sail, moving with the wind and the current.' },
+      { title: 'Nubian villages & culture', icon: 'home', desc: 'Colourful homes, warm welcomes, food and music shared with local hosts.' },
+      { title: 'Meditation by the river', icon: 'sun', desc: 'Quiet sitting practice beside the Nile as the day begins.' },
+      { title: 'Philae Temple visits', icon: 'temple', desc: 'Cross by boat to the island temple of Isis.' },
+    ],
+    bestTime: 'October – April',
+    parallaxImage: '',
+  },
+  countryside: {
+    overview:
+      'The Egyptian countryside offers space to slow down just beyond Cairo. Working farms, gardens and agricultural estates create a grounded, nourishing setting, close to the city yet a world away.',
+    highlights: [
+      { title: 'Farm-to-table dining', icon: 'food', desc: 'Seasonal produce picked nearby and served at long shared tables.' },
+      { title: 'Garden yoga', icon: 'yoga', desc: 'Practice on the grass, shaded by palms and fruit trees.' },
+      { title: 'Nutrition workshops', icon: 'leaf', desc: 'Hands-on sessions about food, cooking and everyday nourishment.' },
+      { title: 'Digital detox', icon: 'phone', desc: 'Put the screens away and let the days follow a natural rhythm.' },
+    ],
+    bestTime: 'October – April',
+    parallaxImage: '',
+  },
+  dahab: {
+    overview:
+      'Dahab is raw and unpretentious: mountains behind you, the Red Sea in front and very little in between. Its relaxed, elemental character suits retreats built around movement, breath and adventure.',
+    highlights: [
+      { title: 'Beach yoga', icon: 'yoga', desc: 'Practice by the shore with the mountains of Sinai behind you.' },
+      { title: 'Freediving & snorkeling', icon: 'waves', desc: 'Explore the reefs and learn to be calm on a single breath.' },
+      { title: 'Mountain hikes', icon: 'mountain', desc: 'Guided walks through Sinai valleys and granite ridges.' },
+      { title: 'Stargazing', icon: 'star', desc: 'Dark skies and Bedouin tea after the day is done.' },
+    ],
+    bestTime: 'March – May, September – November',
+    parallaxImage: '',
+  },
+  'marsa-alam': {
+    overview:
+      'Marsa Alam is one of the most untouched stretches of the Red Sea. Clear reefs, quiet resorts and long empty horizons give groups the space to disconnect completely.',
+    highlights: [
+      { title: 'Private reef days', icon: 'sail', desc: 'A boat for your group, with time to swim and drift over the coral.' },
+      { title: 'Beach meditation', icon: 'sun', desc: 'Sunrise sitting on quiet sand, with only the sound of the water.' },
+      { title: 'Snorkeling & diving', icon: 'waves', desc: 'Meet the marine life that makes this coast so special.' },
+      { title: 'Sunset breathwork', icon: 'wind', desc: 'Close the day with guided breathing as the sky changes colour.' },
+    ],
+    bestTime: 'March – May, September – November',
+    parallaxImage: '',
+  },
+  sharm: {
+    overview:
+      'Sharm El Sheikh brings resort comfort to the Sinai coast. World-class hotels, easy international access and warm water make it a practical, generous base for larger groups and corporate wellbeing.',
+    highlights: [
+      { title: 'Resort spa days', icon: 'spa', desc: 'Treatments, pools and time to restore between sessions.' },
+      { title: 'Group yoga', icon: 'users', desc: 'Shared practice with room for every level.' },
+      { title: 'Boat excursions', icon: 'sail', desc: 'A day on the water with swimming and snorkeling stops.' },
+      { title: 'Sea & desert combinations', icon: 'mountain', desc: 'Pair a morning by the sea with an evening in the Sinai desert.' },
+    ],
+    bestTime: 'October – May',
+    parallaxImage: '',
+  },
+  'soma-bay': {
+    overview:
+      'Soma Bay is a calm peninsula on the Red Sea, known for premium resorts and thalasso spas. Its spacious, refined pace suits retreats that want comfort, privacy and the sea on every side.',
+    highlights: [
+      { title: 'Thalasso spa', icon: 'spa', desc: 'Seawater therapies designed to ease the body and quiet the mind.' },
+      { title: 'Beach yoga', icon: 'yoga', desc: 'Morning practice on the sand with open water ahead.' },
+      { title: 'Breathwork', icon: 'wind', desc: 'Guided sessions to reset energy and focus.' },
+      { title: 'Sound healing', icon: 'sound', desc: 'Bowls and gongs for deep rest at the end of the day.' },
+    ],
+    bestTime: 'March – May, September – November',
+    parallaxImage: '',
+  },
+  'north-coast': {
+    overview:
+      'Egypt\'s Mediterranean coast is bright, breezy and social. Turquoise water and long summer days make it a natural setting for active retreats that bring people together.',
+    highlights: [
+      { title: 'Beach fitness', icon: 'activity', desc: 'Training on the sand in the cool of the morning.' },
+      { title: 'Morning yoga', icon: 'yoga', desc: 'A gentle start with the sea breeze.' },
+      { title: 'Sea swimming', icon: 'waves', desc: 'Swim in the clear, refreshing Mediterranean.' },
+      { title: 'Group programming', icon: 'users', desc: 'Shared sessions and evenings that build real connection.' },
+    ],
+    bestTime: 'June – September',
+    parallaxImage: '',
   },
 }
 

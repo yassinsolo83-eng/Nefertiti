@@ -305,6 +305,94 @@ export const destinationDetailsIt: Record<string, DetailText> = {
     ],
     bestTime: 'Da ottobre ad aprile',
   },
+  fayoum: {
+    overview:
+      'Il Fayoum è il luogo in cui il ritmo rallenta senza andare lontano. Laghi, cascate, deserto aperto e villaggi di ceramisti si trovano a breve distanza dal Cairo: un ambiente semplice e radicante per ritiri di fine settimana o di breve durata.',
+    highlights: [
+      { title: 'Yoga sul lago', desc: 'Pratica del mattino in riva all\'acqua, tra il canto degli uccelli e orizzonti ampi e silenziosi.' },
+      { title: 'Meditazione nel deserto', desc: 'Quiete sulla sabbia aperta, a breve distanza dal lago.' },
+      { title: 'Laboratori di ceramica', desc: 'Lavora l\'argilla nei laboratori del villaggio e porta a casa qualcosa fatto a mano.' },
+      { title: 'Visite alle cascate', desc: 'Una giornata alle cascate di Wadi El Rayan, dove l\'acqua incontra il deserto.' },
+    ],
+    bestTime: 'Da ottobre ad aprile',
+  },
+  aswan: {
+    overview:
+      'Assuan è il Nilo nel suo volto più sereno. Le feluche scivolano tra isole di granito, i villaggi nubiani si accendono di colori e ogni sera la luce si fa dorata. Un ambiente lento e ricco di anima per ritiri costruiti attorno ad acqua, cultura e quiete.',
+    highlights: [
+      { title: 'Navigazione in feluca e dahabiya', desc: 'Ore senza fretta a vela, seguendo il vento e la corrente.' },
+      { title: 'Villaggi e cultura nubiana', desc: 'Case colorate, un\'accoglienza calorosa, cibo e musica condivisi con gli abitanti.' },
+      { title: 'Meditazione lungo il fiume', desc: 'Pratica silenziosa in riva al Nilo, all\'inizio della giornata.' },
+      { title: 'Visite al Tempio di Philae', desc: 'Raggiungi in barca il tempio di Iside sull\'isola.' },
+    ],
+    bestTime: 'Da ottobre ad aprile',
+  },
+  countryside: {
+    overview:
+      'La campagna egiziana offre spazio per rallentare appena fuori dal Cairo. Fattorie, giardini e tenute agricole creano un ambiente radicato e nutriente, vicino alla città ma a un mondo di distanza.',
+    highlights: [
+      { title: 'Cene dal produttore alla tavola', desc: 'Prodotti di stagione raccolti nelle vicinanze e serviti a lunghe tavole condivise.' },
+      { title: 'Yoga in giardino', desc: 'Pratica sull\'erba, all\'ombra di palme e alberi da frutto.' },
+      { title: 'Laboratori di nutrizione', desc: 'Sessioni pratiche su cibo, cucina e nutrimento quotidiano.' },
+      { title: 'Digital detox', desc: 'Metti via gli schermi e lascia che le giornate seguano un ritmo naturale.' },
+    ],
+    bestTime: 'Da ottobre ad aprile',
+  },
+  dahab: {
+    overview:
+      'Dahab è autentica e senza pretese: le montagne alle spalle, il Mar Rosso davanti e ben poco in mezzo. Il suo carattere rilassato ed essenziale è ideale per ritiri costruiti attorno a movimento, respiro e avventura.',
+    highlights: [
+      { title: 'Yoga in spiaggia', desc: 'Pratica sulla riva con le montagne del Sinai alle spalle.' },
+      { title: 'Apnea e snorkeling', desc: 'Esplora la barriera corallina e impara la calma di un solo respiro.' },
+      { title: 'Escursioni in montagna', desc: 'Camminate guidate tra le valli e le creste di granito del Sinai.' },
+      { title: 'Osservazione delle stelle', desc: 'Cieli bui e tè beduino quando la giornata è finita.' },
+    ],
+    bestTime: 'Da marzo a maggio, da settembre a novembre',
+  },
+  'marsa-alam': {
+    overview:
+      'Marsa Alam è uno dei tratti più incontaminati del Mar Rosso. Barriere coralline limpide, resort tranquilli e lunghi orizzonti vuoti offrono ai gruppi lo spazio per staccare completamente.',
+    highlights: [
+      { title: 'Giornate private sulla barriera', desc: 'Una barca per il tuo gruppo, con il tempo di nuotare e galleggiare sopra i coralli.' },
+      { title: 'Meditazione in spiaggia', desc: 'Seduti all\'alba sulla sabbia silenziosa, con il solo suono dell\'acqua.' },
+      { title: 'Snorkeling e immersioni', desc: 'Incontra la vita marina che rende questa costa così speciale.' },
+      { title: 'Breathwork al tramonto', desc: 'Chiudi la giornata con il respiro guidato mentre il cielo cambia colore.' },
+    ],
+    bestTime: 'Da marzo a maggio, da settembre a novembre',
+  },
+  sharm: {
+    overview:
+      'Sharm El Sheikh porta il comfort dei resort sulla costa del Sinai. Hotel di livello mondiale, facile accesso internazionale e acque calde ne fanno una base pratica e generosa per gruppi numerosi e benessere aziendale.',
+    highlights: [
+      { title: 'Giornate nella spa del resort', desc: 'Trattamenti, piscine e tempo per rigenerarsi tra una sessione e l\'altra.' },
+      { title: 'Yoga di gruppo', desc: 'Pratica condivisa, con spazio per ogni livello.' },
+      { title: 'Escursioni in barca', desc: 'Una giornata in mare con soste per nuotare e fare snorkeling.' },
+      { title: 'Combinazioni mare e deserto', desc: 'Unisci una mattina al mare a una serata nel deserto del Sinai.' },
+    ],
+    bestTime: 'Da ottobre a maggio',
+  },
+  'soma-bay': {
+    overview:
+      'Soma Bay è una penisola tranquilla sul Mar Rosso, nota per i resort di alta gamma e le spa di talassoterapia. Il suo ritmo spazioso e raffinato è ideale per ritiri che cercano comfort, privacy e il mare tutto intorno.',
+    highlights: [
+      { title: 'Spa di talassoterapia', desc: 'Terapie con acqua di mare per sciogliere il corpo e calmare la mente.' },
+      { title: 'Yoga in spiaggia', desc: 'Pratica del mattino sulla sabbia, con il mare aperto davanti.' },
+      { title: 'Breathwork', desc: 'Sessioni guidate per ritrovare energia e concentrazione.' },
+      { title: 'Sound healing', desc: 'Campane e gong per un riposo profondo a fine giornata.' },
+    ],
+    bestTime: 'Da marzo a maggio, da settembre a novembre',
+  },
+  'north-coast': {
+    overview:
+      'La costa mediterranea dell\'Egitto è luminosa, ventilata e conviviale. Acque turchesi e lunghe giornate estive la rendono un ambiente naturale per ritiri attivi che uniscono le persone.',
+    highlights: [
+      { title: 'Fitness in spiaggia', desc: 'Allenamento sulla sabbia nel fresco del mattino.' },
+      { title: 'Yoga al mattino', desc: 'Un inizio dolce con la brezza del mare.' },
+      { title: 'Nuoto in mare', desc: 'Nuota nelle acque limpide e rinfrescanti del Mediterraneo.' },
+      { title: 'Programmi di gruppo', desc: 'Sessioni e serate condivise che creano un legame autentico.' },
+    ],
+    bestTime: 'Da giugno a settembre',
+  },
 }
 
 // Italian values for lib/data.ts `pageTextDefaults`

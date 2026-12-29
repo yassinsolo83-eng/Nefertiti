@@ -1,7 +1,10 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ArrowUpRight, MapPin, Calendar } from 'lucide-react'
+import {
+  ArrowUpRight, MapPin, Calendar, Flower2, Sun, Palette, Waves, Sailboat, House, Landmark,
+  Utensils, Leaf, SmartphoneNfc, Mountain, Star, Wind, Sparkles, Users, AudioLines, Activity,
+} from 'lucide-react'
 import Link from '@/components/LocLink'
 import type { Destination, DestDetail } from '@/lib/data'
 import SiteNav from '@/components/SiteNav'
@@ -13,6 +16,13 @@ import RelatedGuides from '@/components/RelatedGuides'
 import type { Guide } from '@/app/[lang]/journal/related'
 import OtherDestinations, { type OtherDestination } from '@/components/OtherDestinations'
 import { useUi } from '@/components/LocaleProvider'
+
+// Icons for highlights that have no photo
+const highlightIcons = {
+  yoga: Flower2, sun: Sun, pottery: Palette, waves: Waves, sail: Sailboat, home: House,
+  temple: Landmark, food: Utensils, leaf: Leaf, phone: SmartphoneNfc, mountain: Mountain,
+  star: Star, wind: Wind, spa: Sparkles, users: Users, sound: AudioLines, activity: Activity,
+}
 
 type Props = { dest: Destination | null; detail: DestDetail | null; guides?: Guide[]; others?: OtherDestination[] }
 
@@ -52,6 +62,10 @@ export default function DestinationDetailPage({ dest, detail, guides, others }: 
   const highlightTitles = new Set(detail.highlights.map(h => h.title))
   const moreExperiences = dest.experiences.filter(e => !highlightTitles.has(e))
 
+  // The photo strip needs a photo for every highlight, otherwise show icon cards
+  const hasPhotos = detail.highlights.every(h => h.image)
+  const ctaImage = detail.parallaxImage || dest.image
+
   return (
     <main className="dp-page">
       <SiteNav scrolled={scrolled} />
@@ -86,25 +100,42 @@ export default function DestinationDetailPage({ dest, detail, guides, others }: 
       </section>
 
       {/* ── EXPERIENCE ACCORDION STRIP ── */}
+      {detail.highlights.length > 0 && (
       <section className={s.dpStripSection}>
         <div className={`${s.dpSectionHead} ${s.dpReveal}`}>
           <p className={s.dpLabel}>{t.signature}</p>
           <h2>{t.moments(dest.title)}</h2>
         </div>
-        <div className={`${s.dpStrip} ${s.dpReveal}`}>
-          {detail.highlights.map((h, i) => (
-            <div key={h.title} className={s.dpStripItem}>
-              <Img src={h.image} alt={h.title} />
-              <div className={s.dpStripShade} />
-              <div className={s.dpStripNum}>{String(i + 1).padStart(2, '0')}</div>
-              <div className={s.dpStripInfo}>
-                <h3>{h.title}</h3>
-                <p>{h.desc}</p>
+        {hasPhotos ? (
+          <div className={`${s.dpStrip} ${s.dpReveal}`}>
+            {detail.highlights.map((h, i) => (
+              <div key={h.title} className={s.dpStripItem}>
+                <Img src={h.image} alt={h.title} />
+                <div className={s.dpStripShade} />
+                <div className={s.dpStripNum}>{String(i + 1).padStart(2, '0')}</div>
+                <div className={s.dpStripInfo}>
+                  <h3>{h.title}</h3>
+                  <p>{h.desc}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className={`${s.dpIconGrid} ${s.dpReveal}`}>
+            {detail.highlights.map((h) => {
+              const Icon = highlightIcons[h.icon as keyof typeof highlightIcons] ?? Sparkles
+              return (
+                <div key={h.title} className={s.dpIconCard}>
+                  <span className={s.dpIconBadge}><Icon size={24} strokeWidth={1.5} /></span>
+                  <h3>{h.title}</h3>
+                  <p>{h.desc}</p>
+                </div>
+              )
+            })}
+          </div>
+        )}
       </section>
+      )}
 
       {/* ── ACTIVITIES GRID ── */}
       {moreExperiences.length > 0 && (
@@ -142,7 +173,7 @@ export default function DestinationDetailPage({ dest, detail, guides, others }: 
       {/* ── PARALLAX CTA ── */}
       <section
         className={s.dpParallax}
-        style={{ backgroundImage: `url(${detail.parallaxImage})` }}
+        style={ctaImage ? { backgroundImage: `url(${ctaImage})` } : undefined}
       >
         <div className={`${s.dpParallaxPanel} ${s.dpReveal}`}>
           <h2>{t.createIn(dest.title)}</h2>
