@@ -117,6 +117,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       }
     : null
 
+  const contactEmail = settings.contactEmail || SITE_EMAIL
+  const telephone = settings.whatsappNumber ? `+${settings.whatsappNumber}` : undefined
+
   const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TravelAgency',
@@ -124,14 +127,21 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     url: SITE_URL,
     logo: `${SITE_URL}/nefertiti-lockup.png`,
     image: `${SITE_URL}/og-image.jpg`,
-    email: settings.contactEmail || SITE_EMAIL,
-    telephone: settings.whatsappNumber ? `+${settings.whatsappNumber}` : undefined,
+    email: contactEmail,
+    telephone,
     description: getUi(locale).meta.siteDescription,
     address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
     areaServed: { '@type': 'Country', name: 'Egypt' },
     founder: { '@type': 'Person', name: 'Azza' },
     knowsAbout: ['Retreat production', 'Yoga retreats', 'Corporate wellness retreats', 'Mindfulness retreats', 'Wellness retreats in Egypt'],
-    availableLanguage: ['English', 'Italian'],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      email: contactEmail,
+      telephone,
+      url: `${SITE_URL}${localePath(locale, '/contact')}`,
+      availableLanguage: ['English', 'Italian'],
+    },
     ...(sameAs.length ? { sameAs } : {}),
   }
 
