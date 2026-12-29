@@ -2,28 +2,41 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-type Props = Omit<React.VideoHTMLAttributes<HTMLVideoElement>, 'src' | 'preload'> & { src: string }
+type Props = Omit<React.VideoHTMLAttributes<HTMLVideoElement>, 'src' | 'preload'> & {
+  src: string
+  /** Lighter copy used on phones. */
+  phoneSrc?: string
+}
 
-// A looping muted video that only starts downloading once it is close to the screen.
-export default function LazyVideo({ src, ...rest }: Props) {
+// A looping muted video that only starts downloading once it is close to the screen,
+// and only plays while it is on screen.
+export default function LazyVideo({ src, phoneSrc, ...rest }: Props) {
   const ref = useRef<HTMLVideoElement>(null)
-  const [on, setOn] = useState(false)
+  const [url, setUrl] = useState<string>()
 
   useEffect(() => {
     const v = ref.current
     if (!v) return
-    const io = new IntersectionObserver(
+    const near = new IntersectionObserver(
       (e) => {
         if (e.some((x) => x.isIntersecting)) {
-          setOn(true)
-          io.disconnect()
+          setUrl(phoneSrc && window.matchMedia('(max-width: 600px)').matches ? phoneSrc : src)
+          near.disconnect()
         }
       },
       { rootMargin: '400px' },
     )
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
+    const seen = new IntersectionObserver((e) => {
+      if (e[e.length - 1].isIntersecting) v.play().catch(() => {})
+      else v.pause()
+    })
+    near.observe(v)
+    seen.observe(v)
+    return () => {
+      near.disconnect()
+      seen.disconnect()
+    }
+  }, [src, phoneSrc])
 
-  return <video ref={ref} src={on ? src : undefined} preload="none" autoPlay muted loop playsInline {...rest} />
+  return <video ref={ref} src={url} preload="none" autoPlay muted loop playsInline {...rest} />
 }

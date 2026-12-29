@@ -11,52 +11,51 @@
 
 /* ── Hero ── */
 .dpHero {
-  position: relative; width: 100%; height: 85vh; min-height: 500px;
-  overflow: hidden; display: flex; align-items: flex-end;
-}
-.dpHero :global(.back-btn) {
-  color: var(--gold); border-color: rgba(241,210,136,.35);
-  background: rgba(12,4,9,.3);
-}
-.dpHero :global(.back-btn):hover {
-  background: rgba(241,210,136,.15); color: #fff;
-  border-color: var(--gold); gap: 12px;
+  position: relative; width: 100%; height: 72vh; min-height: 440px; overflow: hidden;
 }
 .dpHeroMedia {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: center;
 }
+/* Only the top is shaded, to keep the menu readable */
 .dpHeroShade {
   position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(12,4,9,.88) 0%, rgba(12,4,9,.35) 40%, transparent 70%);
+  background: linear-gradient(to bottom, rgba(12,4,9,.45) 0%, transparent 22%);
 }
-.dpHeroContent {
-  position: relative; z-index: 2;
-  padding: 0 max(28px, 6vw) 64px; max-width: 760px;
+.dpHeroBack { position: absolute; z-index: 2; left: max(20px, 5vw); bottom: 20px; }
+.dpHeroBack :global(.back-btn) {
+  margin: 0; color: var(--gold); border-color: rgba(241,210,136,.45);
+  background: rgba(12,4,9,.5);
 }
+.dpHeroBack :global(.back-btn):hover {
+  background: rgba(12,4,9,.7); color: #fff; border-color: var(--gold); gap: 12px;
+}
+
+/* ── Title block under the photo ── */
+.dpHeroContent { padding: 48px max(28px, 6vw) 0; text-align: center; }
 .dpHeroFeeling {
-  font-size: 14px; text-transform: uppercase; letter-spacing: .18em;
-  color: var(--gold); margin-bottom: 14px;
+  font-size: 13px; text-transform: uppercase; letter-spacing: .18em;
+  color: var(--gold-deep); margin-bottom: 14px;
 }
-.dpHero h1 {
+.dpHeroContent h1 {
   font-family: 'Cormorant Garamond', serif; font-weight: 500;
-  font-size: clamp(44px, 5.6vw, 80px); color: #fff; line-height: 1.02;
+  font-size: clamp(40px, 5.6vw, 72px); color: var(--foreground); line-height: 1.05;
   margin-bottom: 10px;
 }
 .dpHeroTagline {
-  font-size: 18px; color: rgba(243,240,232,.65);
+  font-size: 20px; color: var(--primary);
   font-style: italic; font-family: 'Cormorant Garamond', serif;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
-.dpHeroMeta { display: flex; gap: 24px; flex-wrap: wrap; }
+.dpHeroMeta { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
 .dpHeroMeta span {
   display: inline-flex; align-items: center; gap: 7px;
-  font-size: 13px; color: rgba(243,240,232,.6); letter-spacing: .04em;
+  font-size: 13px; color: var(--muted-fg); letter-spacing: .04em;
 }
 
 /* ── Overview ── */
 .dpOverview {
-  padding: 80px max(28px, 8vw); max-width: 820px;
+  padding: 44px max(28px, 8vw) 80px; max-width: 820px;
   margin: 0 auto; text-align: center;
 }
 .dpOverviewText {
@@ -226,10 +225,9 @@
    RESPONSIVE — 860px
 ══════════════════════════════════ */
 @media (max-width: 860px) {
-  .dpHero { height: 70vh; min-height: 420px; }
-  .dpHeroContent { padding: 0 6vw 48px; }
-  .dpHero h1 { font-size: clamp(38px, 11vw, 60px); }
-  .dpOverview { padding: 60px 6vw; }
+  .dpHero { height: 64vh; min-height: 380px; }
+  .dpHeroContent { padding: 32px 6vw 0; }
+  .dpOverview { padding: 32px 6vw 60px; }
   .dpOverviewText { font-size: 20px; }
 
   .dpStrip {
@@ -255,7 +253,7 @@
 ══════════════════════════════════ */
 @media (max-width: 480px) {
   .dpHero { height: 60vh; }
-  .dpHero h1 { font-size: clamp(28px, 10vw, 40px); }
+  .dpHeroContent h1 { font-size: clamp(32px, 10vw, 40px); }
   .dpActivityGrid { grid-template-columns: 1fr; }
   .dpStripItem { height: 240px; }
 }

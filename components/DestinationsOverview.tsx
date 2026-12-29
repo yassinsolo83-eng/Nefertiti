@@ -16,6 +16,10 @@ type Props = {
   moreLabel: string
 }
 
+// Videos that have a small copy for the phone cards, e.g. /siwa.mp4 -> /siwa-card.mp4
+const PHONE_VIDEOS = ['/cairo-giza.mp4', '/red-sea.mp4', '/luxor-aswan.mp4', '/siwa.mp4', '/desert.mp4']
+const phoneVideo = (src: string) => (PHONE_VIDEOS.includes(src) ? src.replace('.mp4', '-card.mp4') : undefined)
+
 // /destinations: the interactive map first, then every destination as a card.
 export default function DestinationsOverview({ featured, more, moreLabel }: Props) {
   const t = useUi().destinations
@@ -33,7 +37,7 @@ export default function DestinationsOverview({ featured, more, moreLabel }: Prop
         {featured.map((dest, i) => (
           <Link key={dest.id} href={`/destinations/${dest.id}`} className={`${s.destCard} reveal is-in delay-${Math.min(i + 1, 4)}`}>
             {dest.video ? (
-              <LazyVideo src={dest.video} poster={dest.image} aria-label={dest.title} />
+              <LazyVideo src={dest.video} phoneSrc={phoneVideo(dest.video)} poster={dest.image} aria-label={dest.title} />
             ) : (
               <Img src={dest.image} alt={dest.title} />
             )}

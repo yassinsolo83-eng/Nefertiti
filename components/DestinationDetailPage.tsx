@@ -83,15 +83,21 @@ export default function DestinationDetailPage({ dest, detail, guides, others }: 
           <Img priority className={s.dpHeroMedia} src={dest.image} alt={dest.title} />
         )}
         <div className={s.dpHeroShade} />
-        <div className={`${s.dpHeroContent} ${s.dpReveal}`}>
+        <div className={s.dpHeroBack}>
           <BackButton />
-          <p className={s.dpHeroFeeling}>{dest.feeling}</p>
-          <h1>{dest.title}</h1>
-          <p className={s.dpHeroTagline}>{dest.tagline}</p>
+        </div>
+      </section>
+
+      {/* ── TITLE (under the photo, so nothing covers it) ── */}
+      <section className={`${s.dpHeroContent} ${s.dpReveal}`}>
+        <p className={s.dpHeroFeeling}>{dest.feeling}</p>
+        <h1>{dest.title}</h1>
+        <p className={s.dpHeroTagline}>{dest.tagline}</p>
+        {detail.bestTime && (
           <div className={s.dpHeroMeta}>
             <span><Calendar size={14} /> {t.bestTime} {detail.bestTime}</span>
           </div>
-        </div>
+        )}
       </section>
 
       {/* ── OVERVIEW ── */}
