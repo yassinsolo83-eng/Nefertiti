@@ -10,8 +10,9 @@ const corporateRetreats: Record<Locale, Article> = {
     metaDescription: 'How companies plan a corporate wellness or leadership retreat in Egypt: goals, destinations, venues, programme, logistics and timeline.',
     title: 'Corporate wellness retreats in Egypt: a planning guide',
     eyebrow: 'Journal',
-    updatedLabel: '13 December 2026',
+    updatedLabel: '2 January 2027',
     published: '2026-12-13',
+    modified: '2027-01-02',
     intro: 'A corporate retreat in Egypt can bring a team together around the Red Sea, the desert, the Nile or the Pyramids. This guide is for HR leaders, founders and wellbeing teams planning a retreat that is calm, well organised and worth the time away from the office.',
     sections: [
       {
@@ -39,6 +40,15 @@ const corporateRetreats: Record<Locale, Article> = {
           'Start from your goal and your group size, then choose the place. We share what each destination does best before you decide.',
         ],
         link: { href: '/destinations/red-sea', label: 'See retreats on the Red Sea' },
+      },
+      {
+        id: 'luxury',
+        heading: 'What does a luxury corporate retreat in Egypt look like?',
+        paragraphs: [
+          'A luxury corporate retreat in Egypt combines a high-end resort or hotel with private experiences and a programme made for your team. That can mean a premium wellness resort with a thalasso spa in Soma Bay, private boat days on the Red Sea, or a luxury hotel in Cairo with rooftop dining.',
+          'Luxury is also how the days feel. One team looks after venues, transfers, partners and on-site coordination, from airport to airport, so your people can simply be present. Tell us the level of comfort you have in mind and we shape the proposal around it.',
+        ],
+        link: { href: '/destinations/soma-bay', label: 'See retreats in Soma Bay' },
       },
       {
         id: 'programme',
@@ -81,8 +91,9 @@ const corporateRetreats: Record<Locale, Article> = {
     metaDescription: 'Come un\'azienda organizza un ritiro di benessere o di leadership in Egitto: obiettivi, destinazioni, location, programma, logistica e tempi.',
     title: 'Ritiri aziendali di benessere in Egitto: la guida',
     eyebrow: 'Journal',
-    updatedLabel: '13 dicembre 2026',
+    updatedLabel: '2 gennaio 2027',
     published: '2026-12-13',
+    modified: '2027-01-02',
     intro: 'Un ritiro aziendale in Egitto può riunire un team sul Mar Rosso, nel deserto, sul Nilo o davanti alle Piramidi. Questa guida è pensata per responsabili HR, founder e team di wellbeing che vogliono un ritiro sereno, ben organizzato e che valga il tempo lontano dall\'ufficio.',
     sections: [
       {
@@ -110,6 +121,15 @@ const corporateRetreats: Record<Locale, Article> = {
           'Parti dal tuo obiettivo e dalla dimensione del gruppo, poi scegli il luogo. Ti raccontiamo cosa offre di meglio ogni destinazione prima che tu decida.',
         ],
         link: { href: '/destinations/red-sea', label: 'Scopri i ritiri sul Mar Rosso' },
+      },
+      {
+        id: 'luxury',
+        heading: 'Com\'è un ritiro aziendale di lusso in Egitto?',
+        paragraphs: [
+          'Un ritiro aziendale di lusso in Egitto unisce un resort o un hotel di alto livello, esperienze private e un programma creato per il tuo team. Può essere un resort benessere con spa di talassoterapia a Soma Bay, giornate in barca privata sul Mar Rosso o un hotel di lusso al Cairo con cena in terrazza.',
+          'Il lusso è anche il modo in cui si vivono le giornate. Un solo team si occupa di location, trasferimenti, partner e coordinamento sul posto, dall\'aeroporto all\'aeroporto, così le persone possono semplicemente essere presenti. Raccontaci il livello di comfort che immagini e costruiamo la proposta attorno a quello.',
+        ],
+        link: { href: '/destinations/soma-bay', label: 'Scopri i ritiri a Soma Bay' },
       },
       {
         id: 'programme',

@@ -168,6 +168,9 @@ export default function HomePage({ featuredDestinations, moreDestinations, partn
             <div style={{ marginTop: 16 }}>
               <Link href="/journal/how-to-plan-a-yoga-retreat-in-egypt" className="text-link">{t.visionGuide} <ArrowUpRight size={16} /></Link>
             </div>
+            <div style={{ marginTop: 16 }}>
+              <Link href="/journal/corporate-wellness-retreats-in-egypt" className="text-link">{t.visionCorporate} <ArrowUpRight size={16} /></Link>
+            </div>
             <div className={`${s.visionStats} reveal`}>
               {stats.map((st, i) => (
                 <div className={s.visionStat} key={`${i}-${st.label}`}>

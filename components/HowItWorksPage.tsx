@@ -3,15 +3,17 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import Link from '@/components/LocLink'
 import Img from '@/components/Img'
+import RelatedGuides from '@/components/RelatedGuides'
 import PageHero from '@/components/unified/PageHero'
 import MediaRows from '@/components/unified/MediaRows'
 import s from '@/components/unified/layout.module.css'
 import type { Step } from '@/sanity/lib/queries'
 import type { PageTexts } from '@/lib/data'
+import type { Guide } from '@/app/[lang]/journal/related'
 
-type Props = { steps: Step[]; heroImage: string; texts: PageTexts }
+type Props = { steps: Step[]; heroImage: string; texts: PageTexts; guides?: Guide[] }
 
-export default function HowItWorksPage({ steps, heroImage, texts }: Props) {
+export default function HowItWorksPage({ steps, heroImage, texts, guides }: Props) {
   return (
     <main className="inner-page">
       <SiteNav solid />
@@ -48,6 +50,8 @@ export default function HowItWorksPage({ steps, heroImage, texts }: Props) {
           }))}
         />
       </section>
+
+      <RelatedGuides guides={guides} />
 
       <SiteFooter />
     </main>

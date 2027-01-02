@@ -4,6 +4,7 @@ import { getUi } from '@/lib/ui'
 
 import { currentLocale, getPageImages, getPageTexts, getSteps, getSiteSettings } from '@/sanity/lib/queries'
 import HowItWorksPage from '@/components/HowItWorksPage'
+import { pageGuides } from '../journal/related'
 
 export async function generateMetadata(): Promise<Metadata> {
   const m = getUi(await currentLocale()).meta.howItWorks
@@ -18,6 +19,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [steps, pageImages, texts] = await Promise.all([getSteps(), getPageImages(), getPageTexts()])
-  return <HowItWorksPage steps={steps} heroImage={pageImages.howItWorksHero} texts={texts} />
+  const [steps, pageImages, texts, locale] = await Promise.all([getSteps(), getPageImages(), getPageTexts(), currentLocale()])
+  return <HowItWorksPage steps={steps} heroImage={pageImages.howItWorksHero} texts={texts} guides={pageGuides('howItWorks', locale)} />
 }

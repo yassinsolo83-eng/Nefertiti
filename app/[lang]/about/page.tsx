@@ -6,6 +6,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { currentLocale, getAboutPhotos, getPageImages, getPageTexts, getSiteContent, getSiteSettings } from '@/sanity/lib/queries'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
+import RelatedGuides from '@/components/RelatedGuides'
+import { pageGuides } from '../journal/related'
 import PageHero from '@/components/unified/PageHero'
 import styles from './about.module.css'
 import { Ornament, type MotifName } from '@/components/Motif'
@@ -124,6 +126,8 @@ export default async function AboutPage() {
           </section>
         )
       })}
+
+      <RelatedGuides guides={pageGuides('about', locale)} />
 
       <SiteFooter />
     </main>

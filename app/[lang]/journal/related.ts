@@ -15,11 +15,16 @@ const DESTINATIONS: Record<string, string[]> = {
   cairo: [WHY_EGYPT, BEST_TIME, CORPORATE],
   siwa: [MEDITATION, BEST_TIME, PLAN],
   desert: [MEDITATION, BEST_TIME, PLAN],
+  sharm: [CORPORATE, BEST_TIME, PLAN],
+  'soma-bay': [CORPORATE, BEST_TIME, PLAN],
+  'north-coast': [CORPORATE, BEST_TIME, PLAN],
 }
 
 const PAGES = {
   services: [CORPORATE, PLAN, MEDITATION],
   experiences: [MEDITATION, PLAN, RED_SEA],
+  howItWorks: [CORPORATE, PLAN],
+  about: [CORPORATE, WHY_EGYPT],
 }
 
 const ARTICLES: Record<string, string[]> = {
